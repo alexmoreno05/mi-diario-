@@ -2,12 +2,24 @@
   "fecha": "2026-12-17",
   "hora": "06:00",
   "edicion": "Edición pública (automática)",
-  "frase": "Jueves tranquilo: mejor pocos datos y bien comprobados.",
+  "frase": "Jueves de tipos, multas y Copa: lo comprobado, sin ruido.",
   "avisos": [],
   "vistazo": [
     {
-      "icono": "🛠️",
-      "texto": "Proyecto prioritario: la web pública del parte"
+      "icono": "🏦",
+      "texto": "El BCE sube los tipos al 2,75 % (ABC, RTVE, El País)"
+    },
+    {
+      "icono": "📱",
+      "texto": "Bruselas multa a TikTok con cerca de 1.900 millones por su diseño adictivo"
+    },
+    {
+      "icono": "🕹️",
+      "texto": "Mega Man: Dual Override ya tiene fecha: 23 de abril de 2027"
+    },
+    {
+      "icono": "⚽",
+      "texto": "Copa del Rey: Real Ávila - Real Madrid y, en LaLiga, Alavés - Elche (jornada 17)"
     }
   ],
   "proyectos": {
@@ -28,18 +40,149 @@
   },
   "tiempo": null,
   "noticias": {
-    "espana": [],
-    "internacional": []
+    "espana": [
+      {
+        "titulo": "El BCE sube los tipos de interés al 2,75 %",
+        "texto": "Sube 25 puntos básicos y coloca el precio del dinero en su nivel más alto en casi dos años. Afecta a hipotecas variables y a los depósitos.",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "ABC",
+          "RTVE",
+          "El País"
+        ]
+      },
+      {
+        "titulo": "Bruselas multa a TikTok por el diseño adictivo de su aplicación",
+        "texto": "La Comisión Europea sanciona a TikTok con una multa de entre 1.900 y 1.910 millones de euros según los medios, por los daños de su diseño adictivo.",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "El País",
+          "Euronews",
+          "La Vanguardia"
+        ]
+      },
+      {
+        "titulo": "La UDEF acude a la sede de Vox por una investigación de la Fiscalía Europea",
+        "texto": "Agentes de la UDEF han buscado documentación y correos en la sede del partido por un presunto fraude con fondos de la UE. Las pesquisas ya han concluido.",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "El Mundo",
+          "ABC",
+          "Europa Press"
+        ]
+      },
+      {
+        "titulo": "Incidencia en el primer AVE Madrid-Sevilla tras la reapertura",
+        "texto": "El primer tren sufrió un parón de unos 18 minutos a la altura de Adamuz el día en que se reabrió la línea tras el accidente de Urda.",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "La Vanguardia",
+          "20minutos",
+          "El Correo"
+        ]
+      }
+    ],
+    "internacional": [
+      {
+        "titulo": "El Congreso de EE. UU. anula el veto de Trump sobre los archivos del caso Epstein",
+        "texto": "La ley que obliga a publicar nuevos documentos sobre el caso Epstein queda en firme tras la votación del Congreso.",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "BBC Mundo",
+          "Europa Press",
+          "El País"
+        ]
+      },
+      {
+        "titulo": "Filipinas inhabilita de por vida a la vicepresidenta Sara Duterte",
+        "texto": "La decisión le impide optar a la Presidencia del país.",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "La Vanguardia",
+          "RTVE"
+        ]
+      },
+      {
+        "titulo": "Burnham propone sustituir la Cámara de los Lores por un Senado electo",
+        "texto": "El primer ministro británico plantea reemplazar la cámara alta por una elegida en las urnas.",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "DW",
+          "ABC",
+          "La Vanguardia"
+        ]
+      }
+    ]
   },
   "inversiones": null,
   "gaming": {
     "gta6": {
-      "oficial": [],
-      "nota": null
+      "oficial": [
+        {
+          "titulo": "GTA 6 gana el Juego del Año en The Game Awards 2026",
+          "texto": "El juego de Rockstar se lleva el premio principal y otros siete galardones en la ceremonia.",
+          "fecha": "2026-12-14",
+          "fuentes": [
+            "Autonocion",
+            "El Chapuzas Informático"
+          ]
+        }
+      ],
+      "nota": "Sin novedades oficiales de Rockstar confirmadas hoy."
     },
-    "otras": []
+    "otras": [
+      {
+        "titulo": "Mega Man: Dual Override llegará el 23 de abril de 2027",
+        "texto": "Se ha anunciado la fecha de lanzamiento y el regreso de Magnet Man, jefe de Mega Man 3.",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "HardZone",
+          "portalgeek",
+          "GamerFocus"
+        ]
+      }
+    ]
   },
-  "futbol": null,
+  "futbol": {
+    "actualizado": "2026-12-17",
+    "jornada": "Jornada 17",
+    "clasificacion": [],
+    "equipos": [
+      {
+        "nombre": "Real Madrid",
+        "racha": null,
+        "ultimo": null,
+        "proximo": "Real Ávila vs Real Madrid · Copa del Rey · Jue 17/12",
+        "jugador": null,
+        "noticias": null,
+        "fuentes": [
+          "Diario AS",
+          "El País"
+        ]
+      },
+      {
+        "nombre": "FC Barcelona",
+        "racha": null,
+        "ultimo": null,
+        "proximo": null,
+        "jugador": null,
+        "noticias": "Roban por tercera vez en la vivienda de Jules Koundé en Sitges; los Mossos investigan.",
+        "fuentes": [
+          "El Confidencial",
+          "Telecinco"
+        ]
+      }
+    ],
+    "laliga_hoy": [
+      "Alavés - Elche, jornada 17 de LaLiga",
+      "Marián Mouriño presenta su candidatura a la vicepresidencia de LaLiga (MARCA, Libertad Digital)"
+    ],
+    "fuentes": [
+      "Diario AS",
+      "MARCA",
+      "El Confidencial"
+    ]
+  },
   "sabias": [
     {
       "emoji": "🖥️",
@@ -52,7 +195,7 @@
       "emoji": "🏛️",
       "tema": "Ciudades e historia",
       "texto": "Mérida se fundó como Emerita Augusta en el año 25 a. C. y su conjunto arqueológico es Patrimonio Mundial de la UNESCO desde 1993.",
-      "por_que": "Está a menos de una hora de Montijo y conserva teatro, anfiteatro y puente romanos.",
+      "por_que": "Conserva teatro, anfiteatro y puente romanos.",
       "fuente": "UNESCO"
     },
     {
@@ -64,6 +207,19 @@
     }
   ],
   "fuentes": [
+    "ABC",
+    "RTVE",
+    "El País",
+    "Euronews",
+    "La Vanguardia",
+    "El Mundo",
+    "Europa Press",
+    "20minutos",
+    "BBC Mundo",
+    "DW",
+    "HardZone",
+    "Diario AS",
+    "MARCA",
     "Internet Hall of Fame",
     "UNESCO",
     "Agencia Tributaria"
