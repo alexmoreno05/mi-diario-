@@ -1,0 +1,168 @@
+# Asistente de Alex - EDICION PUBLICA (GitHub Pages, SIN activos ni datos privados).
+# - Cada dia a las 05:30 (hora de Espana) genera el parte con Claude Code, filtra lo no verificado,
+#   crea publico/index.html (un unico archivo autocontenido) y lo publica en GitHub Pages.
+# - Si cambias el diseno (plantilla/), el generador o este workflow y haces push, solo rehace la web
+#   con los datos que ya hay (sin gastar Claude) y la vuelve a publicar.
+# La edicion completa con activos se hace en privado en tu PC (tarea de la app de Claude);
+# cartera.json, historial_cartera.json, CLAUDE.local.md y briefings/ NO se suben (.gitignore).
+#
+# Secreto necesario (Settings > Secrets and variables > Actions), basta UNO:
+#   CLAUDE_CODE_OAUTH_TOKEN  -> usa tu suscripcion de Claude (sale de `claude setup-token`)
+#   ANTHROPIC_API_KEY        -> clave de la API de Anthropic (pago por uso)
+
+name: Parte diario (05:30)
+
+on:
+  schedule:
+    # GitHub usa hora UTC y no cambia solo de horario: se programan las dos
+    # y el paso "Comprobar si toca" deja pasar solo la que cae a las 05:30 en Madrid.
+    - cron: "30 3 * * *"   # 05:30 en horario de verano (CEST = UTC+2)
+    - cron: "30 4 * * *"   # 05:30 en horario de invierno (CET = UTC+1)
+  workflow_dispatch: {}     # boton "Run workflow": genera el parte de hoy a mano
+  push:                     # cambios de diseno: solo rehace y publica la web
+    branches: [main]
+    paths:
+      - "plantilla/**"
+      - "generar-periodico.ps1"
+      - "herramientas/**"
+      - ".github/workflows/manana.yml"
+
+permissions:
+  contents: write   # guardar en el repo la edicion publica del dia
+  pages: write      # publicar en GitHub Pages
+  id-token: write   # lo exige la publicacion en Pages
+
+concurrency:
+  group: parte-diario
+  cancel-in-progress: false
+
+env:
+  TZ: Europe/Madrid
+  MODELO: sonnet    # mas barato para una tarea diaria; cambialo por "opus" si quieres
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      toca: ${{ steps.hora.outputs.toca }}
+    steps:
+      - name: Descargar el repo
+        uses: actions/checkout@v4
+
+      - name: Comprobar si toca
+        id: hora
+        run: |
+          HOY=$(date +%F)
+          H=$(date +%H)
+          echo "hoy=$HOY" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "Cambio de diseno: solo se rehace la web con los datos que ya hay."
+            echo "toca=si" >> "$GITHUB_OUTPUT"; echo "modo=web" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "Lanzado a mano: se genera el parte de hoy."
+            echo "toca=si" >> "$GITHUB_OUTPUT"; echo "modo=completo" >> "$GITHUB_OUTPUT"
+          elif [ "$H" -lt 5 ]; then
+            echo "Son las $H h en Madrid: todavia no toca (es el aviso de la otra estacion)."
+            echo "toca=no" >> "$GITHUB_OUTPUT"
+          elif [ -f "publico/datos/$HOY.json" ]; then
+            echo "El parte de $HOY ya existe: no se repite."
+            echo "toca=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "toca=si" >> "$GITHUB_OUTPUT"; echo "modo=completo" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Instalar Node
+        if: steps.hora.outputs.toca == 'si'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar Claude Code
+        if: steps.hora.outputs.modo == 'completo'
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Generar el parte con Claude
+        if: steps.hora.outputs.modo == 'completo'
+        env:
+          SECRETO_OAUTH: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          SECRETO_API: ${{ secrets.ANTHROPIC_API_KEY }}
+          HOY: ${{ steps.hora.outputs.hoy }}
+        run: |
+          if [ -n "$SECRETO_OAUTH" ]; then export CLAUDE_CODE_OAUTH_TOKEN="$SECRETO_OAUTH"; fi
+          if [ -n "$SECRETO_API" ]; then export ANTHROPIC_API_KEY="$SECRETO_API"; fi
+          if [ -z "$SECRETO_OAUTH" ] && [ -z "$SECRETO_API" ]; then
+            echo "::error::Falta el secreto CLAUDE_CODE_OAUTH_TOKEN o ANTHROPIC_API_KEY (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          mkdir -p publico/datos
+          claude -p "Hoy es $HOY (fecha real del sistema, hora de Madrid; fíate de ella más que de tu memoria, que puede estar desfasada). Genera la EDICIÓN PÚBLICA del parte diario de hoy siguiendo .claude/skills/manana/SKILL.md y formato-datos.md (lee también CLAUDE.md y proyectos.md), con estas reglas porque se publica en una web abierta: 1) Nada de activos ni inversiones: el campo inversiones debe ser null y no menciones cartera, importes ni datos personales en ningún sitio (cartera.json, historial_cartera.json y CLAUDE.local.md no existen aquí a propósito: no los crees ni avises de que faltan). Nada de avisos de configuración pendiente. 2) Filtro anti-bulos estricto: solo noticias, datos de fútbol y videojuegos confirmados por 2+ fuentes fiables o por la fuente oficial, cada uno con su fecha de publicación real (noticias: $HOY o hasta 2 días antes; videojuegos: hasta 14 días). Lo dudoso, de una sola fuente, rumores, filtraciones o posibles bulos NO se ponen. Antes de afirmar el estado de un lanzamiento o de una competición, compruébalo a fecha de $HOY. Usa los RSS con fecha que lista el SKILL. Mejor pocas noticias que una dudosa. 3) Guarda el JSON SOLO en publico/datos/$HOY.json (JSON válido) y nada en briefings/. 4) Es una ejecución automática en GitHub Actions (Linux): no preguntes nada, no ejecutes generar-periodico.ps1 ni Start-Process; el workflow filtra, genera y publica la web después." \
+            --model "$MODELO" \
+            --permission-mode acceptEdits \
+            --allowedTools "Skill,WebSearch,WebFetch,Read,Glob,Grep,Write,Edit" \
+            --max-turns 150
+
+      - name: Comprobar los datos y quitar lo privado o no verificado
+        if: steps.hora.outputs.toca == 'si'
+        run: |
+          F="publico/datos/${{ steps.hora.outputs.hoy }}.json"
+          if [ "${{ steps.hora.outputs.modo }}" = "completo" ]; then
+            if [ ! -f "$F" ]; then echo "::error::Claude no ha generado $F"; exit 1; fi
+            cp "$F" "$RUNNER_TEMP/parte-hoy.json"
+          fi
+          # Ponerse al dia con lo ultimo del repo (por si es un "Re-run" de un commit viejo
+          # o ya se guardo otra edicion hoy) y quedarse solo con el JSON nuevo de hoy.
+          git checkout --quiet -- . && git clean -fdq
+          git fetch --quiet origin main
+          git checkout --quiet -B main origin/main
+          if [ "${{ steps.hora.outputs.modo }}" = "completo" ]; then
+            mkdir -p publico/datos
+            cp "$RUNNER_TEMP/parte-hoy.json" "$F"
+          fi
+          # Fuera activos, bulos, rumores y noticias sin 2 fuentes o sin fecha actual
+          node herramientas/limpiar-publico.js publico/datos
+          echo "Sobre el ultimo commit de main: $(git rev-parse --short HEAD)"
+
+      - name: Generar la web (archivo unico autocontenido)
+        if: steps.hora.outputs.toca == 'si'
+        shell: pwsh
+        run: ./generar-periodico.ps1 -Datos publico/datos -Archivo publico/archivo -Salida publico/index.html -Base "archivo/" -RaizDesdeArchivo "../"
+
+      - name: Guardar la edicion en el repo
+        if: steps.hora.outputs.toca == 'si'
+        run: |
+          git config user.name "parte-diario[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add publico
+          if git diff --cached --quiet; then
+            echo "Nada nuevo que guardar."
+          else
+            if [ "${{ steps.hora.outputs.modo }}" = "web" ]; then MSG="Web regenerada con el diseno nuevo"; else MSG="Parte diario ${{ steps.hora.outputs.hoy }}"; fi
+            git commit -m "$MSG"
+            git push origin HEAD:main
+          fi
+
+      - name: Preparar la web (solo los HTML)
+        if: steps.hora.outputs.toca == 'si'
+        run: |
+          mkdir -p _site
+          cp publico/index.html _site/index.html
+          cp -r publico/archivo _site/archivo
+
+      - name: Subir la web
+        if: steps.hora.outputs.toca == 'si'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    needs: generar
+    if: needs.generar.outputs.toca == 'si'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: despliegue
+        uses: actions/deploy-pages@v4

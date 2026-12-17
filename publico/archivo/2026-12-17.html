@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Asistente de Alex</title>
+<style>
+  :root {
+    --fondo: #f3f4f6;
+    --panel: #ffffff;
+    --tarjeta: #ffffff;
+    --suave: #f7f8fa;
+    --texto: #111827;
+    --texto-2: #4b5563;
+    --texto-3: #6b7280;
+    --borde: #e5e7eb;
+    --acento: #2b59c3;
+    --acento-suave: #eaf0fc;
+    --sube: #15803d;
+    --baja: #b91c1c;
+    --aviso: #b45309;
+    --aviso-suave: #fff7ed;
+    --sombra: 0 1px 2px rgba(17, 24, 39, .05), 0 1px 3px rgba(17, 24, 39, .06);
+    --radio: 14px;
+    --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #0d1117; --panel: #111722; --tarjeta: #151c28; --suave: #1a2230;
+      --texto: #e8ecf2; --texto-2: #b3bdcc; --texto-3: #8b96a8; --borde: #263042;
+      --acento: #7aa2ff; --acento-suave: #1b2740; --sube: #4ade80; --baja: #f87171;
+      --aviso: #fbbf24; --aviso-suave: #2a2113; --sombra: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font: 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--acento); }
+  button, select { font: inherit; color: inherit; }
+  .num { font-variant-numeric: tabular-nums; }
+  .sube { color: var(--sube); } .baja { color: var(--baja); }
+  .muted { color: var(--texto-3); }
+
+  /* ---------- estructura ---------- */
+  .layout { display: grid; grid-template-columns: 268px minmax(0, 1fr); min-height: 100vh; }
+  .lateral { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--panel); border-right: 1px solid var(--borde); padding: 22px 14px 18px; display: flex; flex-direction: column; gap: 20px; }
+  main { width: 100%; max-width: 1060px; padding: 30px clamp(16px, 4vw, 44px) 72px; }
+
+  /* marca */
+  .marca { display: flex; align-items: center; gap: 10px; padding: 0 8px; }
+  .marca .logo { width: 36px; height: 36px; border-radius: 10px; background: var(--acento); color: #fff; display: grid; place-items: center; font-size: 19px; flex: none; }
+  .marca b { display: block; font-size: 15px; letter-spacing: -.1px; }
+  .marca small { display: block; font-size: 12px; color: var(--texto-3); }
+
+  /* menú */
+  .menu-titulo { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-3); padding: 0 10px; margin-bottom: 6px; }
+  nav.menu { display: grid; gap: 2px; }
+  nav.menu a { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 9px; color: var(--texto-2); text-decoration: none; font-size: 14px; font-weight: 600; }
+  nav.menu a:hover { background: var(--suave); color: var(--texto); }
+  nav.menu a.activo { background: var(--acento-suave); color: var(--acento); }
+  nav.menu .i { font-size: 16px; text-align: center; }
+  nav.menu .c { font-size: 11.5px; font-weight: 600; color: var(--texto-3); background: var(--suave); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+  nav.menu a.activo .c { background: transparent; color: var(--acento); }
+
+  .archivo { margin-top: auto; border-top: 1px solid var(--borde); padding: 14px 8px 0; display: grid; gap: 8px; }
+  .archivo .fila { display: grid; grid-template-columns: 34px 1fr 34px; gap: 6px; }
+  .archivo button, .archivo select { background: var(--suave); border: 1px solid var(--borde); border-radius: 8px; padding: 6px 8px; cursor: pointer; min-width: 0; }
+  .archivo button:disabled, .archivo select:disabled { opacity: .45; cursor: default; }
+  .archivo .estado { font-size: 12px; color: var(--texto-3); }
+
+  /* barra móvil */
+  .barra-movil { display: none; }
+  .velo { display: none; }
+
+  /* ---------- cabecera del día ---------- */
+  .saludo { margin-bottom: 22px; }
+  .ceja { font-size: 13px; font-weight: 600; color: var(--texto-3); }
+  .ceja::first-letter { text-transform: uppercase; }
+  .saludo h1 { font-size: clamp(28px, 4.4vw, 38px); line-height: 1.12; letter-spacing: -.6px; margin: 4px 0 8px; }
+  .frase { margin: 0; color: var(--texto-2); font-size: 16px; max-width: 70ch; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; color: var(--texto-2); }
+
+  .avisos { display: grid; gap: 8px; margin-bottom: 20px; }
+  .aviso { display: flex; gap: 10px; background: var(--aviso-suave); border: 1px solid color-mix(in srgb, var(--aviso) 35%, transparent); color: var(--texto); border-radius: 12px; padding: 10px 14px; font-size: 14px; }
+
+  /* resumen */
+  .resumen { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 26px; }
+  .resumen .r { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px; padding: 12px 14px; box-shadow: var(--sombra); display: flex; gap: 10px; align-items: flex-start; font-size: 14px; font-weight: 600; line-height: 1.4; }
+  .resumen .r .i { font-size: 20px; line-height: 1.1; }
+
+  /* ---------- bloques ---------- */
+  .bloque { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); padding: 20px 22px 22px; margin-bottom: 18px; scroll-margin-top: 18px; }
+  .bloque-cab { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .bloque-cab .ico { width: 38px; height: 38px; border-radius: 10px; background: var(--acento-suave); display: grid; place-items: center; font-size: 19px; flex: none; }
+  .bloque-cab h2 { margin: 0; font-size: 19px; letter-spacing: -.2px; line-height: 1.2; }
+  .bloque-cab .meta { margin: 2px 0 0; font-size: 12.5px; color: var(--texto-3); }
+  h3 { font-size: 15.5px; margin: 0 0 4px; line-height: 1.35; }
+  h4 { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-3); margin: 18px 0 8px; }
+  h4:first-child { margin-top: 0; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .caja { background: var(--suave); border: 1px solid var(--borde); border-radius: 12px; padding: 14px 16px; }
+  .fuente { font-size: 12.5px; color: var(--texto-3); }
+  .vacio-sec { font-size: 14px; color: var(--texto-3); background: var(--suave); border: 1px dashed var(--borde); border-radius: 10px; padding: 12px 14px; }
+  .ayuda { font-size: 12.5px; color: var(--texto-3); margin-top: 12px; }
+  .lista { list-style: none; margin: 0; padding: 0; }
+
+  /* proyectos */
+  .proy li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borde); font-size: 14.5px; }
+  .proy li:last-child { border-bottom: 0; }
+  .proy .check { width: 18px; height: 18px; border: 2px solid var(--borde); border-radius: 5px; margin-top: 2px; }
+  .proy .urg { border-color: var(--baja); }
+  .siguiente { margin-top: 12px; background: var(--acento-suave); border-radius: 12px; padding: 12px 14px; font-size: 14.5px; }
+  .siguiente b { color: var(--acento); }
+
+  /* tiempo */
+  .tiempo-top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tiempo-top .grande { font-size: 44px; line-height: 1; }
+  .tiempo-top .temps { font-size: 28px; font-weight: 700; letter-spacing: -.5px; }
+  .tiempo-top .temps span { color: var(--texto-3); font-weight: 600; }
+  .tiempo-top .res { flex: 1 1 260px; color: var(--texto-2); font-size: 14.5px; }
+  .alertas { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
+  .alerta { font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .alerta.verde { background: color-mix(in srgb, var(--sube) 14%, transparent); color: var(--sube); }
+  .alerta.amarillo { background: #facc1533; color: #854d0e; }
+  .alerta.naranja { background: #fb923c33; color: #9a3412; }
+  .alerta.rojo { background: color-mix(in srgb, var(--baja) 18%, transparent); color: var(--baja); }
+  @media (prefers-color-scheme: dark) { .alerta.amarillo { color: #fde047; } .alerta.naranja { color: #fdba74; } }
+  .franjas { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+  .franja { background: var(--suave); border: 1px solid var(--borde); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+  .franja b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--texto-3); margin-bottom: 4px; }
+  .franja .t { font-size: 20px; font-weight: 700; }
+  .franja div { color: var(--texto-2); }
+  .dato-linea { margin: 12px 0 0; font-size: 14.5px; }
+
+  /* noticias */
+  .noti { padding: 12px 0; border-bottom: 1px solid var(--borde); }
+  .noti:last-child { border-bottom: 0; }
+  .noti p { margin: 2px 0 6px; font-size: 14.5px; color: var(--texto-2); }
+  .noti-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 12px; color: var(--texto-3); }
+  .sello { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-size: 11.5px; padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--sube) 13%, transparent); color: var(--sube); }
+  .sello.oficial { background: var(--acento-suave); color: var(--acento); }
+  .descartadas { margin-top: 12px; font-size: 12.5px; color: var(--texto-3); }
+
+  /* activos */
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .kpi { background: var(--suave); border: 1px solid var(--borde); border-radius: 12px; padding: 12px 14px; }
+  .kpi .et { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-3); }
+  .kpi .v { font-size: 22px; font-weight: 700; letter-spacing: -.3px; margin-top: 2px; }
+  .kpi .d { font-size: 13px; font-weight: 600; }
+  .barras { display: grid; gap: 8px; margin-top: 4px; }
+  .barra-fila { display: grid; grid-template-columns: minmax(80px, 140px) 1fr 74px; gap: 10px; align-items: center; font-size: 13.5px; }
+  .pista { position: relative; height: 12px; background: var(--suave); border-radius: 6px; }
+  .pista .cero { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--texto-3); }
+  .pista .rel { position: absolute; top: 0; bottom: 0; border-radius: 6px; }
+
+  /* tablas */
+  .tabla { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-3); padding: 8px 10px; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+  td { padding: 10px; border-bottom: 1px solid var(--borde); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th.n, td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td .sub { display: block; font-size: 12px; color: var(--texto-3); font-weight: 400; }
+  tr.destacado td { background: var(--acento-suave); font-weight: 700; }
+
+  /* fútbol */
+  .equipos { display: grid; gap: 12px; align-content: start; }
+  .equipo h3 { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .equipo p { margin: 4px 0; font-size: 14px; }
+  .racha { display: inline-flex; gap: 3px; }
+  .racha span { width: 20px; height: 20px; border-radius: 5px; font-size: 11px; font-weight: 800; display: grid; place-items: center; color: #fff; }
+  .racha .V { background: #16a34a; } .racha .E { background: #8b919c; } .racha .D { background: #dc2626; }
+
+  /* sabías que */
+  .pildoras { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .pildora .tema { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--acento); }
+  .pildora p { margin: 6px 0; font-size: 14.5px; }
+  .pildora .porque { font-size: 13.5px; color: var(--texto-2); }
+
+  footer.pie { margin-top: 26px; font-size: 12.5px; color: var(--texto-3); line-height: 1.6; }
+  .sin-datos { text-align: center; padding: 90px 20px; color: var(--texto-3); font-size: 17px; }
+
+  /* ---------- móvil ---------- */
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    .barra-movil { display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--panel) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--borde); padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top)); }
+    .barra-movil button { display: inline-flex; align-items: center; gap: 6px; background: var(--acento); color: #fff; border: 0; border-radius: 10px; padding: 8px 12px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .barra-movil .donde { flex: 1; min-width: 0; font-weight: 700; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .barra-movil .hoy { font-size: 12.5px; color: var(--texto-3); white-space: nowrap; }
+    .lateral { position: fixed; z-index: 50; left: 0; top: 0; bottom: 0; height: auto; width: min(86vw, 320px); transform: translateX(-104%); transition: transform .22s ease; box-shadow: 0 10px 40px rgba(0, 0, 0, .25); padding-top: max(22px, env(safe-area-inset-top)); }
+    body.menu-abierto .lateral { transform: none; }
+    body.menu-abierto .velo { display: block; position: fixed; inset: 0; z-index: 40; background: rgba(15, 23, 42, .45); }
+    body.menu-abierto { overflow: hidden; }
+    nav.menu a { padding: 11px 10px; font-size: 15px; }
+    main { padding: 18px 14px 60px; }
+    .bloque { padding: 16px 16px 18px; scroll-margin-top: 70px; border-radius: 12px; }
+    .dos { grid-template-columns: 1fr; gap: 18px; }
+    .resumen { grid-template-columns: 1fr; gap: 8px; }
+    .kpis { grid-template-columns: 1fr 1fr; }
+    .kpi .v { font-size: 18px; }
+    .barra-fila { grid-template-columns: 84px 1fr 66px; }
+    table { font-size: 13px; }
+    td, th { padding: 8px 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .lateral { transition: none; } }
+  @media print { .lateral, .barra-movil, .velo { display: none !important; } .layout { display: block; } .bloque { break-inside: avoid; box-shadow: none; } }
+</style>
+</head>
+<body>
+<header class="barra-movil">
+  <button id="abrir" type="button" aria-controls="lateral" aria-expanded="false">☰ Menú</button>
+  <span class="donde" id="donde">Resumen</span>
+  <span class="hoy" id="hoy-corto"></span>
+</header>
+<div class="layout">
+  <aside class="lateral" id="lateral" aria-label="Menú">
+    <div class="marca"><span class="logo" aria-hidden="true">☀️</span><div><b>Asistente de Alex</b><small id="marca-fecha">Parte de la mañana</small></div></div>
+    <div>
+      <div class="menu-titulo">Secciones</div>
+      <nav class="menu" id="menu"></nav>
+    </div>
+    <div class="archivo">
+      <div class="menu-titulo" style="padding:0">Ediciones</div>
+      <div class="fila">
+        <button id="ant" type="button" title="Edición anterior" aria-label="Edición anterior">‹</button>
+        <select id="selfecha" aria-label="Elegir edición"></select>
+        <button id="sig" type="button" title="Edición siguiente" aria-label="Edición siguiente">›</button>
+      </div>
+      <div class="estado" id="estado">Cargando…</div>
+    </div>
+  </aside>
+  <main id="app"></main>
+</div>
+<div class="velo" id="velo"></div>
+
+<!-- Datos incrustados por generar-periodico.ps1: el archivo no carga nada de fuera. -->
+<script id="config" type="application/json">{"indice":["2026-12-17"],"base":"","raiz":"../","generado":"2026-12-17 20:47"}</script>
+<script id="parte" type="application/json">{
+  "fecha": "2026-12-17",
+  "hora": "20:15",
+  "edicion": "Edición pública (automática)",
+  "frase": "Un paso pequeño hoy vale más que un plan perfecto mañana.",
+  "avisos": [],
+  "vistazo": [
+    {
+      "icono": "🌧️",
+      "texto": "Mañana viernes lluvia en Montijo (hasta 100 % por la mañana) y el sábado también (AEMET)"
+    },
+    {
+      "icono": "💨",
+      "texto": "Viento del suroeste de 20-30 km/h entre viernes y sábado (AEMET)"
+    },
+    {
+      "icono": "🚗",
+      "texto": "GTA 6: sin novedades oficiales verificadas hoy"
+    }
+  ],
+  "proyectos": {
+    "pendientes": [
+      {
+        "nombre": "Web pública del parte",
+        "desc": "Poner el secreto CLAUDE_CODE_OAUTH_TOKEN en GitHub, activar Pages y probar el workflow",
+        "urgente": false
+      },
+      {
+        "nombre": "Primera web",
+        "desc": "Aprender a montar una web sencilla y publicarla gratis",
+        "urgente": false
+      }
+    ],
+    "mas": 0,
+    "siguiente_paso": "Dedica 20 min a crear una página index.html con un título y tres párrafos, y ábrela en el navegador."
+  },
+  "tiempo": {
+    "zona": "Montijo (Badajoz)",
+    "sub": "AEMET · predicción por municipio",
+    "icono": "🌫️",
+    "max": 14,
+    "min": 6,
+    "resumen": "Jueves con bruma y sin lluvia; el viernes entra la lluvia con cielo cubierto y el sábado sigue.",
+    "primera_hora": "Hoy solo queda la noche (bruma, ~9 °C, calma). Mañana de 05:00 a 09:00: cubierto con lluvia, ~10-13 °C (AEMET).",
+    "alertas": [],
+    "franjas": [
+      {
+        "franja": "Hoy 18-24 h",
+        "temp": "9°",
+        "cielo": "Bruma",
+        "lluvia": "0 %",
+        "viento": "Calma"
+      },
+      {
+        "franja": "Vie 00-06 h",
+        "temp": "10°",
+        "cielo": "Cubierto con lluvia",
+        "lluvia": "70 %",
+        "viento": "SO 20 km/h"
+      },
+      {
+        "franja": "Vie 06-12 h",
+        "temp": "13°",
+        "cielo": "Cubierto con lluvia",
+        "lluvia": "100 %",
+        "viento": "SO 20 km/h"
+      },
+      {
+        "franja": "Vie 12-18 h",
+        "temp": "13°",
+        "cielo": "Cubierto, lluvia escasa",
+        "lluvia": "25 %",
+        "viento": "SO 10 km/h"
+      },
+      {
+        "franja": "Sáb (día)",
+        "temp": "8-17°",
+        "cielo": "Nuboso con lluvia",
+        "lluvia": "100 %",
+        "viento": "SO 30 km/h"
+      }
+    ],
+    "consejo": "Mañana lleva chubasquero y calzado impermeable: lluvia casi segura por la mañana si trabajas fuera.",
+    "fuentes": [
+      "AEMET"
+    ]
+  },
+  "noticias": {
+    "espana": [],
+    "internacional": []
+  },
+  "inversiones": null,
+  "gaming": {
+    "gta6": {
+      "oficial": [],
+      "nota": null
+    },
+    "otras": []
+  },
+  "futbol": {
+    "jornada": null,
+    "clasificacion": [],
+    "equipos": [
+      {
+        "nombre": "Real Madrid",
+        "racha": null,
+        "ultimo": null,
+        "proximo": null,
+        "jugador": null,
+        "noticias": null,
+        "fuentes": [
+          "El Heraldo (HN)"
+        ]
+      },
+      {
+        "nombre": "FC Barcelona",
+        "racha": null,
+        "ultimo": null,
+        "proximo": null,
+        "jugador": null,
+        "noticias": null,
+        "fuentes": [
+          "laliga.com"
+        ]
+      }
+    ],
+    "laliga_hoy": [],
+    "fuentes": [
+      "laliga.com",
+      "El Heraldo (HN)"
+    ]
+  },
+  "sabias": [
+    {
+      "emoji": "🖥️",
+      "tema": "Informática",
+      "texto": "Ctrl+Shift+T reabre la última pestaña cerrada en Chrome, Edge y Firefox.",
+      "por_que": "Te salva cuando cierras algo sin querer.",
+      "fuente": "Documentación de los navegadores"
+    },
+    {
+      "emoji": "🤖",
+      "tema": "IA",
+      "texto": "Los modelos de lenguaje tienen una 'ventana de contexto': el máximo de texto que pueden tener en cuenta a la vez. Si te pasas, olvidan lo más antiguo.",
+      "por_que": "Si le pides algo largo a una IA, resume antes lo importante y te responderá mejor.",
+      "fuente": "Documentación de Anthropic"
+    },
+    {
+      "emoji": "💼",
+      "tema": "Vida real",
+      "texto": "Un albarán prueba que se ha entregado un material; la factura es el documento fiscal que reclama el pago e incluye el IVA; el presupuesto es solo una oferta previa.",
+      "por_que": "Guarda siempre el albarán firmado: te respalda si hay una discusión sobre lo entregado.",
+      "fuente": "Agencia Tributaria (conceptos generales)"
+    }
+  ],
+  "fuentes": [
+    "AEMET",
+    "Euronews",
+    "laliga.com",
+    "El Heraldo (HN)"
+  ]
+}</script>
+<script>
+(function () {
+  "use strict";
+  var app = document.getElementById("app");
+  function leerJSON(id) {
+    try { return JSON.parse(document.getElementById(id).textContent); } catch (e) { return null; }
+  }
+  var config = leerJSON("config") || {};
+  var parte = leerJSON("parte");
+  var indice = (config.indice || []).slice().sort();
+  var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  var DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+
+  // ---------- utilidades (todo el texto entra como texto, nunca como HTML) ----------
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (attrs[k] == null) continue;
+      if (k === "class") el.className = attrs[k];
+      else el.setAttribute(k, attrs[k]);
+    }
+    for (var i = 2; i < arguments.length; i++) add(el, arguments[i]);
+    return el;
+  }
+  function add(el, c) {
+    if (c == null || c === false) return;
+    if (Array.isArray(c)) { c.forEach(function (x) { add(el, x); }); return; }
+    el.appendChild(typeof c === "object" ? c : document.createTextNode(String(c)));
+  }
+  var nf2 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function eur(n) { return typeof n !== "number" ? "—" : nf2.format(n) + " €"; }
+  function pct(n) { return typeof n !== "number" ? "—" : (n > 0 ? "+" : "") + nf2.format(n) + " %"; }
+  function eurSig(n) { return typeof n !== "number" ? "—" : (n > 0 ? "+" : "") + nf2.format(n) + " €"; }
+  function cls(n) { return typeof n !== "number" ? "" : n > 0 ? "sube" : n < 0 ? "baja" : ""; }
+  function flecha(n) { return typeof n !== "number" ? "" : n > 0 ? "▲ " : n < 0 ? "▼ " : "＝ "; }
+  function partes(iso) { var p = String(iso).slice(0, 10).split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function fechaLarga(iso) { var d = partes(iso); return DIAS[d.getDay()] + ", " + d.getDate() + " de " + MESES[d.getMonth()] + " de " + d.getFullYear(); }
+  function fechaCorta(iso) { var d = partes(iso); return d.getDate() + " " + MESES[d.getMonth()].slice(0, 3); }
+  function lista(x) { return x == null ? [] : Array.isArray(x) ? x.filter(Boolean) : String(x).split(/[,;·]/).map(function (s) { return s.trim(); }).filter(Boolean); }
+  function textoFuentes(x) { return lista(x).join(", "); }
+  // Oculta valores de relleno: si algo no está confirmado, no se enseña.
+  function util(v) { return v != null && v !== "" && !/^\s*(no confirmado|no he podido|no disponible|sin confirmar|n\/d)/i.test(String(v)) && !dudoso(v); }
+  // Frases que delatan un dato dudoso: lo que suena a "no está claro" no se enseña.
+  function dudoso(v) { return /sin contrastar|fuente única|una sola fuente|un solo medio|no confirmad|sin confirmar|no verificad|no se han? podido (contrastar|confirmar|verificar)|se contradicen|rumor|filtraci/i.test(String(v || "")); }
+
+  // ---------- filtro de verificación (las mismas reglas que herramientas/limpiar-publico.js) ----------
+  // Noticia válida: estado "confirmado", 2+ fuentes y fecha de publicación de hoy o de hasta 2 días antes de la edición.
+  // Gaming: "oficial" (1 fuente oficial) o "confirmado" (2+ fuentes), con fecha de hasta 14 días.
+  function diasDesde(fecha) {
+    if (typeof fecha !== "string" || !/^\d{4}-\d{2}-\d{2}/.test(fecha) || !parte) return NaN;
+    return Math.round((partes(parte.fecha) - partes(fecha)) / 86400000);
+  }
+  function fechaValida(fecha, max) { var d = diasDesde(fecha); return d >= 0 && d <= max; }
+  function noticiaValida(n) { return !!n && n.estado === "confirmado" && lista(n.fuentes).length >= 2 && fechaValida(n.fecha, 2); }
+  function gamingValido(x, porDefecto) {
+    if (!x) return false;
+    var est = x.estado || porDefecto, nf = lista(x.fuentes || x.fuente).length;
+    var ok = est === "oficial" ? nf >= 1 : est === "confirmado" ? nf >= 2 : false;
+    return ok && fechaValida(x.fecha, 14);
+  }
+
+  function bloque(id, ico, titulo, meta, cuerpo) {
+    return h("section", { class: "bloque", id: id, "aria-labelledby": "t-" + id },
+      h("header", { class: "bloque-cab" }, h("span", { class: "ico", "aria-hidden": "true" }, ico),
+        h("div", null, h("h2", { id: "t-" + id }, titulo), meta ? h("p", { class: "meta" }, meta) : null)),
+      cuerpo);
+  }
+  function vacio(texto) { return h("div", { class: "vacio-sec" }, texto); }
+
+  // ---------- 1. Hoy: proyectos ----------
+  function secProyectos(p) {
+    if (!p) return null;
+    var pend = p.pendientes || [];
+    return {
+      cuenta: pend.length + (p.mas || 0),
+      cuerpo: h("div", null,
+        pend.length ? h("ul", { class: "lista proy" }, pend.map(function (x) {
+          return h("li", null, h("span", { class: "check" + (x.urgente ? " urg" : ""), "aria-hidden": "true" }),
+            h("div", null, x.urgente ? "🔥 " : "", h("b", null, x.nombre), x.desc ? h("span", { class: "muted" }, " — " + x.desc) : null));
+        })) : vacio("No tienes proyectos pendientes."),
+        p.mas ? h("p", { class: "fuente" }, "+" + p.mas + " más en proyectos.md") : null,
+        p.siguiente_paso ? h("div", { class: "siguiente" }, h("b", null, "Siguiente paso (15-30 min): "), p.siguiente_paso) : null,
+        h("p", { class: "ayuda" }, "Dime «añade…», «marca … como hecho» o «cambia …» y actualizo la lista."))
+    };
+  }
+
+  // ---------- 2. Tiempo ----------
+  function secTiempo(t) {
+    if (!t) return null;
+    var alertas = (t.alertas && t.alertas.length)
+      ? t.alertas.map(function (a) { return h("span", { class: "alerta " + (a.nivel || "amarillo") }, "⚠ " + a.texto); })
+      : h("span", { class: "alerta verde" }, "Sin avisos meteorológicos");
+    return {
+      cuenta: (typeof t.max === "number" ? t.max + "°" : null),
+      cuerpo: h("div", null,
+        h("div", { class: "tiempo-top" },
+          h("span", { class: "grande", "aria-hidden": "true" }, t.icono || "🌤️"),
+          h("div", { class: "temps num" }, (typeof t.max === "number" ? t.max + "°" : "—"), h("span", null, " / " + (typeof t.min === "number" ? t.min + "°" : "—"))),
+          t.resumen ? h("div", { class: "res" }, t.resumen) : null),
+        h("div", { class: "alertas" }, alertas),
+        (t.franjas && t.franjas.length) ? h("div", { class: "franjas" }, t.franjas.map(function (f) {
+          return h("div", { class: "franja" }, h("b", null, f.franja), h("span", { class: "t num" }, f.temp || "—"),
+            f.cielo ? h("div", null, f.cielo) : null,
+            h("div", null, "💧 " + (f.lluvia || "—")), h("div", null, "💨 " + (f.viento || "—")));
+        })) : null,
+        t.primera_hora ? h("p", { class: "dato-linea" }, h("b", null, "A primera hora: "), t.primera_hora) : null,
+        t.consejo ? h("p", { class: "dato-linea" }, h("b", null, "Consejo: "), t.consejo) : null,
+        t.fuentes ? h("p", { class: "fuente" }, "Fuente: " + textoFuentes(t.fuentes)) : null)
+    };
+  }
+
+  // ---------- 3. Noticias (solo verificadas) ----------
+  function itemNoticia(n) {
+    return h("article", { class: "noti" },
+      h("h3", null, n.titulo),
+      n.texto ? h("p", null, n.texto) : null,
+      h("div", { class: "noti-meta" }, h("span", { class: "sello" }, "✔ Verificada"),
+        h("span", null, fechaCorta(n.fecha)), h("span", null, textoFuentes(n.fuentes))));
+  }
+  function secNoticias(n) {
+    if (!n) return null;
+    var es = (n.espana || []).filter(noticiaValida), int = (n.internacional || []).filter(noticiaValida);
+    var fuera = (n.espana || []).length + (n.internacional || []).length - es.length - int.length;
+    function col(titulo, l) { return h("div", null, h("h4", null, titulo), l.length ? l.map(itemNoticia) : vacio("Hoy no hay noticias que pasen el filtro de verificación.")); }
+    return {
+      cuenta: es.length + int.length,
+      cuerpo: h("div", null,
+        h("div", { class: "dos" }, col("España", es), col("Internacional", int)),
+        fuera > 0 ? h("p", { class: "descartadas" }, "Se han descartado " + fuera + (fuera === 1 ? " noticia" : " noticias") + " por no estar confirmadas por dos fuentes fiables con fecha actual.") : null)
+    };
+  }
+
+  // ---------- 4. Activos (datos objetivos, solo edición privada) ----------
+  function barras(pos, campo) {
+    var max = 0;
+    pos.forEach(function (p) { if (typeof p[campo] === "number") max = Math.max(max, Math.abs(p[campo])); });
+    max = max || 1;
+    return h("div", { class: "barras" }, pos.map(function (p) {
+      var v = p[campo], w = typeof v !== "number" ? 0 : Math.abs(v) / max * 50;
+      var estilo = typeof v !== "number" ? "" : (v >= 0 ? "left:50%;width:" + w + "%;background:var(--sube)" : "right:50%;width:" + w + "%;background:var(--baja)");
+      return h("div", { class: "barra-fila" }, h("span", null, p.nombre),
+        h("div", { class: "pista" }, h("div", { class: "cero" }), h("div", { class: "rel", style: estilo })),
+        h("span", { class: "num " + cls(v), style: "text-align:right;font-weight:700" }, pct(v)));
+    }));
+  }
+  // Línea SVG incrustada con el importe total día a día: [{ "fecha": "AAAA-MM-DD", "total_eur": n }]
+  function lineaSemana(serie) {
+    serie = (serie || []).filter(function (p) { return p && typeof p.total_eur === "number"; });
+    if (serie.length < 2) return null;
+    var NS = "http://www.w3.org/2000/svg", W = 640, H = 200, ml = 70, mr = 16, mt = 14, mb = 30;
+    function s(tag, at) { var el = document.createElementNS(NS, tag); for (var k in at) el.setAttribute(k, at[k]); return el; }
+    var vals = serie.map(function (p) { return p.total_eur; });
+    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals), pad = (max - min) * 0.15 || 10;
+    min -= pad; max += pad;
+    function x(i) { return ml + i * (W - ml - mr) / (serie.length - 1); }
+    function y(v) { return mt + (max - v) * (H - mt - mb) / (max - min); }
+    var color = vals[vals.length - 1] >= vals[0] ? "var(--sube)" : "var(--baja)";
+    var svg = s("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", role: "img", "aria-label": "Importe total en la semana" });
+    [min + pad, (min + max) / 2, max - pad].forEach(function (v) {
+      svg.appendChild(s("line", { x1: ml, x2: W - mr, y1: y(v), y2: y(v), style: "stroke:var(--borde)", "stroke-width": 1 }));
+      var t = s("text", { x: ml - 8, y: y(v) + 4, "text-anchor": "end", "font-size": 11, style: "fill:var(--texto-3)" });
+      t.textContent = nf2.format(Math.round(v)).replace(",00", "") + " €"; svg.appendChild(t);
+    });
+    var d = serie.map(function (p, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p.total_eur).toFixed(1); }).join(" ");
+    svg.appendChild(s("path", { d: d + " L" + x(serie.length - 1) + " " + (H - mb) + " L" + ml + " " + (H - mb) + " Z", style: "fill:" + color, opacity: 0.12 }));
+    svg.appendChild(s("path", { d: d, fill: "none", style: "stroke:" + color, "stroke-width": 2.5, "stroke-linejoin": "round" }));
+    serie.forEach(function (p, i) {
+      svg.appendChild(s("circle", { cx: x(i), cy: y(p.total_eur), r: 3.5, style: "fill:" + color }));
+      var f = partes(p.fecha), t = s("text", { x: x(i), y: H - 10, "text-anchor": "middle", "font-size": 11, style: "fill:var(--texto-3)" });
+      t.textContent = DIAS[f.getDay()].slice(0, 3) + " " + f.getDate(); svg.appendChild(t);
+    });
+    return h("div", { style: "margin:6px 0" }, svg);
+  }
+  function secActivos(inv) {
+    if (!inv) return null;
+    var pos = inv.posiciones || [];
+    var conPrecio = pos.some(function (p) { return typeof p.precio_eur === "number"; });
+    var kpis = h("div", { class: "kpis" },
+      h("div", { class: "kpi" }, h("div", { class: "et" }, "Importe total"), h("div", { class: "v num" }, eur(inv.total_eur)),
+        h("div", { class: "d muted" }, inv.fecha_precios || "")),
+      h("div", { class: "kpi" }, h("div", { class: "et" }, "Variación hoy"),
+        h("div", { class: "v num " + cls(inv.variacion_dia_eur) }, flecha(inv.variacion_dia_eur) + eurSig(inv.variacion_dia_eur)),
+        h("div", { class: "d num " + cls(inv.variacion_dia_pct) }, pct(inv.variacion_dia_pct))),
+      typeof inv.eurusd === "number" ? h("div", { class: "kpi" }, h("div", { class: "et" }, "EUR / USD"),
+        h("div", { class: "v num" }, String(inv.eurusd).replace(".", ",")), h("div", { class: "d muted" }, "1 € en dólares")) : null);
+    var tabla = h("div", { class: "tabla" }, h("table", null,
+      h("thead", null, h("tr", null, h("th", null, "Activo"), conPrecio ? h("th", { class: "n" }, "Precio") : null, h("th", { class: "n" }, "Importe"), h("th", { class: "n" }, "Hoy"))),
+      h("tbody", null, pos.map(function (p) {
+        return h("tr", null,
+          h("td", null, h("b", null, p.nombre), p.detalle ? h("span", { class: "sub" }, p.detalle) : null),
+          conPrecio ? h("td", { class: "n" }, eur(p.precio_eur)) : null,
+          h("td", { class: "n" }, eur(p.valor_eur), p.fecha ? h("span", { class: "sub" }, fechaCorta(p.fecha)) : null),
+          h("td", { class: "n " + cls(p.dia_pct) }, flecha(p.dia_pct) + pct(p.dia_pct), h("span", { class: "sub" }, eurSig(p.dia_eur))));
+      }))));
+    var sem = inv.semanal ? h("div", { class: "caja", style: "margin-top:16px" },
+      h("h4", null, "Semana"),
+      inv.semanal.resumen ? h("p", { style: "margin:0 0 6px;font-size:14px" }, inv.semanal.resumen) : null,
+      lineaSemana(inv.semanal.serie),
+      inv.semanal.posiciones ? barras(inv.semanal.posiciones, "semana_pct") : null,
+      (inv.semanal.grafica && typeof config.raiz === "string") ? h("p", { style: "margin:10px 0 0" }, h("a", { href: config.raiz + inv.semanal.grafica }, "Abrir la gráfica semanal grande →")) : null) : null;
+    return {
+      cuenta: typeof inv.variacion_dia_pct === "number" ? flecha(inv.variacion_dia_pct) + pct(inv.variacion_dia_pct) : null,
+      cuerpo: h("div", null, kpis, tabla,
+        pos.length ? h("div", null, h("h4", null, "Variación de hoy por activo"), barras(pos, "dia_pct")) : null,
+        sem,
+        inv.aviso ? h("div", { class: "aviso", style: "margin-top:14px" }, inv.aviso) : null,
+        h("p", { class: "fuente", style: "margin-top:14px" }, "Datos de mercado informativos. No es asesoramiento financiero."))
+    };
+  }
+
+  // ---------- 5. Gaming (solo oficial/confirmado y reciente) ----------
+  function itemGaming(x, tipo) {
+    var est = x.estado || tipo;
+    return h("article", { class: "noti" },
+      h("h3", null, x.titulo),
+      x.texto ? h("p", null, x.texto) : null,
+      h("div", { class: "noti-meta" }, h("span", { class: "sello" + (est === "oficial" ? " oficial" : "") }, est === "oficial" ? "Oficial" : "✔ Confirmado"),
+        h("span", null, fechaCorta(x.fecha)), h("span", null, textoFuentes(x.fuentes || x.fuente))));
+  }
+  function secGaming(g) {
+    if (!g) return null;
+    var gta = g.gta6 || {};
+    var of = (gta.oficial || []).filter(function (x) { return gamingValido(x, "oficial"); });
+    var otras = (g.otras || []).filter(function (x) { return gamingValido(x, null); });
+    return {
+      cuenta: of.length + otras.length,
+      cuerpo: h("div", { class: "dos" },
+        h("div", { class: "caja" }, h("h4", null, "GTA 6"),
+          of.length ? of.map(function (x) { return itemGaming(x, "oficial"); }) : null,
+          util(gta.nota) ? h("p", { style: "margin:6px 0 0;font-size:14px" }, gta.nota) : (of.length ? null : vacio("Sin novedades oficiales verificadas."))),
+        h("div", null, h("h4", null, "Más novedades"), otras.length ? otras.map(function (x) { return itemGaming(x, null); }) : vacio("Sin novedades verificadas.")))
+    };
+  }
+
+  // ---------- 6. Fútbol ----------
+  function secFutbol(f) {
+    if (!f) return null;
+    var tabla = (f.clasificacion && f.clasificacion.length && !dudoso(f.jornada)) ? h("div", { class: "tabla" }, h("table", null,
+      h("thead", null, h("tr", null, h("th", { class: "n" }, "#"), h("th", null, "Equipo"), h("th", { class: "n" }, "PJ"), h("th", { class: "n" }, "Pts"), h("th", { class: "n" }, "DG"))),
+      h("tbody", null, f.clasificacion.map(function (c) {
+        var dest = /madrid|barcelona|barça/i.test(c.equipo) && !/atl/i.test(c.equipo);
+        return h("tr", { class: dest ? "destacado" : null }, h("td", { class: "n" }, c.pos), h("td", null, c.equipo), h("td", { class: "n" }, c.pj), h("td", { class: "n" }, c.pts), h("td", { class: "n" }, c.dg));
+      })))) : vacio("Clasificación no verificada hoy.");
+    var equipos = (f.equipos || []).map(function (e) {
+      var racha = (typeof e.racha === "string" && /^[VED]{1,5}$/.test(e.racha)) ? h("span", { class: "racha", title: "Últimos partidos (el más reciente a la derecha)" }, e.racha.split("").map(function (r) { return h("span", { class: r }, r); })) : null;
+      return h("div", { class: "caja equipo" },
+        h("h3", null, h("span", null, e.nombre), racha),
+        util(e.ultimo) ? h("p", null, h("b", null, "Último: "), e.ultimo) : null,
+        util(e.proximo) ? h("p", null, h("b", null, "Próximo: "), e.proximo) : null,
+        util(e.jugador) ? h("p", null, h("b", null, "Dato: "), e.jugador) : null,
+        util(e.noticias) ? h("p", null, h("b", null, "Hoy: "), e.noticias) : null,
+        e.fuentes ? h("p", { class: "fuente" }, textoFuentes(e.fuentes)) : null);
+    });
+    var hoy = (f.laliga_hoy || []).filter(util);
+    return {
+      cuenta: null,
+      cuerpo: h("div", null,
+        h("div", { class: "dos" },
+          h("div", null, h("h4", null, "Clasificación" + (util(f.jornada) ? " · " + f.jornada : "")), tabla),
+          h("div", { class: "equipos" }, equipos)),
+        hoy.length ? h("div", null, h("h4", null, "LaLiga hoy"), h("ul", { class: "lista proy" }, hoy.map(function (x) { return h("li", { style: "grid-template-columns:1fr" }, x); }))) : null,
+        (f.fuentes || f.actualizado) ? h("p", { class: "fuente", style: "margin-top:10px" },
+          (f.actualizado ? "Datos a " + fechaCorta(f.actualizado) + ". " : "") + (f.fuentes ? "Fuentes: " + textoFuentes(f.fuentes) : "")) : null)
+    };
+  }
+
+  // ---------- 7. ¿Sabías que…? ----------
+  function secSabias(s) {
+    if (!s || !s.length) return null;
+    return {
+      cuenta: s.length,
+      cuerpo: h("div", { class: "pildoras" }, s.map(function (p) {
+        return h("div", { class: "caja pildora" },
+          h("div", { class: "tema" }, (p.emoji || "💡") + " " + p.tema),
+          h("p", null, p.texto),
+          p.por_que ? h("p", { class: "porque" }, "Por qué te sirve: " + p.por_que) : null,
+          p.fuente ? h("p", { class: "fuente" }, "Fuente: " + textoFuentes(p.fuente)) : null);
+      }))
+    };
+  }
+
+  // ---------- montaje ----------
+  var menu = document.getElementById("menu"), donde = document.getElementById("donde");
+
+  function pintar(d) {
+    app.innerHTML = ""; menu.innerHTML = "";
+    document.title = "Asistente de Alex — " + fechaLarga(d.fecha);
+    document.getElementById("marca-fecha").textContent = fechaLarga(d.fecha);
+    document.getElementById("hoy-corto").textContent = DIAS[partes(d.fecha).getDay()].slice(0, 3) + " " + fechaCorta(d.fecha);
+    var zona = (d.tiempo && d.tiempo.zona) || "";
+    var secciones = [
+      ["hoy", "📋", "Hoy y proyectos", "Lo prioritario para empezar", secProyectos(d.proyectos)],
+      ["tiempo", "🌦️", "El tiempo", (zona ? zona + " · " : "") + ((d.tiempo && d.tiempo.sub) || "Previsión del día"), secTiempo(d.tiempo)],
+      ["noticias", "📰", "Noticias verificadas", "Solo confirmadas por 2+ fuentes fiables, con fecha", secNoticias(d.noticias)],
+      ["activos", "📈", "Activos", "Importe, fecha y variación del día", secActivos(d.inversiones)],
+      ["gaming", "🎮", "Gaming", "Solo oficial o confirmado · sin spoilers", secGaming(d.gaming)],
+      ["futbol", "⚽", "Fútbol", "LaLiga · Real Madrid · Barça", secFutbol(d.futbol)],
+      ["sabias", "💡", "¿Sabías que…?", "Píldoras útiles del día", secSabias(d.sabias)]
+    ].filter(function (s) { return s[4]; });
+
+    // menú lateral / cajón móvil
+    add(menu, h("a", { href: "#resumen", "data-sec": "resumen" }, h("span", { class: "i", "aria-hidden": "true" }, "☀️"), h("span", null, "Resumen"), null));
+    secciones.forEach(function (s) {
+      var c = s[4].cuenta;
+      add(menu, h("a", { href: "#" + s[0], "data-sec": s[0] }, h("span", { class: "i", "aria-hidden": "true" }, s[1]), h("span", null, s[2]),
+        (c != null && c !== "") ? h("span", { class: "c" }, String(c)) : null));
+    });
+
+    var avisos = (d.avisos || []).filter(function (a) { return a && !dudoso(a); });
+    var vistazo = (d.vistazo || []).filter(function (v) { return v && v.texto && !dudoso(v.texto); });
+    var chips = [];
+    if (zona) chips.push(h("span", { class: "chip" }, "📍 " + zona));
+    if (d.tiempo && typeof d.tiempo.max === "number") chips.push(h("span", { class: "chip num" }, (d.tiempo.icono || "🌤️") + " " + d.tiempo.max + "° / " + (typeof d.tiempo.min === "number" ? d.tiempo.min + "°" : "—")));
+    if (d.hora) chips.push(h("span", { class: "chip" }, "🕐 Generado a las " + d.hora));
+
+    add(app, [
+      h("div", { class: "saludo", id: "resumen" },
+        h("div", { class: "ceja" }, fechaLarga(d.fecha) + (d.edicion ? " · " + d.edicion : "")),
+        h("h1", null, "Buenos días, Alex"),
+        d.frase ? h("p", { class: "frase" }, d.frase) : null,
+        chips.length ? h("div", { class: "chips" }, chips) : null),
+      avisos.length ? h("div", { class: "avisos", role: "note" }, avisos.map(function (a) { return h("div", { class: "aviso" }, h("span", { "aria-hidden": "true" }, "⚠️"), h("span", null, a)); })) : null,
+      vistazo.length ? h("div", null, h("h4", null, "De un vistazo"),
+        h("div", { class: "resumen" }, vistazo.map(function (v) { return h("div", { class: "r" }, h("span", { class: "i", "aria-hidden": "true" }, v.icono), h("span", null, v.texto)); }))) : null,
+      secciones.map(function (s) { return bloque(s[0], s[1], s[2], s[3], s[4].cuerpo); }),
+      h("footer", { class: "pie" },
+        (d.fuentes ? "Fuentes consultadas: " + textoFuentes(d.fuentes) + ". " : "") +
+        "Solo se muestran noticias confirmadas y con fecha; lo dudoso se descarta." +
+        (d.inversiones ? " Los datos de activos son informativos, no asesoramiento financiero." : ""))
+    ]);
+    activarMenu();
+  }
+
+  // Cajón del menú en móvil
+  var abrir = document.getElementById("abrir"), velo = document.getElementById("velo");
+  function menuAbierto(si) { document.body.classList.toggle("menu-abierto", si); abrir.setAttribute("aria-expanded", si ? "true" : "false"); }
+  abrir.onclick = function () { menuAbierto(!document.body.classList.contains("menu-abierto")); };
+  velo.onclick = function () { menuAbierto(false); };
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") menuAbierto(false); });
+  menu.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a")) menuAbierto(false); });
+
+  // Marca en el menú la sección que estás leyendo
+  function activarMenu() {
+    var enlaces = [].slice.call(menu.querySelectorAll("a"));
+    function marcar(id) {
+      enlaces.forEach(function (a) { var si = a.getAttribute("data-sec") === id; a.classList.toggle("activo", si); if (si) donde.textContent = a.children[1].textContent; });
+    }
+    marcar("resumen");
+    if (!("IntersectionObserver" in window)) return;
+    var obs = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) { if (en.isIntersecting) marcar(en.target.id); });
+    }, { rootMargin: "-35% 0px -60% 0px" });
+    enlaces.forEach(function (a) { var el = document.getElementById(a.getAttribute("data-sec")); if (el) obs.observe(el); });
+  }
+
+  // ---------- ediciones guardadas ----------
+  // Cada edición es un HTML autocontenido en la carpeta de archivo; config.base es la ruta hasta ella.
+  var sel = document.getElementById("selfecha"), est = document.getElementById("estado");
+  var bAnt = document.getElementById("ant"), bSig = document.getElementById("sig");
+
+  if (!parte || !parte.fecha) {
+    add(app, h("div", { class: "sin-datos" }, "Todavía no hay datos. Escribe /manana en Claude Code."));
+    est.textContent = "Sin datos"; bAnt.disabled = bSig.disabled = sel.disabled = true;
+    return;
+  }
+  if (indice.indexOf(parte.fecha) < 0) { indice.push(parte.fecha); indice.sort(); }
+  indice.slice().reverse().forEach(function (f) { sel.appendChild(h("option", { value: f }, fechaLarga(f))); });
+  sel.value = parte.fecha;
+
+  var i = indice.indexOf(parte.fecha);
+  var navegable = typeof config.base === "string";
+  function ir(fecha) { if (fecha && navegable) location.href = config.base + fecha + ".html"; }
+  bAnt.disabled = !navegable || i <= 0;
+  bSig.disabled = !navegable || i >= indice.length - 1;
+  sel.disabled = !navegable || indice.length < 2;
+  bAnt.onclick = function () { ir(indice[i - 1]); };
+  bSig.onclick = function () { ir(indice[i + 1]); };
+  sel.onchange = function () { ir(sel.value); };
+
+  pintar(parte);
+  est.textContent = indice.length + (indice.length === 1 ? " edición guardada" : " ediciones guardadas");
+})();
+</script>
+</body>
+</html>

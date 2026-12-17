@@ -1,0 +1,21 @@
+# --- PRIVADO: nunca se sube (el repo es publico) ---
+# Activos / inversiones
+cartera.json
+historial_cartera.json
+# Perfil personal
+CLAUDE.local.md
+*.local.md
+# Edicion privada del asistente (lleva la seccion de activos)
+periodico.html
+briefings/
+# Secretos por si acaso
+.env
+.env.*
+*.token
+
+# Ajustes personales de Claude Code en este PC
+.claude/settings.local.json
+
+# Carpeta temporal de la web (la crea el workflow)
+_site/
+*.log

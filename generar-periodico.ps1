@@ -1,0 +1,73 @@
+# Genera el periodico como archivos HTML UNICOS y AUTOCONTENIDOS (sin fetch ni .js externos).
+# Lee los datos de <Datos>/AAAA-MM-DD.json y los incrusta en plantilla/periodico.plantilla.html.
+# Si un JSON no es valido, se salta y no toca lo que ya habia.
+#
+# Edicion PRIVADA (tu PC, con inversiones) - valores por defecto:
+#   powershell -NoProfile -ExecutionPolicy Bypass -File .\generar-periodico.ps1
+#   -> periodico.html + briefings/archivo/AAAA-MM-DD.html
+#
+# Edicion PUBLICA (GitHub Pages, sin inversiones) - la usa .github/workflows/manana.yml:
+#   pwsh ./generar-periodico.ps1 -Datos publico/datos -Archivo publico/archivo -Salida publico/index.html -Base "archivo/"
+param(
+  [string]$Datos   = "briefings/datos",     # carpeta con los JSON de cada dia
+  [string]$Archivo = "briefings/archivo",   # carpeta donde se deja una pagina por dia
+  [string]$Salida  = "periodico.html",      # pagina con la edicion mas reciente
+  [string]$Base    = "briefings/archivo/",  # ruta desde $Salida hasta $Archivo (para Anterior/Siguiente)
+  [string]$RaizDesdeArchivo = "../../"      # ruta desde $Archivo hasta la raiz del proyecto
+)
+
+$ErrorActionPreference = "Stop"
+$raiz      = $PSScriptRoot
+$plantilla = Join-Path $raiz "plantilla/periodico.plantilla.html"
+$dirDatos  = Join-Path $raiz $Datos
+$dirArch   = Join-Path $raiz $Archivo
+$rutaSal   = Join-Path $raiz $Salida
+$utf8      = New-Object System.Text.UTF8Encoding $false
+
+if (-not (Test-Path $plantilla)) { Write-Error "No encuentro la plantilla: $plantilla"; exit 1 }
+New-Item -ItemType Directory -Force $dirArch | Out-Null
+New-Item -ItemType Directory -Force (Split-Path $rutaSal -Parent) | Out-Null
+$html = [IO.File]::ReadAllText($plantilla, [Text.Encoding]::UTF8)
+if (-not $html.Contains("__PARTE__") -or -not $html.Contains("__CONFIG__")) { Write-Error "La plantilla no tiene los marcadores __PARTE__ / __CONFIG__"; exit 1 }
+
+# 1) Leer y validar todos los dias
+$dias = @{}
+Get-ChildItem $dirDatos -Filter "????-??-??.json" -File -ErrorAction SilentlyContinue | ForEach-Object {
+  $fecha = $_.BaseName
+  $texto = [IO.File]::ReadAllText($_.FullName, [Text.Encoding]::UTF8).Trim()
+  if ($texto.Length -gt 0 -and [int][char]$texto[0] -eq 0xFEFF) { $texto = $texto.Substring(1) }
+  try {
+    $null = $texto | ConvertFrom-Json
+    # Se comprueba sobre el texto (pwsh 7 convierte fechas en DateTime al leer JSON)
+    if ($texto -notmatch ('"fecha"\s*:\s*"' + [regex]::Escape($fecha) + '"')) { throw "el campo 'fecha' no coincide con el nombre del archivo ($fecha)" }
+    $dias[$fecha] = $texto
+  } catch {
+    Write-Warning "JSON NO VALIDO en $fecha.json -> se salta. Detalle: $($_.Exception.Message)"
+  }
+}
+if ($dias.Count -eq 0) { Write-Error "No hay ningun JSON valido en $dirDatos"; exit 1 }
+
+$indice = @($dias.Keys | Sort-Object)
+$indiceJson = '[' + (($indice | ForEach-Object { '"' + $_ + '"' }) -join ',') + ']'
+
+# Incrusta JSON dentro de <script type="application/json"> de forma segura: cada '<' pasa a
+# la secuencia JSON barra-u-003c, asi un texto como </script> no puede romper la pagina.
+$escapeMenor = [string][char]92 + 'u003c'
+function Get-JsonSeguro([string]$json) { return $json.Replace('<', $escapeMenor) }
+
+function New-Pagina([string]$fecha, [string]$base, [string]$raizRel) {
+  $config = '{"indice":' + $indiceJson + ',"base":"' + $base + '","raiz":"' + $raizRel + '","generado":"' + (Get-Date -Format "yyyy-MM-dd HH:mm") + '"}'
+  # Primero CONFIG y luego PARTE, para que el texto del parte nunca se confunda con un marcador
+  return $html.Replace("__CONFIG__", (Get-JsonSeguro $config)).Replace("__PARTE__", (Get-JsonSeguro $dias[$fecha]))
+}
+
+# 2) Una pagina autocontenida por dia
+foreach ($f in $indice) {
+  [IO.File]::WriteAllText((Join-Path $dirArch "$f.html"), (New-Pagina $f "" $RaizDesdeArchivo), $utf8)
+}
+
+# 3) La edicion mas reciente
+$ultima = $indice[-1]
+[IO.File]::WriteAllText($rutaSal, (New-Pagina $ultima $Base ""), $utf8)
+
+Write-Host "OK: $Salida generado con la edicion $ultima ($($indice.Count) ediciones en $Archivo)."

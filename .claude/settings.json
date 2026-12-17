@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(manana)",
+      "WebSearch",
+      "WebFetch",
+      "Read",
+      "Glob",
+      "Grep",
+      "Write(./briefings/**)",
+      "Edit(./briefings/**)",
+      "Write(./historial_cartera.json)",
+      "Edit(./historial_cartera.json)"
+    ]
+  }
+}
