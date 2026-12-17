@@ -1,11 +1,10 @@
 {
-  "_regla": "ESTE ARCHIVO SE PUBLICA EN LA WEB. Solo se cambia (activos, cantidades o autorizacion) con permiso explicito de Alex en el chat. Si 'autorizado' no es true, la web publica no muestra activos. La web solo ensena nombre, importe, fecha y variacion diaria: nunca las cantidades.",
   "autorizado": true,
   "autorizado_el": "2026-12-17",
   "activos": [
-    { "nombre": "NVIDIA",    "yahoo": "NVDA", "tipo": "accion",  "cantidad": 4.46 },
-    { "nombre": "Microsoft", "yahoo": "MSFT", "tipo": "accion",  "cantidad": 0.77 },
-    { "nombre": "Amazon",    "yahoo": "AMZN", "tipo": "accion",  "cantidad": 0.46 },
-    { "nombre": "Oro",       "yahoo": "GC=F", "tipo": "materia", "cantidad": 0.2194 }
+    { "nombre": "NVIDIA",    "simbolo": "NVDA", "cantidad": 4.46 },
+    { "nombre": "Microsoft", "simbolo": "MSFT", "cantidad": 0.77 },
+    { "nombre": "Amazon",    "simbolo": "AMZN", "cantidad": 0.46 },
+    { "nombre": "Oro",       "simbolo": "GC=F", "cantidad": 0.2194 }
   ]
 }

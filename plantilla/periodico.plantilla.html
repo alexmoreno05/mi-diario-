@@ -916,17 +916,82 @@
     posiciones.forEach(function (p) { if (typeof p.invertido === "number") invertido += p.invertido; else conInv = false; });
     return { puntos: puntos, posiciones: posiciones, invertido: conInv ? invertido : null };
   }
-  // Activos de la web pública (bloque "seguimiento"): solo nombre, mercado e importe de cada día en €.
+  // Activos de la web pública (bloque "seguimiento"): solo nombre, símbolo, fechas e importe de cada día en €.
   // Se adapta al formato de la cartera, con el importe como "precio" de una unidad.
+  var SIMB_VISTA = { "GC=F": "XAU" };
   function deSeguimiento(sg) {
     if (!sg || !(sg.posiciones || []).length) return null;
+    var vivos = {};
+    sg.posiciones.forEach(function (p) { if (p.vivo) vivos[p.nombre] = p.vivo; });
     return {
-      soloImportes: true,
+      soloImportes: true, vivo: sg.vivo || null, vivos: vivos, cotizando: sg.cotizando || [],
       activos: sg.posiciones.map(function (p, i) {
-        return { id: "s" + i, moneda: "EUR", mercado: p.mercado, serie: (p.serie || []).map(function (x) { return { f: x.f, c: x.eur, eur: x.eur }; }) };
+        return { id: "s" + i, moneda: "EUR", mercado: SIMB_VISTA[p.simbolo] || p.simbolo || "", serie: (p.serie || []).map(function (x) { return { f: x.f, c: x.eur, eur: x.eur }; }) };
       }),
       posiciones: sg.posiciones.map(function (p, i) { return { nombre: p.nombre, serie: "s" + i, cantidad: 1 }; })
     };
+  }
+
+  // ---------- Activos en directo (solo página principal, con conexión) ----------
+  // Mientras la bolsa de cada activo está abierta, el importe se mueve con la cotización del momento
+  // (CNBC, sin clave): importe = (importe del último cierre / precio de ese cierre) × precio actual en €.
+  // Con la bolsa cerrada no se inventa nada: solo se añade un cierre más nuevo que el de la edición, si lo hay.
+  var CNBC = { "GC=F": "@GC.1" };
+  var VIVO = { timer: null, escuchando: false };
+  var horaMadridCorta = new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit" });
+  function repintarActivos(sgv) {
+    var cont = document.getElementById("activos-cuerpo");
+    if (!cont || cont.querySelector(".graf:hover")) return;   // no se mueve mientras lo estás mirando con el ratón
+    var x = secMiEspacio(deSeguimiento(sgv), null);
+    if (!x) return;
+    cont.parentNode.replaceChild(x.cuerpo, cont);
+    if (x.tras) x.tras();
+    var c = document.querySelector('nav.menu a[data-sec="activos"] .c');
+    if (c && x.cuenta) c.textContent = x.cuenta;
+  }
+  function activosEnDirecto(sg) {
+    if (!ULTIMA || !window.fetch || !sg || !(sg.posiciones || []).length) return;
+    var simbolos = sg.posiciones.map(function (p) { return CNBC[p.simbolo] || p.simbolo; }).concat(["EUR="]);
+    var url = "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=" + encodeURIComponent(simbolos.join("|")) +
+      "&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json";
+    function num(t) { var n = parseFloat(String(t == null ? "" : t).replace(/,/g, "")); return isFinite(n) ? n : null; }
+    function cuando(t) { var d = new Date(String(t || "").replace(/([+-]\d{2})(\d{2})$/, "$1:$2")); return isNaN(d) ? null : d; }
+    function luego(ms) { clearTimeout(VIVO.timer); VIVO.timer = setTimeout(ciclo, ms); }
+    function ciclo() {
+      if (document.hidden) { luego(60000); return; }
+      fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (o) {
+        var por = {};
+        (((o || {}).FormattedQuoteResult || {}).FormattedQuote || []).forEach(function (q) { por[q.symbol] = q; });
+        var fx = por["EUR="] ? num(por["EUR="].last) : null;
+        var copia = JSON.parse(JSON.stringify(sg)), abierto = false, ultimaHora = null, cambiado = false, cotizando = [];
+        copia.posiciones.forEach(function (p) {
+          var q = por[CNBC[p.simbolo] || p.simbolo], ref = p.ref, serie = p.serie || [];
+          if (!q || !ref || !ref.precio_eur || !serie.length) return;
+          var base = serie.filter(function (x) { return x.f === ref.f; })[0];
+          var last = num(q.last), precio = last == null ? null : (q.currencyCode === "EUR" ? last : (fx ? last / fx : null));
+          var fSes = String(q.last_time || "").slice(0, 10), ult = serie[serie.length - 1];
+          if (!base || precio == null || !/^\d{4}-\d{2}-\d{2}$/.test(fSes) || fSes < ult.f) return;
+          var activa = q.curmktstatus === "REG_MKT";
+          if (!activa && fSes === ult.f) return;   // cerrada y sin cierre nuevo: se queda el dato de la edición
+          var imp = Math.round(base.eur / ref.precio_eur * precio * 100) / 100;
+          if (fSes === ult.f) ult.eur = imp; else serie.push({ f: fSes, eur: imp });
+          cambiado = true;
+          if (activa) {
+            abierto = true; cotizando.push(p.nombre);
+            var d = cuando(q.last_time);
+            p.vivo = d ? horaMadridCorta.format(d) : "ahora";
+            if (d && (!ultimaHora || d > ultimaHora)) ultimaHora = d;
+          }
+        });
+        if (cambiado) { copia.vivo = abierto ? (ultimaHora ? horaMadridCorta.format(ultimaHora) : "ahora") : null; copia.cotizando = cotizando; repintarActivos(copia); }
+        luego(abierto ? 60000 : 15 * 60000);   // abierta: cada minuto; cerrada: mira cada 15 min por si abre
+      }).catch(function () { luego(5 * 60000); /* sin conexión: se queda el dato de la edición */ });
+    }
+    if (!VIVO.escuchando) {
+      VIVO.escuchando = true;
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) luego(500); });
+    }
+    ciclo();
   }
   var ESP = { modo: "dia", rango: "1M", pintar: null, animado: false };
   function secMiEspacio(ca, inv) {
@@ -981,9 +1046,9 @@
       return {
         cuenta: flecha(hoy.pct) + pct(hoy.pct),
         tras: function () { pintar(); },
-        cuerpo: h("div", null,
+        cuerpo: h("div", { id: "activos-cuerpo" },
           h("div", { class: "heroe" },
-            h("div", null, h("div", { class: "et" }, "Importe total · cierre del " + fechaSesion(hoy.f)),
+            h("div", null, h("div", { class: "et" }, ca.vivo ? [h("span", { class: "vivo" }, "● En directo · " + ca.vivo), " · cotizando ahora: " + ca.cotizando.join(", ")] : "Importe total · cierre del " + fechaSesion(hoy.f)),
               h("div", { class: "v" }, eur(total)),
               h("div", { class: "d " + cls(hoy.cambio) }, flecha(hoy.cambio) + eurSig(hoy.cambio) + " (" + pct(hoy.pct) + ")", h("small", null, "vs. " + fechaSesion(pts[pts.length - 2].f))))),
           h("dl", { class: "cifras" },
@@ -996,12 +1061,14 @@
             h("tbody", null, r.posiciones.map(function (p) {
               return h("tr", null,
                 h("td", null, h("b", null, p.nombre), p.detalle ? h("span", { class: "sub" }, p.detalle) : null),
-                h("td", { class: "n" }, eur(p.valor), p.fecha ? h("span", { class: "sub" }, "cierre " + fechaCorta(p.fecha)) : null),
+                h("td", { class: "n" }, eur(p.valor), ca.vivos && ca.vivos[p.nombre] ? h("span", { class: "sub vivo" }, "en directo " + ca.vivos[p.nombre])
+                  : p.fecha ? h("span", { class: "sub" }, "cierre " + fechaCorta(p.fecha)) : null),
                 h("td", { class: "n " + cls(p.diaPct) }, flecha(p.diaPct) + pct(p.diaPct), h("span", { class: "sub" }, eurSig(p.diaEur))));
             })))),
           h("ul", { class: "notas" },
             h("li", null, "Importe de cada día con el cierre de su bolsa pasado a euros con el EUR/USD de ese día. El oro va con el futuro COMEX."),
-            h("li", null, "Fuente: Yahoo Finance (cotización diferida). Datos de mercado informativos. No es asesoramiento financiero.")))
+            h("li", null, "Con la bolsa abierta y la página abierta, el importe de hoy se actualiza solo cada minuto con la cotización del momento."),
+            h("li", null, "Fuentes: Yahoo Finance (cierres) y CNBC (en directo). Datos de mercado informativos. No es asesoramiento financiero.")))
       };
     }
     var notas = [
@@ -1281,6 +1348,7 @@
     activarMenu();
     tiempoEnDirecto(d.tiempo);
     futbolEnDirecto(d.futbol);
+    if (!auto.cartera && auto.seguimiento) activosEnDirecto(auto.seguimiento);
   }
   var redimensionar = null, anchoPrevio = window.innerWidth;
   window.addEventListener("resize", function () {

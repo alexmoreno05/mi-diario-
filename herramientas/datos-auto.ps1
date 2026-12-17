@@ -128,8 +128,8 @@ if ($Activos -and (Test-Path $Activos)) {
   if ($pj.autorizado -eq $true) {
     $pubJson = $pj
     foreach ($p in @($pj.activos)) {
-      if (-not $p.yahoo -or $null -eq $p.cantidad) { continue }
-      $pubActivos += @{ id = [string]$p.yahoo; nombre = [string]$p.nombre; tipo = $(if ($p.tipo -eq "materia") { "materia" } else { "accion" }); mercado = ""; opcional = $true }
+      if (-not $p.simbolo -or $null -eq $p.cantidad) { continue }
+      $pubActivos += @{ id = [string]$p.simbolo; nombre = [string]$p.nombre; tipo = "accion"; mercado = ""; opcional = $true }
     }
   } else {
     Write-Host "Activos: el archivo no tiene autorizacion de Alex ('autorizado': true); no se publican."
@@ -235,18 +235,22 @@ $seguimiento = $null
 if ($pubJson) {
   $pos = @()
   foreach ($p in @($pubJson.activos)) {
-    $s = @($listaPub | Where-Object { $_.id -eq [string]$p.yahoo })[0]
+    $s = @($listaPub | Where-Object { $_.id -eq [string]$p.simbolo })[0]
     if (-not $s) { continue }
     $imp = New-Object System.Collections.ArrayList
+    $ref = $null
     foreach ($x in $s.serie) {
       $pe = $(if ($null -ne $x.eur) { $x.eur } elseif ($s.moneda -eq "EUR") { $x.c } else { $null })
       if ($null -eq $pe) { continue }
       [void]$imp.Add([ordered]@{ f = $x.f; eur = Get-Redondeo ([double]$p.cantidad * [double]$pe) 2 })
+      $ref = [ordered]@{ f = $x.f; precio_eur = $pe }
     }
-    if ($imp.Count) { $pos += [ordered]@{ nombre = [string]$p.nombre; mercado = $s.mercado; abierto = $s.abierto; hora_precio = $s.hora_precio; serie = $imp } }
+    # Solo nombre, simbolo, fechas y numeros. "ref" (ultimo cierre en EUR) permite a la pagina
+    # mover el importe en directo con la cotizacion del momento mientras la bolsa esta abierta.
+    if ($imp.Count) { $pos += [ordered]@{ nombre = [string]$p.nombre; simbolo = [string]$p.simbolo; serie = $imp; ref = $ref } }
   }
   if ($pos.Count) {
-    $seguimiento = [ordered]@{ fuente = "Yahoo Finance (cotizacion diferida)"; generado = Get-Ahora; posiciones = $pos }
+    $seguimiento = [ordered]@{ generado = Get-Ahora; posiciones = $pos }
     Write-Host "Activos publicos: OK ($($pos.Count) activos, solo importes)."
   }
 }

@@ -67,7 +67,7 @@ Las cifras (temperatura actual, máx/mín, cielo, lluvia %, viento y rachas, por
 ### 4. 📈 MERCADO GENERAL Y MI ESPACIO (datos objetivos)
 Son **dos secciones separadas** y las dos se montan solas con `datos-auto.ps1`:
 - **Mercado general** (pública y privada): IBEX 35, Euro Stoxx 50, S&P 500, Nasdaq 100, EUR/USD, oro, Brent y bitcoin, con gráfico interactivo, cierre de cada sesión en la hora de su bolsa y variación diaria. Aquí no van tus posiciones.
-- **Activos** (web pública, en la nube): importe, fecha y variación diaria de los activos de `herramientas/activos-publicos.json`, con gráfico de **cuánto sube o baja cada día** (€). Lo monta el workflow (`datos-auto.ps1 -Activos`, bloque `seguimiento`); la web nunca enseña cantidades. Ese archivo **solo se cambia con permiso explícito de Alex** y sin `"autorizado": true` no se publica nada.
+- **Activos** (web pública, en la nube): importe, fecha y variación diaria de los activos de `herramientas/activos-publicos.json`, con gráfico de **cuánto sube o baja cada día** (€). Lo monta el workflow (`datos-auto.ps1 -Activos`, bloque `seguimiento`: solo nombre, símbolo, fechas e importes); la web nunca enseña cantidades ni menciona plataformas o brókers, y con la bolsa abierta mueve el importe en directo (CNBC). Ese archivo **solo se cambia con permiso explícito de Alex** y sin `"autorizado": true` no se publica nada.
 - **Mi espacio** (solo edición privada en mi PC, opcional): tus posiciones de `cartera.json` con invertido, desde la compra y efectivo. Sale del bloque `cartera` de `HOY.auto.json` y nunca va a la web.
 Presenta todo como **datos de mercado objetivos**: importe, fecha del precio y si han subido o bajado. Sin valoraciones personales, sin escenarios ni predicciones.
 

@@ -10,7 +10,7 @@ Este proyecto es mi asistente de mañana. Cada día a las 05:30 (y al escribir `
 ## Regla estricta de publicación
 - **Nunca publiques ninguna información sin mi permiso explícito en el chat**, aunque sean datos ficticios o desvinculados de mí. Eso incluye añadir o cambiar activos o cantidades en `herramientas/activos-publicos.json`, tocar su `autorizado`, subir datos nuevos a la web o al repo, o crear categorías de información nuevas.
 - El permiso es para lo concreto que te autorizo, no vale para cambios posteriores. Si dudas, pregúntame antes de hacer commit o push.
-- Lo que ya está autorizado y se publica solo cada día: tiempo, noticias verificadas, mercado general, gaming, fútbol, "¿sabías que…?" y los activos de `herramientas/activos-publicos.json` (autorizados el 2026-12-17: NVIDIA, Microsoft, Amazon y oro; en la web solo nombre, importe, fecha y variación diaria).
+- Lo que ya está autorizado y se publica solo cada día: tiempo, noticias verificadas, mercado general, gaming, fútbol, "¿sabías que…?" y los activos de `herramientas/activos-publicos.json` (autorizados el 2026-12-17: NVIDIA, Microsoft, Amazon y oro; en la web solo nombre, símbolo, importe, fecha y variación diaria, sin mencionar plataformas ni brókers; con la bolsa abierta el importe se mueve en directo con la cotización de CNBC).
 
 ## Privacidad (el repo es público)
 - Nunca escribas en archivos que se suben (todo lo que no está en `.gitignore`) datos personales: edad, trabajo, familia, correos ni rutas de mi PC; ni cartera ni importes, salvo lo autorizado en `herramientas/activos-publicos.json`.

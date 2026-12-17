@@ -3,7 +3,7 @@
 // - Quita lo personal: inversiones del parte, proyectos y, en los AAAA-MM-DD.auto.json, el bloque
 //   "cartera" (Mi espacio; solo se crea en local, esto es una red de seguridad). El bloque
 //   "seguimiento" (activos publicos) solo se queda si herramientas/activos-publicos.json tiene
-//   "autorizado": true, y solo con nombre, mercado e importes con fecha (nunca cantidades).
+//   "autorizado": true, y solo con nombre, simbolo, fechas e importes (nunca cantidades).
 //   El tiempo, el mercado general y LaLiga de los .auto.json son datos publicos y no se tocan.
 // - Regla de CONSENSO (noticias y videojuegos): solo se publica lo que cuentan 2+ fuentes distintas
 //   (al menos una, medio de referencia: herramientas/fuentes-referencia.json)
@@ -134,19 +134,19 @@ if (require.main === module) {
       if (!a) continue;
       const antes = JSON.stringify(a);
       delete a.cartera;
-      // Activos publicos: solo si Alex los ha autorizado, y solo nombre, mercado e importes con fecha
+      // Activos publicos: solo si Alex los ha autorizado, y solo nombre, simbolo, fechas y numeros
       if (a.seguimiento !== undefined) {
         const ok = PUB && PUB.autorizado === true;
-        const nombres = ok ? (PUB.activos || []).map((x) => String(x.nombre)) : [];
+        const autorizados = ok ? (PUB.activos || []).map((x) => String(x.nombre) + "|" + String(x.simbolo)) : [];
+        const fecha = (f) => /^\d{4}-\d{2}-\d{2}$/.test(String(f));
         const pos = ok ? (a.seguimiento.posiciones || [])
-          .filter((p) => p && nombres.indexOf(String(p.nombre)) >= 0)
+          .filter((p) => p && autorizados.indexOf(String(p.nombre) + "|" + String(p.simbolo)) >= 0)
           .map((p) => ({
-            nombre: String(p.nombre), mercado: String(p.mercado || ""), abierto: !!p.abierto,
-            hora_precio: typeof p.hora_precio === "string" ? p.hora_precio : null,
-            serie: (p.serie || []).filter((x) => x && typeof x.eur === "number" && /^\d{4}-\d{2}-\d{2}$/.test(String(x.f)))
-              .map((x) => ({ f: String(x.f), eur: x.eur })),
+            nombre: String(p.nombre), simbolo: String(p.simbolo),
+            serie: (p.serie || []).filter((x) => x && typeof x.eur === "number" && fecha(x.f)).map((x) => ({ f: String(x.f), eur: x.eur })),
+            ref: p.ref && fecha(p.ref.f) && typeof p.ref.precio_eur === "number" ? { f: String(p.ref.f), precio_eur: p.ref.precio_eur } : null,
           })) : [];
-        if (pos.length) a.seguimiento = { fuente: String(a.seguimiento.fuente || ""), generado: String(a.seguimiento.generado || ""), posiciones: pos };
+        if (pos.length) a.seguimiento = { generado: String(a.seguimiento.generado || ""), posiciones: pos };
         else delete a.seguimiento;
       }
       const despues = JSON.stringify(a);
