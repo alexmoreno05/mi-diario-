@@ -22,22 +22,6 @@
       "texto": "Copa del Rey: Real Ávila - Real Madrid y, en LaLiga, Alavés - Elche (jornada 17)"
     }
   ],
-  "proyectos": {
-    "pendientes": [
-      {
-        "nombre": "Web pública del parte",
-        "desc": "Poner el secreto CLAUDE_CODE_OAUTH_TOKEN en GitHub, activar Pages y probar el workflow",
-        "urgente": false
-      },
-      {
-        "nombre": "Primera web",
-        "desc": "Aprender a montar una web sencilla y publicarla gratis",
-        "urgente": false
-      }
-    ],
-    "mas": 0,
-    "siguiente_paso": "Dedica 20 minutos a comprobar que GitHub Pages está activado en los ajustes del repositorio y lanza el workflow a mano una vez."
-  },
   "tiempo": null,
   "noticias": {
     "espana": [
