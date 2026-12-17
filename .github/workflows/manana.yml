@@ -1,8 +1,14 @@
-# Asistente de Alex - EDICION PUBLICA (GitHub Pages, SIN activos ni datos privados).
-# - Cada dia a las 05:30 (hora de Espana) genera el parte con Claude Code, filtra lo no verificado,
-#   crea publico/index.html (un unico archivo autocontenido) y lo publica en GitHub Pages.
-# - Si cambias el diseno (plantilla/), el generador o este workflow y haces push, solo rehace la web
-#   con los datos que ya hay (sin gastar Claude) y la vuelve a publicar.
+# Asistente de Alex - EDICION PUBLICA (GitHub Pages, SIN posiciones ni datos privados).
+# - Cada dia a las 05:30 (hora de Espana):
+#   1) herramientas/titulares.ps1 junta titulares de RSS y Google News y agrupa los temas que cuentan
+#      2+ medios distintos (.cache/titulares.json, no se sube);
+#   2) Claude Code genera el parte verificando esos candidatos con busqueda web (consenso multifuente);
+#   3) herramientas/limpiar-publico.js descarta lo de una sola fuente, rumores y lo que no tiene fecha;
+#   4) herramientas/datos-auto.ps1 anade el tiempo de Montijo (Open-Meteo) y las cotizaciones
+#      diarias de una lista publica de mercados (Yahoo Finance, diferidas) -> publico/datos/HOY.auto.json;
+#   5) generar-periodico.ps1 crea publico/index.html (archivo unico autocontenido) y se publica en Pages.
+# - Si cambias el diseno (plantilla/), el generador, herramientas/ o este workflow y haces push, solo
+#   rehace la web (refrescando tiempo y mercados) sin gastar Claude, y la vuelve a publicar.
 # La edicion completa con activos se hace en privado en tu PC (tarea de la app de Claude);
 # cartera.json, historial_cartera.json, CLAUDE.local.md y briefings/ NO se suben (.gitignore).
 #
@@ -82,6 +88,12 @@ jobs:
         if: steps.hora.outputs.modo == 'completo'
         run: npm install -g @anthropic-ai/claude-code
 
+      - name: Juntar titulares de varias fuentes (RSS + Google News)
+        if: steps.hora.outputs.modo == 'completo'
+        continue-on-error: true   # si falla, Claude busca por su cuenta
+        shell: pwsh
+        run: ./herramientas/titulares.ps1 -Salida .cache/titulares.json
+
       - name: Generar el parte con Claude
         if: steps.hora.outputs.modo == 'completo'
         env:
@@ -96,7 +108,7 @@ jobs:
             exit 1
           fi
           mkdir -p publico/datos
-          claude -p "Hoy es $HOY (fecha real del sistema, hora de Madrid; fíate de ella más que de tu memoria, que puede estar desfasada). Genera la EDICIÓN PÚBLICA del parte diario de hoy siguiendo .claude/skills/manana/SKILL.md y formato-datos.md (lee también CLAUDE.md y proyectos.md), con estas reglas porque se publica en una web abierta: 1) Nada de activos ni inversiones: el campo inversiones debe ser null y no menciones cartera, importes ni datos personales en ningún sitio (cartera.json, historial_cartera.json y CLAUDE.local.md no existen aquí a propósito: no los crees ni avises de que faltan). Nada de avisos de configuración pendiente. 2) Filtro anti-bulos estricto: solo noticias, datos de fútbol y videojuegos confirmados por 2+ fuentes fiables o por la fuente oficial, cada uno con su fecha de publicación real (noticias: $HOY o hasta 2 días antes; videojuegos: hasta 14 días). Lo dudoso, de una sola fuente, rumores, filtraciones o posibles bulos NO se ponen. Antes de afirmar el estado de un lanzamiento o de una competición, compruébalo a fecha de $HOY. Usa los RSS con fecha que lista el SKILL. Mejor pocas noticias que una dudosa. 3) Guarda el JSON SOLO en publico/datos/$HOY.json (JSON válido) y nada en briefings/. 4) Es una ejecución automática en GitHub Actions (Linux): no preguntes nada, no ejecutes generar-periodico.ps1 ni Start-Process; el workflow filtra, genera y publica la web después." \
+          claude -p "Hoy es $HOY (fecha real del sistema, hora de Madrid; fíate de ella más que de tu memoria, que puede estar desfasada). Genera la EDICIÓN PÚBLICA del parte diario de hoy siguiendo .claude/skills/manana/SKILL.md y formato-datos.md (lee también CLAUDE.md y proyectos.md), con estas reglas porque se publica en una web abierta: 1) Nada de activos ni inversiones: el campo inversiones debe ser null y no menciones cartera, importes ni datos personales en ningún sitio (cartera.json, historial_cartera.json y CLAUDE.local.md no existen aquí a propósito: no los crees ni avises de que faltan). Nada de avisos de configuración pendiente. El tiempo de Montijo y las cotizaciones los añade el workflow después (datos-auto.ps1): tú solo pones el resumen/avisos AEMET del tiempo. 2) Verificación por CONSENSO MULTIFUENTE: publica solo hechos que cuentan al menos 2 medios distintos que coinciden (o la fuente oficial: club, liga, editora, organismo), cada uno con su fecha de publicación real y sus fuentes en el campo fuentes (noticias: $HOY o hasta 3 días antes; videojuegos: hasta 14 días). Descarta lo que aparece en una sola fuente, rumores, filtraciones, titulares condicionales (podría, habría, apunta a…) y posibles bulos. Punto de partida: .cache/titulares.json (si existe) trae temas ya agrupados con 2+ medios; elige los relevantes y contrástalos con WebSearch (búsqueda web general tipo Google) y WebFetch. Las redes sociales (X, Instagram, etc.) solo como señal en el campo senales (cuenta y qué dice), salvo cuentas oficiales que valen como fuente oficial; no fuerces accesos bloqueados ni inventes publicaciones. Antes de afirmar el estado de un lanzamiento o de una competición, compruébalo a fecha de $HOY. Mejor pocas noticias que una dudosa, pero no dejes secciones vacías si hay hechos confirmados por varias fuentes. 3) Guarda el JSON SOLO en publico/datos/$HOY.json (JSON válido) y nada en briefings/. 4) Es una ejecución automática en GitHub Actions (Linux): no preguntes nada, no ejecutes generar-periodico.ps1, datos-auto.ps1 ni Start-Process; el workflow filtra, genera y publica la web después." \
             --model "$MODELO" \
             --permission-mode acceptEdits \
             --allowedTools "Skill,WebSearch,WebFetch,Read,Glob,Grep,Write,Edit" \
@@ -119,9 +131,21 @@ jobs:
             mkdir -p publico/datos
             cp "$RUNNER_TEMP/parte-hoy.json" "$F"
           fi
-          # Fuera activos, bulos, rumores y noticias sin 2 fuentes o sin fecha actual
+          # Fuera posiciones, bulos, rumores y lo que no confirman 2+ fuentes (o la oficial) con fecha actual
           node herramientas/limpiar-publico.js publico/datos
           echo "Sobre el ultimo commit de main: $(git rev-parse --short HEAD)"
+
+      - name: Tiempo de Montijo y mercados (datos automaticos)
+        if: steps.hora.outputs.toca == 'si'
+        continue-on-error: true   # si una API no responde, la web sale igual (sin ese bloque)
+        shell: pwsh
+        run: |
+          $hoy = "${{ steps.hora.outputs.hoy }}"
+          if (Test-Path "publico/datos/$hoy.json") {
+            ./herramientas/datos-auto.ps1 -Salida "publico/datos/$hoy.auto.json"
+          } else {
+            Write-Host "No hay parte de $hoy: no se actualizan tiempo ni mercados."
+          }
 
       - name: Generar la web (archivo unico autocontenido)
         if: steps.hora.outputs.toca == 'si'

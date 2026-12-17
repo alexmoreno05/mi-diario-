@@ -11,15 +11,22 @@ description: Genera el parte diario de Alex (proyectos, tiempo, noticias verific
 3. **Configuración:** está completa (zona fija: **Montijo, Badajoz**). Nunca pongas avisos de "configuración pendiente".
    - **Edición pública (GitHub Actions):** `cartera.json`, `historial_cartera.json` y `CLAUDE.local.md` NO existen a propósito (son privados). Es lo normal: no avises de que faltan y no menciones activos ni cartera.
    - **Edición privada (mi PC):** solo si `cartera.json` existe pero tiene todo a `null`, añade un aviso corto de que falta rellenarla.
-4. Busca en la web (WebSearch / WebFetch) los datos de HOY. Nada de memoria para datos de actualidad: tu conocimiento puede estar desfasado meses.
+4. **Datos automáticos (solo edición privada, en mi PC; en GitHub Actions ya lo hace el workflow):** ejecuta en PowerShell, desde la carpeta del proyecto:
+   - `powershell -NoProfile -ExecutionPolicy Bypass -File .\herramientas\titulares.ps1 -Salida .cache\titulares.json` → junta ~1.500 titulares de RSS y Google News de los últimos días y agrupa los **temas que cuentan 2+ medios distintos** (candidatos para noticias, fútbol y gaming).
+   - `powershell -NoProfile -ExecutionPolicy Bypass -File .\herramientas\datos-auto.ps1 -Salida briefings\datos\HOY.auto.json -Cartera cartera.json` (con la fecha real en vez de `HOY`) → tiempo de Montijo (Open-Meteo) y cotizaciones diarias por sesión (Yahoo Finance, diferidas) con EUR/USD. La página lo incrusta sola en el bloque del tiempo y en **Mercados y activos**.
+   Si alguno falla, sigue: no es imprescindible.
+5. Busca en la web (WebSearch: búsqueda general tipo Google; WebFetch) los datos de HOY. Nada de memoria para datos de actualidad: tu conocimiento puede estar desfasado meses.
 
 ## Reglas de oro
 - **Cero inventos.** Si no encuentras un dato fiable, **no lo pongas** (o `null` en el JSON). Nada de "no confirmado" de relleno.
-- **Filtro anti-bulos (noticias, deportes y videojuegos):**
-  - Solo entra lo que esté **confirmado por al menos 2 fuentes fiables distintas** o publicado por la **fuente oficial** (organismo, club, LaLiga, Rockstar/Take-Two, AEMET…).
-  - Si algo no está claro, solo lo cuenta un medio, viene de redes sociales sin confirmar, es un rumor/filtración o tiene pinta de bulo → **se descarta**, no se publica "marcado". No hay sección de rumores ni de "en desarrollo".
+- **Verificación por consenso multifuente (noticias, deportes y videojuegos):**
+  - Se publica un hecho cuando **2 o más medios distintos cuentan lo mismo** (nivel *Confirmada*; 3+ = *Consenso*) o lo publica la **fuente oficial** (organismo, club, LaLiga, Rockstar/Take-Two, AEMET…; nivel *Oficial*, con `estado: "oficial"`). Pon todas las fuentes coincidentes en `fuentes`: la página muestra el nivel solo.
+  - **Se descarta** lo que solo cuenta una fuente, rumores, filtraciones, titulares condicionales ("podría", "habría", "apunta a que…") y lo que tenga pinta de bulo. No hay sección de rumores ni de "en desarrollo".
+  - Punto de partida: `.cache/titulares.json` (temas ya agrupados con 2+ medios, con titulares, fuentes y fechas). Elige lo relevante y contrástalo con WebSearch/WebFetch. Si no existe, busca tú directamente.
+  - **Redes sociales** (X, Instagram, TikTok…): solo como **señal** en `senales` (cuenta + qué dice), que no cuenta como fuente; una cuenta **oficial** (club, editora, organismo) sí vale como fuente oficial. Muchas exigen iniciar sesión: no fuerces accesos bloqueados ni inventes publicaciones; usa lo que salga en la búsqueda web o en medios que las citen.
   - Si Maldita.es, Newtral o EFE Verifica lo han desmentido, es bulo: fuera.
-- **Fechas verificadas:** cada noticia o dato de actualidad lleva la **fecha de publicación de la fuente** (`AAAA-MM-DD`) y tiene que ser **de HOY o de hasta 2 días antes** (videojuegos: hasta 14 días). Si no ves la fecha en la fuente, no lo uses.
+  - Mejor pocas noticias que una dudosa, pero **no dejes una sección vacía** si hay hechos que confirman varias fuentes.
+- **Fechas verificadas:** cada noticia o dato de actualidad lleva la **fecha de publicación de la fuente** (`AAAA-MM-DD`) y tiene que ser **de HOY o de hasta 3 días antes** (videojuegos: hasta 14 días). Si no ves la fecha en la fuente, no lo uses.
 - **Nada desactualizado:** antes de afirmar el estado de algo (un lanzamiento, un fichaje, una lesión, una ley), comprueba cómo está **a fecha de HOY**. Si la fecha prevista de un lanzamiento ya ha pasado, busca si salió y dilo como hecho consumado ("salió el DD/MM/AAAA"), nunca "aún no ha salido" ni "saldrá" sin comprobarlo. Desconfía de artículos antiguos que hablen en futuro.
 - **Cita la fuente** de cada dato clave.
 - **Brevedad:** todo el parte se lee en 4-6 minutos.
@@ -46,7 +53,7 @@ description: Genera el parte diario de Alex (proyectos, tiempo, noticias verific
 - Un **siguiente paso pequeño** (15-30 min) para el proyecto más prioritario.
 
 ### 2. 🌦️ EL TIEMPO EN MONTIJO
-Fuente: **AEMET** (y avisos de Meteoalerta), contraste con otra (Meteored, eltiempo.es).
+Las cifras (temperatura actual, máx/mín, cielo, lluvia %, viento y rachas, por horas y mañana) salen solas de `datos-auto.ps1` (Open-Meteo) y la página las refresca en directo si se abre ese mismo día. Tú aporta lo que no da la API: **AEMET** (predicción y avisos de Meteoalerta), contrastado con otra (Meteored, eltiempo.es).
 - Primera hora (05:00-09:00), máx-mín, lluvia y a qué horas, viento (km/h y rachas), UV si es alto.
 - Alertas amarillo/naranja/rojo de AEMET para la zona; si no hay, "Sin avisos".
 - Consejo práctico de una línea para trabajar al aire libre.
@@ -54,14 +61,14 @@ Fuente: **AEMET** (y avisos de Meteoalerta), contraste con otra (Meteored, eltie
 
 ### 3. 📰 NOTICIAS VERIFICADAS
 - **🇪🇸 España** (3-5) y **🌍 Internacional** (3-5). Mejor menos noticias que una dudosa.
-- Cada una: titular claro, 1-2 líneas de qué pasa y por qué importa, **fecha de publicación** y **2+ fuentes** (o la fuente oficial).
-- Solo `estado: "confirmado"`. Lo que no pase el filtro anti-bulos no se escribe.
+- Cada una: titular claro, 1-2 líneas de qué pasa y por qué importa, **fecha de publicación** y **todas las fuentes coincidentes** (2+, o la fuente oficial con `estado: "oficial"`).
+- Lo que no pase la verificación por consenso no se escribe.
 
-### 4. 📈 ACTIVOS (solo edición privada, datos objetivos en EUR)
-Presenta los activos como **datos de mercado objetivos**: importe, fecha del precio y si han subido o bajado hoy. Sin valoraciones personales, sin escenarios ni predicciones, sin tono de "ficha privada".
+### 4. 📈 MERCADOS Y ACTIVOS (datos objetivos)
+La sección **Mercados y activos** de la página se monta sola con `datos-auto.ps1`: índices, grandes tecnológicas, oro y EUR/USD (y, solo en privado, los tickers de `cartera.json`), con gráfico interactivo, cierre de cada sesión en la hora de su bolsa y variación diaria. Tú solo rellenas el bloque privado `inversiones` (posiciones). Presenta todo como **datos de mercado objetivos**: importe, fecha del precio y si han subido o bajado. Sin valoraciones personales, sin escenarios ni predicciones, sin tono de "ficha privada".
 
-**4A. Diario**
-1. Lee las posiciones de `cartera.json` (no asumas cuáles son). Para cada acción con ticker busca el **último cierre** en USD con su **fecha**, y el **tipo de cambio EUR/USD** del mismo día; convierte a EUR. Metales: precio en EUR por **onza troy** si la cantidad está en onzas. Activos que no cotizan: usa `valor_manual_eur` de `cartera.json` y su fecha; si tiene más de 7 días, ponlo en `aviso`. Suma `efectivo_eur` al total. Si existe `totales_captura.otros_sin_desglosar_eur`, menciónalo en `aviso` sin valorarlo.
+**4A. Diario (solo edición privada)**
+1. Lee las posiciones de `cartera.json` (no asumas cuáles son). Para cada acción con ticker usa el **último cierre** en USD con su **fecha** y el **EUR/USD** de `briefings/datos/HOY.auto.json` (`mercados.activos[].serie`, `mercados.eurusd`); si falta, búscalo en la web. Convierte a EUR. Metales: precio en EUR por **onza troy** si la cantidad está en onzas. Activos que no cotizan: usa `valor_manual_eur` de `cartera.json` y su fecha; si tiene más de 7 días, ponlo en `aviso`. Suma `efectivo_eur` al total. Si existe `totales_captura.otros_sin_desglosar_eur`, menciónalo en `aviso` sin valorarlo.
 2. Por activo: **precio €**, **importe €**, **fecha del precio** y **variación de hoy** (€ y %). Total: importe y variación de hoy.
 3. Añade el registro de hoy a `historial_cartera.json` → `registros`: `{ "fecha": "AAAA-MM-DD", "eurusd": n, "posiciones": { "TICKER": {"precio_eur": n, "valor_eur": n}, ... }, "total_eur": n }`. Si la fecha ya existe, sustitúyela.
 4. Nota final: "Datos de mercado informativos. No es asesoramiento financiero."
@@ -71,7 +78,7 @@ Presenta los activos como **datos de mercado objetivos**: importe, fecha del pre
 2. **Gráfica HTML** en `briefings/graficas/semana-AAAA-MM-DD.html` (fecha del lunes), autocontenida (SVG inline): línea del importe total día a día + barras de variación semanal por activo.
 
 ### 5. 🎮 GAMING (sin spoilers)
-- **🚗 GTA 6 (siempre):** solo **comunicados oficiales** de Rockstar / Take-Two o hechos confirmados por 2+ medios, con fecha. **Comprueba primero el estado real a HOY** (si ya salió, plataformas, parches). Si no hay nada nuevo: "Sin novedades oficiales hoy" + último dato oficial con su fecha en `nota`.
+- **🚗 GTA 6 (siempre):** solo **comunicados oficiales** de Rockstar / Take-Two (`estado: "oficial"`) o hechos que cuentan 2+ medios coincidentes, con fecha. **Comprueba primero el estado real a HOY** (si ya salió, plataformas, parches). Si no hay nada nuevo: "Sin novedades oficiales hoy" + último dato oficial con su fecha en `nota`.
 - **Otras novedades** (2-4): lanzamientos, juegos gratis (Epic, PS Plus, Game Pass), actualizaciones, hardware. Solo oficial o confirmado, con fecha. **Sin rumores ni filtraciones.**
 
 ### 6. ⚽ FÚTBOL — LALIGA, REAL MADRID Y BARÇA
@@ -99,6 +106,6 @@ Si es un dato legal o de cifras oficiales, que esté vigente y con fuente oficia
 4. Los lunes: rellena `inversiones.semanal` (con `serie`) y guarda la gráfica grande en `briefings/graficas/semana-AAAA-MM-DD.html`.
 5. **Genera la página autocontenida** ejecutando en PowerShell, desde la carpeta del proyecto:
    `powershell -NoProfile -ExecutionPolicy Bypass -File .\generar-periodico.ps1`
-   Incrusta los datos en `periodico.html` (un solo archivo, se abre desde cualquier sitio) y deja una copia por día en `briefings/archivo/`. **No edites `periodico.html` a mano**; el diseño está en `plantilla/periodico.plantilla.html`. Si avisa de "JSON NO VALIDO", corrige el `.json` y repite hasta que diga `OK`.
-   **En GitHub Actions** se hace la **edición pública**: sin activos, JSON en `publico/datos/`, sin ejecutar este script (el workflow lo genera, lo filtra y lo publica). El prompt del workflow manda sobre estas instrucciones.
+   Incrusta los datos (y `HOY.auto.json`, si existe) en `periodico.html` (un solo archivo, se abre desde cualquier sitio) y deja una copia por día en `briefings/archivo/`. **No edites `periodico.html` a mano**; el diseño está en `plantilla/periodico.plantilla.html`. Si avisa de "JSON NO VALIDO", corrige el `.json` y repite hasta que diga `OK`.
+   **En GitHub Actions** se hace la **edición pública**: sin posiciones (`inversiones: null`), JSON en `publico/datos/`, sin ejecutar ningún script (el workflow junta titulares, filtra, añade tiempo y mercados, genera y publica). El prompt del workflow manda sobre estas instrucciones.
 6. Si la sesión es interactiva, resume el parte en el chat y da la ruta de `periodico.html`.

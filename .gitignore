@@ -18,4 +18,6 @@ briefings/
 
 # Carpeta temporal de la web (la crea el workflow)
 _site/
+# Titulares descargados para verificar (los crea herramientas/titulares.ps1)
+.cache/
 *.log

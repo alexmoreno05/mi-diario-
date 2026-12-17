@@ -4,7 +4,13 @@
 
 Las cifras y nombres del ejemplo son **ficticios**.
 
-**Filtro automático:** la página solo enseña las noticias con `estado: "confirmado"`, **2+ fuentes** y `fecha` de hoy o de hasta 2 días antes; y en gaming lo `oficial`/`confirmado` con fecha de hasta 14 días. Lo demás se descarta (y en la edición pública se borra del JSON).
+**Filtro automático (consenso multifuente):** la página solo enseña noticias, fútbol y gaming con `fecha` válida (noticias: hoy o hasta 3 días antes; gaming: hasta 14) y que cumplan una de estas:
+- **2+ fuentes distintas** en `fuentes` → sello "✔ Confirmada · N fuentes" (3+ → "✔ Consenso · N fuentes").
+- `estado: "oficial"` con la fuente oficial → sello "Fuente oficial".
+
+Se descarta lo de una sola fuente, `estado` con rumor/filtración/bulo/desmentido/no confirmado y los titulares especulativos ("podría", "habría", "apunta a que…"). Las redes sociales no cuentan como fuente (salvo `estado: "oficial"`): van en `senales`. En la edición pública lo descartado se borra del JSON.
+
+**Datos automáticos:** el tiempo (Open-Meteo) y los mercados (Yahoo Finance) **no van en este JSON**: los escribe `herramientas/datos-auto.ps1` en `AAAA-MM-DD.auto.json`, junto a este archivo, y `generar-periodico.ps1` los incrusta.
 
 ```jsonc
 {
@@ -36,11 +42,13 @@ Las cifras y nombres del ejemplo son **ficticios**.
 
   "noticias": {
     "espana": [
-      { "titulo": "...", "texto": "1-2 líneas", "estado": "confirmado",
-        "fecha": "2026-12-18",            // fecha de PUBLICACIÓN en la fuente (hoy o hasta 2 días antes)
-        "fuentes": ["Europa Press", "El País"] }   // 2+ fuentes distintas (o la oficial + 1)
+      { "titulo": "...", "texto": "1-2 líneas",
+        "fecha": "2026-12-18",            // fecha de PUBLICACIÓN en la fuente (hoy o hasta 3 días antes)
+        "fuentes": ["Europa Press", "El País", "RTVE"],   // TODAS las fuentes que coinciden (mín. 2)
+        "senales": ["X @cuenta: qué dice"] }   // opcional: redes sociales como señal (no cuenta como fuente)
     ],
-    "internacional": [ { "titulo": "...", "texto": "...", "estado": "confirmado", "fecha": "2026-12-17", "fuentes": ["BBC", "El País"] } ]
+    "internacional": [ { "titulo": "...", "texto": "...", "fecha": "2026-12-17", "fuentes": ["BBC", "El País"] },
+                       { "titulo": "...", "texto": "...", "estado": "oficial", "fecha": "2026-12-17", "fuentes": ["Comisión Europea"] } ]
   },
 
   // SOLO edición privada (en la pública: null). Datos objetivos, sin escenarios ni opiniones.
@@ -62,7 +70,7 @@ Las cifras y nombres del ejemplo son **ficticios**.
       "oficial": [ { "titulo": "...", "texto": "...", "estado": "oficial", "fecha": "2026-12-16", "fuentes": ["Rockstar Newswire"] } ],
       "nota": "Estado actual verificado a hoy y último dato oficial con su fecha"
     },
-    "otras": [ { "titulo": "...", "texto": "...", "estado": "confirmado", "fecha": "2026-12-17", "fuentes": ["3DJuegos", "IGN España"] } ]  // estado: oficial (1 fuente oficial) | confirmado (2+)
+    "otras": [ { "titulo": "...", "texto": "...", "fecha": "2026-12-17", "fuentes": ["3DJuegos", "IGN España"] } ]  // "estado": "oficial" si viene de la fuente oficial; si no, 2+ fuentes
   },
 
   "futbol": {

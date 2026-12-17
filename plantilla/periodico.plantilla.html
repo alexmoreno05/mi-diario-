@@ -114,6 +114,26 @@
   .siguiente { margin-top: 12px; background: var(--acento-suave); border-radius: 12px; padding: 12px 14px; font-size: 14.5px; }
   .siguiente b { color: var(--acento); }
 
+  /* tiempo en la portada */
+  .meteo { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); padding: 18px 20px; margin-bottom: 20px; display: grid; grid-template-columns: minmax(210px, auto) 1fr; gap: 14px 26px; align-items: center; }
+  .meteo-prin { display: flex; align-items: center; gap: 14px; }
+  .meteo-ico { font-size: 52px; line-height: 1; }
+  .meteo-temp { font-size: 46px; font-weight: 750; letter-spacing: -1.2px; line-height: 1; }
+  .meteo-cielo { font-size: 14.5px; color: var(--texto-2); margin-top: 5px; font-weight: 600; }
+  .meteo-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; margin: 0; }
+  .meteo-datos > div { background: var(--suave); border: 1px solid var(--borde); border-radius: 10px; padding: 8px 12px; }
+  .meteo-datos dt { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-3); }
+  .meteo-datos dd { margin: 2px 0 0; font-size: 15.5px; font-weight: 700; }
+  .meteo-datos dd small { display: block; font-size: 12px; font-weight: 600; color: var(--texto-3); }
+  .meteo-pie { grid-column: 1 / -1; font-size: 12.5px; color: var(--texto-3); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+  .meteo-pie .alertas { margin: 0; }
+  .vivo { color: var(--sube); font-weight: 700; }
+  .horas { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+  .hora { flex: 0 0 74px; scroll-snap-align: start; background: var(--suave); border: 1px solid var(--borde); border-radius: 12px; padding: 8px 4px; text-align: center; font-size: 12px; color: var(--texto-2); }
+  .hora b { display: block; font-size: 12px; color: var(--texto-3); }
+  .hora .i { font-size: 20px; display: block; margin: 2px 0; }
+  .hora .t { font-size: 16px; font-weight: 700; display: block; color: var(--texto); }
+
   /* tiempo */
   .tiempo-top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
   .tiempo-top .grande { font-size: 44px; line-height: 1; }
@@ -155,6 +175,35 @@
   .pista .cero { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--texto-3); }
   .pista .rel { position: absolute; top: 0; bottom: 0; border-radius: 6px; }
 
+  /* mercados */
+  .activos-sel { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .activos-sel button { flex: none; border: 1px solid var(--borde); background: var(--suave); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 650; cursor: pointer; white-space: nowrap; }
+  .activos-sel button .p { margin-left: 6px; font-size: 12px; }
+  .activos-sel button[aria-selected="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+  .activos-sel button[aria-selected="true"] .p { color: #fff; }
+  .graf-cab { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; align-items: flex-end; margin-bottom: 8px; }
+  .graf-cab .nom { font-size: 13px; color: var(--texto-3); font-weight: 650; }
+  .graf-cab .val { font-size: 30px; font-weight: 750; letter-spacing: -.6px; line-height: 1.1; }
+  .graf-cab .cam { font-size: 15px; font-weight: 700; }
+  .graf-cab .ses { font-size: 12.5px; color: var(--texto-3); margin-top: 2px; }
+  .ctrl { display: flex; gap: 8px; flex-wrap: wrap; }
+  .seg { display: inline-flex; background: var(--suave); border: 1px solid var(--borde); border-radius: 9px; padding: 2px; }
+  .seg button { border: 0; background: transparent; padding: 5px 11px; border-radius: 7px; font-size: 13px; font-weight: 700; color: var(--texto-2); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--tarjeta); color: var(--texto); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+  .graf { position: relative; margin: 6px 0 2px; }
+  .graf svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  .graf svg:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; border-radius: 8px; }
+  .tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--borde); box-shadow: 0 6px 20px rgba(0, 0, 0, .16); border-radius: 10px; padding: 7px 10px; font-size: 12.5px; white-space: nowrap; transform: translate(-50%, calc(-100% - 12px)); display: none; z-index: 2; }
+  .tip b { display: block; font-size: 14.5px; }
+  .periodo { font-size: 12.5px; color: var(--texto-3); margin: 0 0 14px; }
+  tr.clic { cursor: pointer; }
+  tr.clic:hover td { background: var(--suave); }
+  tr.sel td { background: var(--acento-suave); }
+  .submenu { display: grid; gap: 0; padding: 0 4px 6px 40px; }
+  .submenu button { border: 0; background: transparent; text-align: left; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--texto-2); cursor: pointer; display: flex; justify-content: space-between; gap: 4px; min-width: 0; }
+  .submenu button span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .submenu button:hover, .submenu button.activo { background: var(--suave); color: var(--texto); }
+
   /* tablas */
   .tabla { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -184,7 +233,7 @@
 
   /* ---------- móvil ---------- */
   @media (max-width: 960px) {
-    .layout { grid-template-columns: 1fr; }
+    .layout { grid-template-columns: minmax(0, 1fr); }
     .barra-movil { display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--panel) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--borde); padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top)); }
     .barra-movil button { display: inline-flex; align-items: center; gap: 6px; background: var(--acento); color: #fff; border: 0; border-radius: 10px; padding: 8px 12px; font-weight: 700; font-size: 14px; cursor: pointer; }
     .barra-movil .donde { flex: 1; min-width: 0; font-weight: 700; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -199,6 +248,13 @@
     .dos { grid-template-columns: 1fr; gap: 18px; }
     .resumen { grid-template-columns: 1fr; gap: 8px; }
     .kpis { grid-template-columns: 1fr 1fr; }
+    .meteo { grid-template-columns: 1fr; padding: 14px 14px 12px; gap: 12px; }
+    .meteo-ico { font-size: 44px; }
+    .meteo-temp { font-size: 40px; }
+    .meteo-datos { grid-template-columns: 1fr 1fr; }
+    .graf-cab .val { font-size: 25px; }
+    .activos-sel { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; margin-right: -16px; padding-right: 16px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .submenu { padding-left: 36px; }
     .kpi .v { font-size: 18px; }
     .barra-fila { grid-template-columns: 84px 1fr 66px; }
     table { font-size: 13px; }
@@ -237,6 +293,7 @@
 
 <!-- Datos incrustados por generar-periodico.ps1: el archivo no carga nada de fuera. -->
 <script id="config" type="application/json">__CONFIG__</script>
+<script id="auto" type="application/json">__AUTO__</script>
 <script id="parte" type="application/json">__PARTE__</script>
 <script>
 (function () {
@@ -247,6 +304,7 @@
   }
   var config = leerJSON("config") || {};
   var parte = leerJSON("parte");
+  var auto = leerJSON("auto") || {};   // datos automáticos (tiempo y mercados) de herramientas/datos-auto.ps1
   var indice = (config.indice || []).slice().sort();
   var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
   var DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
@@ -283,20 +341,44 @@
   // Frases que delatan un dato dudoso: lo que suena a "no está claro" no se enseña.
   function dudoso(v) { return /sin contrastar|fuente única|una sola fuente|un solo medio|no confirmad|sin confirmar|no verificad|no se han? podido (contrastar|confirmar|verificar)|se contradicen|rumor|filtraci/i.test(String(v || "")); }
 
-  // ---------- filtro de verificación (las mismas reglas que herramientas/limpiar-publico.js) ----------
-  // Noticia válida: estado "confirmado", 2+ fuentes y fecha de publicación de hoy o de hasta 2 días antes de la edición.
-  // Gaming: "oficial" (1 fuente oficial) o "confirmado" (2+ fuentes), con fecha de hasta 14 días.
+  // ---------- regla de consenso (las mismas reglas que herramientas/limpiar-publico.js) ----------
+  // Se publica lo que cuentan 2+ fuentes distintas que coinciden (o la fuente oficial), con fecha reciente:
+  // noticias hasta 3 días, videojuegos hasta 14. Una sola fuente, redes sin confirmar, rumores,
+  // filtraciones, especulaciones o desmentidos: fuera.
+  var DIAS_NOTICIAS = 3, DIAS_GAMING = 14;
+  function plano(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  var RED_SOCIAL = /^(x|twitter|instagram|tiktok|facebook|reddit|threads|bluesky|youtube|telegram|whatsapp)\b/;
+  function fuentesDistintas(x, oficial) {
+    var vistas = {}, n = 0;
+    lista(x.fuentes || x.fuente).forEach(function (f) {
+      var p = plano(f).replace(/^www\./, "").replace(/\.(com|es|net|org)\b.*$/, "").replace(/[^a-z0-9@]/g, " ").trim();
+      if (!p || (!oficial && RED_SOCIAL.test(p))) return;
+      p = p.replace(/\s+/g, "");
+      if (!vistas[p]) { vistas[p] = 1; n++; }
+    });
+    return n;
+  }
   function diasDesde(fecha) {
     if (typeof fecha !== "string" || !/^\d{4}-\d{2}-\d{2}/.test(fecha) || !parte) return NaN;
     return Math.round((partes(parte.fecha) - partes(fecha)) / 86400000);
   }
   function fechaValida(fecha, max) { var d = diasDesde(fecha); return d >= 0 && d <= max; }
-  function noticiaValida(n) { return !!n && n.estado === "confirmado" && lista(n.fuentes).length >= 2 && fechaValida(n.fecha, 2); }
-  function gamingValido(x, porDefecto) {
-    if (!x) return false;
-    var est = x.estado || porDefecto, nf = lista(x.fuentes || x.fuente).length;
-    var ok = est === "oficial" ? nf >= 1 : est === "confirmado" ? nf >= 2 : false;
-    return ok && fechaValida(x.fecha, 14);
+  function especulativo(t) { return /(^|[^a-záéíóúñ])(podr[ií]an?|apunta a que|se rumorea|seg[uú]n (rumores|filtraciones|fuentes no)|habr[ií]an?)([^a-záéíóúñ]|$)/i.test(String(t || "")); }
+  function confirmacion(x, maxDias, porDefecto) {
+    if (!x || !x.titulo) return null;
+    var est = plano(x.estado || porDefecto || "");
+    if (/rumor|bulo|desmentid|filtraci|especula|no.?confirmad|dudos/.test(est)) return null;
+    if (!fechaValida(x.fecha, maxDias)) return null;
+    if (dudoso(x.titulo) || dudoso(x.texto) || especulativo(x.titulo)) return null;
+    var oficial = est === "oficial", n = fuentesDistintas(x, oficial);
+    if (oficial && n >= 1) return { nivel: "oficial", n: n };
+    if (n >= 3) return { nivel: "consenso", n: n };
+    if (n >= 2) return { nivel: "confirmado", n: n };
+    return null;
+  }
+  function sello(c) {
+    var txt = c.nivel === "oficial" ? "Fuente oficial" : c.nivel === "consenso" ? "✔ Consenso · " + c.n + " fuentes" : "✔ Confirmada · " + c.n + " fuentes";
+    return h("span", { class: "sello" + (c.nivel === "oficial" ? " oficial" : ""), title: "Nivel de confirmación" }, txt);
   }
 
   function bloque(id, ico, titulo, meta, cuerpo) {
@@ -325,19 +407,122 @@
   }
 
   // ---------- 2. Tiempo ----------
-  function secTiempo(t) {
-    if (!t) return null;
-    var alertas = (t.alertas && t.alertas.length)
-      ? t.alertas.map(function (a) { return h("span", { class: "alerta " + (a.nivel || "amarillo") }, "⚠ " + a.texto); })
-      : h("span", { class: "alerta verde" }, "Sin avisos meteorológicos");
+  // Códigos de tiempo de la OMM (los que usa Open-Meteo)
+  var WMO = { 0: ["Despejado", "☀️"], 1: ["Poco nuboso", "🌤️"], 2: ["Parcialmente nuboso", "⛅"], 3: ["Cubierto", "☁️"],
+    45: ["Niebla", "🌫️"], 48: ["Niebla con escarcha", "🌫️"], 51: ["Llovizna débil", "🌦️"], 53: ["Llovizna", "🌦️"], 55: ["Llovizna intensa", "🌧️"],
+    56: ["Llovizna helada", "🌧️"], 57: ["Llovizna helada", "🌧️"], 61: ["Lluvia débil", "🌦️"], 63: ["Lluvia", "🌧️"], 65: ["Lluvia fuerte", "🌧️"],
+    66: ["Lluvia helada", "🌧️"], 67: ["Lluvia helada", "🌧️"], 71: ["Nieve débil", "🌨️"], 73: ["Nieve", "🌨️"], 75: ["Nieve fuerte", "❄️"], 77: ["Granizo fino", "🌨️"],
+    80: ["Chubascos débiles", "🌦️"], 81: ["Chubascos", "🌧️"], 82: ["Chubascos fuertes", "⛈️"], 85: ["Chubascos de nieve", "🌨️"], 86: ["Chubascos de nieve", "🌨️"],
+    95: ["Tormenta", "⛈️"], 96: ["Tormenta con granizo", "⛈️"], 99: ["Tormenta con granizo", "⛈️"] };
+  function cielo(c) { return WMO[c] || ["—", "🌡️"]; }
+  var nf1 = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 1 });
+  function grados(n) { return typeof n !== "number" ? "—" : nf1.format(n) + "°"; }
+  function rumbo(g) { return typeof g !== "number" ? "" : ["N", "NE", "E", "SE", "S", "SO", "O", "NO"][Math.round(g / 45) % 8]; }
+  function diaDe(t, fecha) { var ds = (t && t.dias) || []; for (var i = 0; i < ds.length; i++) if (ds[i].fecha === fecha) return ds[i]; return ds[0] || null; }
+  function alertasDe(m) {
+    return (m && m.alertas && m.alertas.length)
+      ? m.alertas.map(function (a) { return h("span", { class: "alerta " + (a.nivel || "amarillo") }, "⚠ " + a.texto); })
+      : (m ? h("span", { class: "alerta verde" }, "Sin avisos AEMET") : null);
+  }
+
+  // Bloque estructurado de la portada: actual, máx/mín, cielo, lluvia, viento (t = automático, m = del parte)
+  function tarjetaTiempo(t, m, vivo) {
+    if (!t && !m) return null;
+    var dia = t ? diaDe(t, parte.fecha) : null, act = t && t.actual;
+    var c = act ? cielo(act.codigo) : dia ? cielo(dia.codigo) : [m.resumen || "", m.icono || "🌤️"];
+    var temp = act ? grados(act.temp) : (m && typeof m.max === "number" ? m.max + "°" : "—");
+    function dato(et, v, sub) { return h("div", null, h("dt", null, et), h("dd", { class: "num" }, v, sub ? h("small", null, sub) : null)); }
+    var maxi = dia ? dia.max : m && m.max, mini = dia ? dia.min : m && m.min;
+    var datos = [
+      dato("Máx / Mín", grados(maxi) + " / " + grados(mini), dia && dia.amanece ? "Sol " + dia.amanece + "–" + dia.anochece : null),
+      dato("Lluvia", dia && typeof dia.lluvia_prob === "number" ? dia.lluvia_prob + " %" : "—", dia && typeof dia.lluvia_mm === "number" ? nf1.format(dia.lluvia_mm) + " mm previstos" : null),
+      dato("Viento", act ? act.viento + " km/h " + rumbo(act.dir) : dia ? "hasta " + dia.viento_max + " km/h" : "—",
+        act ? "Rachas " + act.rachas + " km/h" + (dia ? " · máx. " + dia.rachas_max : "") : null),
+      act ? dato("Humedad", act.humedad + " %", "Sensación " + grados(act.sensacion)) : null
+    ];
+    var hora = act && act.hora ? act.hora.slice(11, 16) : (t && t.generado ? t.generado.slice(11, 16) : null);
+    return h("section", { class: "meteo", id: "meteo", "aria-label": "El tiempo ahora" },
+      h("div", { class: "meteo-prin" },
+        h("span", { class: "meteo-ico", "aria-hidden": "true" }, c[1]),
+        h("div", null, h("div", { class: "meteo-temp num" }, temp),
+          h("div", { class: "meteo-cielo" }, c[0] + (act ? " · ahora" : " · previsión")))),
+      h("dl", { class: "meteo-datos" }, datos),
+      h("div", { class: "meteo-pie" },
+        h("span", null, "📍 " + ((t && t.lugar) || (m && m.zona) || "Montijo (Badajoz)")),
+        vivo ? h("span", { class: "vivo" }, "● En directo · " + hora) : (hora ? h("span", null, "Datos de las " + hora) : null),
+        h("span", null, "Fuente: " + (t ? t.fuente : textoFuentes(m.fuentes) || "—")),
+        h("div", { class: "alertas" }, alertasDe(m)),
+        h("a", { href: "#tiempo" }, "Por horas ↓")));
+  }
+  function franjaHoras(t) {
+    var hs = ((t && t.horas) || []).filter(function (x, i) { return i % 2 === 0; }).slice(0, 12);
+    if (!hs.length) return null;
+    return h("div", { class: "horas", id: "horas", role: "list", "aria-label": "Próximas horas" }, hs.map(function (x) {
+      var c = cielo(x.codigo);
+      return h("div", { class: "hora", role: "listitem" }, h("b", null, x.h.slice(11, 16)),
+        h("span", { class: "i", title: c[0] }, c[1]), h("span", { class: "t num" }, grados(x.temp)),
+        h("span", null, "💧 " + (typeof x.lluvia_prob === "number" ? x.lluvia_prob + "%" : "—")), h("br"),
+        h("span", null, "💨 " + (typeof x.viento === "number" ? x.viento : "—")));
+    }));
+  }
+  // Pasa la respuesta de Open-Meteo al mismo formato que datos-auto.ps1
+  function deOpenMeteo(o, base) {
+    var dias = (o.daily.time || []).map(function (f, i) {
+      return { fecha: f, codigo: o.daily.weather_code[i], max: o.daily.temperature_2m_max[i], min: o.daily.temperature_2m_min[i],
+        lluvia_prob: o.daily.precipitation_probability_max[i], lluvia_mm: o.daily.precipitation_sum[i],
+        viento_max: Math.round(o.daily.wind_speed_10m_max[i]), rachas_max: Math.round(o.daily.wind_gusts_10m_max[i]),
+        dir: o.daily.wind_direction_10m_dominant[i], amanece: String(o.daily.sunrise[i]).slice(11, 16), anochece: String(o.daily.sunset[i]).slice(11, 16) };
+    });
+    var c = o.current, ini = 0, hh = o.hourly.time;
+    for (var i = 0; i < hh.length; i++) if (hh[i].slice(0, 13) >= c.time.slice(0, 13)) { ini = i; break; }
+    var horas = hh.slice(ini, ini + 24).map(function (x, k) {
+      var j = ini + k; return { h: x, temp: o.hourly.temperature_2m[j], codigo: o.hourly.weather_code[j], lluvia_prob: o.hourly.precipitation_probability[j], viento: Math.round(o.hourly.wind_speed_10m[j]) };
+    });
+    return { lugar: base.lugar, lat: base.lat, lon: base.lon, fuente: "Open-Meteo", generado: c.time,
+      actual: { hora: c.time, temp: c.temperature_2m, sensacion: c.apparent_temperature, humedad: c.relative_humidity_2m, codigo: c.weather_code,
+        viento: Math.round(c.wind_speed_10m), rachas: Math.round(c.wind_gusts_10m), dir: c.wind_direction_10m, precip: c.precipitation },
+      dias: dias, horas: horas };
+  }
+  // Si la edición es de hoy y hay conexión, actualiza el tiempo en directo (si falla, se queda el de la edición)
+  function tiempoEnDirecto(m) {
+    var base = auto.tiempo || { lugar: "Montijo (Badajoz)", lat: 38.908, lon: -6.617 };
+    var hoy = new Date(), iso = hoy.getFullYear() + "-" + String(hoy.getMonth() + 1).padStart(2, "0") + "-" + String(hoy.getDate()).padStart(2, "0");
+    if (parte.fecha !== iso || !window.fetch) return;
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + base.lat + "&longitude=" + base.lon +
+      "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation" +
+      "&hourly=temperature_2m,weather_code,precipitation_probability,wind_speed_10m" +
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,sunrise,sunset" +
+      "&timezone=Europe%2FMadrid&forecast_days=3&wind_speed_unit=kmh";
+    fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (o) {
+      var t = deOpenMeteo(o, base);
+      var viejo = document.getElementById("meteo"), nuevo = tarjetaTiempo(t, m, true);
+      if (viejo && nuevo) viejo.parentNode.replaceChild(nuevo, viejo);
+      var hv = document.getElementById("horas"), hn = franjaHoras(t);
+      if (hv && hn) hv.parentNode.replaceChild(hn, hv);
+      var c = document.querySelector('nav.menu a[data-sec="tiempo"] .c');
+      if (c) c.textContent = Math.round(t.actual.temp) + "°";
+    }).catch(function () { /* sin conexión: se queda el dato de la edición */ });
+  }
+
+  function secTiempo(t, at) {
+    if (!t && !at) return null;
+    t = t || {};
+    var man = at && at.dias && at.dias[1] ? at.dias[1] : null;
+    var alertas = alertasDe(t);
     return {
-      cuenta: (typeof t.max === "number" ? t.max + "°" : null),
+      cuenta: at && at.actual ? Math.round(at.actual.temp) + "°" : (typeof t.max === "number" ? t.max + "°" : null),
       cuerpo: h("div", null,
-        h("div", { class: "tiempo-top" },
+        at ? h("h4", null, "Próximas horas · " + at.lugar) : null,
+        franjaHoras(at),
+        man ? h("p", { class: "dato-linea", style: "margin:0 0 14px" }, h("b", null, "Mañana (" + DIAS[partes(man.fecha).getDay()] + "): "),
+          cielo(man.codigo)[1] + " " + cielo(man.codigo)[0] + " · " + grados(man.max) + " / " + grados(man.min) +
+          " · lluvia " + man.lluvia_prob + " % · viento hasta " + man.viento_max + " km/h") : null,
+        (t.max != null || t.resumen) ? h("h4", null, "Previsión AEMET y avisos") : null,
+        (t.max != null || t.resumen) ? h("div", { class: "tiempo-top" },
           h("span", { class: "grande", "aria-hidden": "true" }, t.icono || "🌤️"),
           h("div", { class: "temps num" }, (typeof t.max === "number" ? t.max + "°" : "—"), h("span", null, " / " + (typeof t.min === "number" ? t.min + "°" : "—"))),
-          t.resumen ? h("div", { class: "res" }, t.resumen) : null),
-        h("div", { class: "alertas" }, alertas),
+          t.resumen ? h("div", { class: "res" }, t.resumen) : null) : null,
+        alertas ? h("div", { class: "alertas" }, alertas) : null,
         (t.franjas && t.franjas.length) ? h("div", { class: "franjas" }, t.franjas.map(function (f) {
           return h("div", { class: "franja" }, h("b", null, f.franja), h("span", { class: "t num" }, f.temp || "—"),
             f.cielo ? h("div", null, f.cielo) : null,
@@ -345,28 +530,35 @@
         })) : null,
         t.primera_hora ? h("p", { class: "dato-linea" }, h("b", null, "A primera hora: "), t.primera_hora) : null,
         t.consejo ? h("p", { class: "dato-linea" }, h("b", null, "Consejo: "), t.consejo) : null,
-        t.fuentes ? h("p", { class: "fuente" }, "Fuente: " + textoFuentes(t.fuentes)) : null)
+        h("p", { class: "fuente" }, "Fuentes: " + [at ? at.fuente + " (datos automáticos)" : null, t.fuentes ? textoFuentes(t.fuentes) : null].filter(Boolean).join(" · ")))
     };
   }
 
   // ---------- 3. Noticias (solo verificadas) ----------
+  function metaItem(x, c) {
+    return h("div", { class: "noti-meta" }, sello(c),
+      h("span", null, fechaCorta(x.fecha)), h("span", null, textoFuentes(x.fuentes || x.fuente)),
+      lista(x.senales).length ? h("span", { title: "Publicaciones en redes: pista, no cuentan como fuente" }, "· En redes: " + textoFuentes(x.senales)) : null);
+  }
   function itemNoticia(n) {
     return h("article", { class: "noti" },
       h("h3", null, n.titulo),
       n.texto ? h("p", null, n.texto) : null,
-      h("div", { class: "noti-meta" }, h("span", { class: "sello" }, "✔ Verificada"),
-        h("span", null, fechaCorta(n.fecha)), h("span", null, textoFuentes(n.fuentes))));
+      metaItem(n, n._c));
+  }
+  function validas(l, dias, porDefecto) {
+    return (l || []).map(function (x) { var c = confirmacion(x, dias, porDefecto); if (c) x._c = c; return c ? x : null; }).filter(Boolean);
   }
   function secNoticias(n) {
     if (!n) return null;
-    var es = (n.espana || []).filter(noticiaValida), int = (n.internacional || []).filter(noticiaValida);
+    var es = validas(n.espana, DIAS_NOTICIAS), int = validas(n.internacional, DIAS_NOTICIAS);
     var fuera = (n.espana || []).length + (n.internacional || []).length - es.length - int.length;
-    function col(titulo, l) { return h("div", null, h("h4", null, titulo), l.length ? l.map(itemNoticia) : vacio("Hoy no hay noticias que pasen el filtro de verificación.")); }
+    function col(titulo, l) { return h("div", null, h("h4", null, titulo), l.length ? l.map(itemNoticia) : vacio("Hoy no hay noticias con varias fuentes que coincidan.")); }
     return {
       cuenta: es.length + int.length,
       cuerpo: h("div", null,
         h("div", { class: "dos" }, col("España", es), col("Internacional", int)),
-        fuera > 0 ? h("p", { class: "descartadas" }, "Se han descartado " + fuera + (fuera === 1 ? " noticia" : " noticias") + " por no estar confirmadas por dos fuentes fiables con fecha actual.") : null)
+        fuera > 0 ? h("p", { class: "descartadas" }, "Se han descartado " + fuera + (fuera === 1 ? " noticia" : " noticias") + " por aparecer en una sola fuente, no tener fecha reciente o sonar a rumor.") : null)
     };
   }
 
@@ -448,27 +640,210 @@
     };
   }
 
+  // ---------- 4b. Mercados: cotizaciones con gráfico interactivo (datos públicos de mercado) ----------
+  // Cada punto es el cierre de una sesión, con la fecha de SU bolsa (EE. UU., Madrid…).
+  var M = { id: null, rango: "1M", eur: false };
+  var RANGOS = [["1S", 5, "1 semana"], ["1M", 22, "1 mes"], ["3M", 9999, "3 meses"]];
+  function fmt(n, dec) { return typeof n !== "number" ? "—" : new Intl.NumberFormat("es-ES", { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(n); }
+  function decs(a) { return a.tipo === "divisa" ? 4 : 2; }
+  function conEur(a) { return a.serie.some(function (p) { return typeof p.eur === "number"; }); }
+  function unidad(a, enEur) {
+    if (a.tipo === "indice") return " pts";
+    if (a.tipo === "divisa") return " $";
+    if (enEur) return " €";
+    return a.moneda === "EUR" ? " €" : a.moneda === "USD" ? " $" : " " + a.moneda;
+  }
+  function valores(a, enEur) {
+    return a.serie.map(function (p) { return { f: p.f, v: enEur && typeof p.eur === "number" ? p.eur : p.c }; }).filter(function (p) { return typeof p.v === "number"; });
+  }
+  function cambio(a, enEur) {
+    var s = valores(a, enEur); if (s.length < 2) return null;
+    var u = s[s.length - 1], p = s[s.length - 2];
+    return { f: u.f, v: u.v, abs: u.v - p.v, pct: (u.v - p.v) / p.v * 100, prev: p.f, enCurso: !!a.abierto && a.hora_precio && a.hora_precio.slice(0, 10) === u.f };
+  }
+  function textoCambio(a, c, enEur) { return c ? flecha(c.pct) + pct(c.pct) + " · " + (c.abs > 0 ? "+" : "") + fmt(c.abs, decs(a)) + unidad(a, enEur) : "—"; }
+  function fechaSesion(f) { var d = partes(f); return DIAS[d.getDay()].slice(0, 3) + " " + d.getDate() + " " + MESES[d.getMonth()].slice(0, 3); }
+
+  function graficaActivo(a) {
+    var enEur = M.eur && conEur(a);
+    var todo = valores(a, enEur);
+    var n = 22; RANGOS.forEach(function (r) { if (r[0] === M.rango) n = r[1]; });
+    var ini = Math.max(0, todo.length - n), pts = todo.slice(ini);
+    var cont = h("div", { class: "graf" });
+    var tip = h("div", { class: "tip", role: "status", "aria-live": "polite" });
+    cont.appendChild(tip);
+    if (pts.length < 2) { cont.appendChild(vacio("No hay datos suficientes para dibujar la serie.")); return { el: cont }; }
+    var NS = "http://www.w3.org/2000/svg";
+    function s(tag, at) { var el = document.createElementNS(NS, tag); for (var k in at) el.setAttribute(k, at[k]); return el; }
+    // Ancho real disponible (el de la tarjeta de la sección, o el de la ventana en móvil)
+    var ref = document.querySelector("#mercados") || document.getElementById("app");
+    var W = Math.max(280, Math.round(Math.min(ref.clientWidth || 700, window.innerWidth) - (window.innerWidth <= 960 ? 34 : 46))), H = W < 520 ? 210 : 260;
+    var ml = 6, mr = W < 520 ? 58 : 70, mt = 14, mb = 26;
+    var vs = pts.map(function (p) { return p.v; }), min = Math.min.apply(null, vs), max = Math.max.apply(null, vs);
+    var pad = (max - min) * 0.12 || Math.abs(max) * 0.01 || 1; min -= pad; max += pad;
+    function x(i) { return ml + (pts.length === 1 ? 0 : i * (W - ml - mr) / (pts.length - 1)); }
+    function y(v) { return mt + (max - v) * (H - mt - mb) / (max - min); }
+    var sube = vs[vs.length - 1] >= vs[0], color = sube ? "var(--sube)" : "var(--baja)";
+    var svg = s("svg", { viewBox: "0 0 " + W + " " + H, tabindex: "0", role: "img",
+      "aria-label": a.nombre + ": cierres diarios. Usa las flechas para recorrer los días." });
+    for (var g = 0; g <= 3; g++) {
+      var v = min + pad + (max - min - 2 * pad) * g / 3;
+      svg.appendChild(s("line", { x1: ml, x2: W - mr, y1: y(v), y2: y(v), style: "stroke:var(--borde)", "stroke-width": 1 }));
+      var tx = s("text", { x: W - mr + 6, y: y(v) + 4, "font-size": 11, style: "fill:var(--texto-3)" });
+      tx.textContent = fmt(v, v >= 1000 ? 0 : decs(a)); svg.appendChild(tx);
+    }
+    var nEt = Math.min(pts.length, W < 520 ? 4 : 6);
+    for (var e = 0; e < nEt; e++) {
+      var i = Math.round(e * (pts.length - 1) / Math.max(1, nEt - 1)), d = partes(pts[i].f);
+      var te = s("text", { x: x(i), y: H - 8, "font-size": 11, "text-anchor": e === 0 ? "start" : e === nEt - 1 ? "end" : "middle", style: "fill:var(--texto-3)" });
+      te.textContent = d.getDate() + " " + MESES[d.getMonth()].slice(0, 3); svg.appendChild(te);
+    }
+    var linea = pts.map(function (p, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p.v).toFixed(1); }).join(" ");
+    svg.appendChild(s("path", { d: linea + " L" + x(pts.length - 1).toFixed(1) + " " + (H - mb) + " L" + x(0) + " " + (H - mb) + " Z", style: "fill:" + color, opacity: 0.1 }));
+    svg.appendChild(s("path", { d: linea, fill: "none", style: "stroke:" + color, "stroke-width": 2.2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    var guia = s("line", { y1: mt, y2: H - mb, style: "stroke:var(--texto-3)", "stroke-dasharray": "3 3", visibility: "hidden" });
+    var punto = s("circle", { r: 4.5, style: "fill:" + color + ";stroke:var(--tarjeta)", "stroke-width": 2, visibility: "hidden" });
+    svg.appendChild(guia); svg.appendChild(punto);
+    cont.appendChild(svg);
+    var actual = -1;
+    function mostrar(i) {
+      actual = i;
+      var p = pts[i], prev = todo[ini + i - 1], px = x(i), py = y(p.v);
+      guia.setAttribute("x1", px); guia.setAttribute("x2", px); guia.setAttribute("visibility", "visible");
+      punto.setAttribute("cx", px); punto.setAttribute("cy", py); punto.setAttribute("visibility", "visible");
+      tip.innerHTML = "";
+      var c = prev ? { abs: p.v - prev.v, pct: (p.v - prev.v) / prev.v * 100 } : null;
+      var enCurso = i === pts.length - 1 && a.abierto && a.hora_precio && a.hora_precio.slice(0, 10) === p.f;
+      add(tip, [h("span", { class: "muted" }, fechaSesion(p.f) + (enCurso ? " · en curso" : " · cierre")), h("b", { class: "num" }, fmt(p.v, decs(a)) + unidad(a, enEur)),
+        c ? h("span", { class: "num " + cls(c.pct) }, flecha(c.pct) + pct(c.pct) + " (" + (c.abs > 0 ? "+" : "") + fmt(c.abs, decs(a)) + ")") : h("span", { class: "muted" }, "Primera sesión del periodo")]);
+      var escala = svg.getBoundingClientRect().width / W || 1;
+      tip.style.left = Math.min(Math.max(px * escala, 70), svg.getBoundingClientRect().width - 70) + "px";
+      tip.style.top = (py * escala) + "px"; tip.style.display = "block";
+    }
+    function ocultar() { actual = -1; tip.style.display = "none"; guia.setAttribute("visibility", "hidden"); punto.setAttribute("visibility", "hidden"); }
+    function indice(ev) {
+      var r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+      return Math.max(0, Math.min(pts.length - 1, Math.round((px - ml) / ((W - ml - mr) / Math.max(1, pts.length - 1)))));
+    }
+    svg.addEventListener("pointermove", function (ev) { mostrar(indice(ev)); });
+    svg.addEventListener("pointerdown", function (ev) { mostrar(indice(ev)); });
+    svg.addEventListener("pointerleave", function (ev) { if (ev.pointerType === "mouse") ocultar(); });
+    svg.addEventListener("blur", ocultar);
+    svg.addEventListener("focus", function () { mostrar(pts.length - 1); });
+    svg.addEventListener("keydown", function (ev) {
+      var i = actual < 0 ? pts.length - 1 : actual;
+      if (ev.key === "ArrowLeft") i--; else if (ev.key === "ArrowRight") i++; else if (ev.key === "Home") i = 0; else if (ev.key === "End") i = pts.length - 1; else return;
+      ev.preventDefault(); mostrar(Math.max(0, Math.min(pts.length - 1, i)));
+    });
+    var periodo = { abs: vs[vs.length - 1] - vs[0], pct: (vs[vs.length - 1] - vs[0]) / vs[0] * 100, desde: pts[0].f, hasta: pts[pts.length - 1].f };
+    return { el: cont, periodo: periodo };
+  }
+
+  function secMercados(m, inv) {
+    var act = (m && m.activos || []).filter(function (a) { return a && a.serie && a.serie.length; });
+    if (!act.length && !inv) return null;
+    var suben = 0, bajan = 0;
+    act.forEach(function (a) { var c = cambio(a, false); if (c) { if (c.pct > 0) suben++; else if (c.pct < 0) bajan++; } });
+    if (!M.id || !act.some(function (a) { return a.id === M.id; })) M.id = act.length ? (act.filter(function (a) { return a.id === "NVDA"; })[0] || act[0]).id : null;
+    var zona = h("div");
+
+    function pintarZona() {
+      zona.innerHTML = "";
+      var a = act.filter(function (x) { return x.id === M.id; })[0];
+      if (!a) return;
+      var hayEur = conEur(a), enEur = M.eur && hayEur, c = cambio(a, enEur);
+      var gr = graficaActivo(a);
+      add(zona, [
+        h("div", { class: "activos-sel", role: "tablist", "aria-label": "Elegir activo" }, act.map(function (x) {
+          var cx = cambio(x, false);
+          var b = h("button", { type: "button", role: "tab", "aria-selected": x.id === M.id ? "true" : "false" }, x.nombre,
+            h("span", { class: "p num " + cls(cx && cx.pct) }, cx ? flecha(cx.pct) + pct(cx.pct) : ""));
+          b.onclick = function () { elegirActivo(x.id); };
+          return b;
+        })),
+        h("div", { class: "graf-cab" },
+          h("div", null,
+            h("div", { class: "nom" }, a.nombre + " · " + a.id + " · " + a.mercado),
+            h("div", { class: "val num" }, c ? fmt(c.v, decs(a)) + unidad(a, enEur) : "—"),
+            h("div", { class: "cam num " + cls(c && c.pct) }, textoCambio(a, c, enEur) + " vs. sesión anterior"),
+            c ? h("div", { class: "ses" }, (c.enCurso ? "Sesión en curso del " + fechaSesion(c.f) + " (dato provisional, hora de " + a.mercado + ")" : "Cierre del " + fechaSesion(c.f)) +
+              " · anterior: " + fechaSesion(c.prev) + (enEur && auto.mercados && auto.mercados.eurusd ? " · en € con el cambio EUR/USD de cada día" : "")) : null),
+          h("div", { class: "ctrl" },
+            h("div", { class: "seg", role: "group", "aria-label": "Periodo" }, RANGOS.map(function (r) {
+              var b = h("button", { type: "button", "aria-pressed": M.rango === r[0] ? "true" : "false", title: r[2] }, r[0]);
+              b.onclick = function () { M.rango = r[0]; pintarZona(); }; return b;
+            })),
+            hayEur ? h("div", { class: "seg", role: "group", "aria-label": "Moneda" }, [[false, a.moneda], [true, "EUR"]].map(function (o) {
+              var b = h("button", { type: "button", "aria-pressed": (!!M.eur === o[0]) ? "true" : "false" }, o[1]);
+              b.onclick = function () { M.eur = o[0]; pintarZona(); }; return b;
+            })) : null)),
+        gr.el,
+        gr.periodo ? h("p", { class: "periodo num" }, "En el periodo (" + fechaSesion(gr.periodo.desde) + " – " + fechaSesion(gr.periodo.hasta) + "): ",
+          h("b", { class: cls(gr.periodo.pct) }, flecha(gr.periodo.pct) + pct(gr.periodo.pct)), " · Pasa el dedo o el ratón por la gráfica para ver cada sesión.") : null,
+        h("div", { class: "tabla" }, h("table", null,
+          h("thead", null, h("tr", null, h("th", null, "Activo"), h("th", { class: "n" }, "Último"), h("th", { class: "n" }, "Día"), h("th", { class: "n" }, "Sesión"))),
+          h("tbody", null, act.map(function (x) {
+            var cx = cambio(x, false);
+            var tr = h("tr", { class: "clic" + (x.id === M.id ? " sel" : ""), tabindex: "0", title: "Ver " + x.nombre + " en la gráfica" },
+              h("td", null, h("b", null, x.nombre), h("span", { class: "sub" }, x.id + " · " + x.mercado)),
+              h("td", { class: "n" }, cx ? fmt(cx.v, decs(x)) + unidad(x, false) : "—", conEur(x) && x.serie[x.serie.length - 1].eur != null ? h("span", { class: "sub" }, fmt(x.serie[x.serie.length - 1].eur, 2) + " €") : null),
+              h("td", { class: "n " + cls(cx && cx.pct) }, cx ? flecha(cx.pct) + pct(cx.pct) : "—", cx ? h("span", { class: "sub" }, (cx.abs > 0 ? "+" : "") + fmt(cx.abs, decs(x))) : null),
+              h("td", { class: "n" }, cx ? fechaSesion(cx.f) : "—", h("span", { class: "sub" }, cx && cx.enCurso ? "en curso" : "cierre")));
+            tr.onclick = function () { elegirActivo(x.id); };
+            tr.onkeydown = function (ev) { if (ev.key === "Enter") elegirActivo(x.id); };
+            return tr;
+          }))))
+      ]);
+      [].forEach.call(document.querySelectorAll(".submenu button"), function (b) { b.classList.toggle("activo", b.getAttribute("data-id") === M.id); });
+    }
+    if (act.length) pintarZona();
+    MERC.pintar = act.length ? pintarZona : null;
+    MERC.activos = act;
+    var posiciones = inv ? secActivos(inv) : null;
+    return {
+      cuenta: act.length ? "▲" + suben + " ▼" + bajan : (posiciones && posiciones.cuenta),
+      cuerpo: h("div", null,
+        posiciones ? h("div", null, h("h4", null, "Posiciones (importe y variación del día)"), posiciones.cuerpo) : null,
+        act.length ? h("div", { style: posiciones ? "margin-top:22px" : null }, h("h4", null, "Cotizaciones"), zona) : null,
+        act.length ? h("p", { class: "fuente", style: "margin-top:12px" },
+          "Fuente: " + (m.fuente || "—") + ", datos del " + String(m.generado || "").replace("T", " a las ") + ". Cada fecha es la sesión de su propia bolsa (hora local del mercado): " +
+          "las de EE. UU. cierran a las 22:00 de España. Datos de mercado informativos, no es asesoramiento financiero.") : null)
+    };
+  }
+  var MERC = { pintar: null, activos: [] };
+  function elegirActivo(id) {
+    M.id = id;
+    if (MERC.pintar) MERC.pintar();
+    var sec = document.getElementById("mercados");
+    if (sec && sec.getBoundingClientRect().top > window.innerHeight * 0.5 || sec && sec.getBoundingClientRect().bottom < 0) sec.scrollIntoView();
+  }
+  var redimensionar = null, anchoPrevio = window.innerWidth;
+  window.addEventListener("resize", function () {
+    if (Math.abs(window.innerWidth - anchoPrevio) < 30) return;   // en móvil, ocultar la barra del navegador no cuenta
+    anchoPrevio = window.innerWidth;
+    clearTimeout(redimensionar); redimensionar = setTimeout(function () { if (MERC.pintar) MERC.pintar(); }, 200);
+  });
+
   // ---------- 5. Gaming (solo oficial/confirmado y reciente) ----------
-  function itemGaming(x, tipo) {
-    var est = x.estado || tipo;
+  function itemGaming(x) {
     return h("article", { class: "noti" },
       h("h3", null, x.titulo),
       x.texto ? h("p", null, x.texto) : null,
-      h("div", { class: "noti-meta" }, h("span", { class: "sello" + (est === "oficial" ? " oficial" : "") }, est === "oficial" ? "Oficial" : "✔ Confirmado"),
-        h("span", null, fechaCorta(x.fecha)), h("span", null, textoFuentes(x.fuentes || x.fuente))));
+      metaItem(x, x._c));
   }
   function secGaming(g) {
     if (!g) return null;
     var gta = g.gta6 || {};
-    var of = (gta.oficial || []).filter(function (x) { return gamingValido(x, "oficial"); });
-    var otras = (g.otras || []).filter(function (x) { return gamingValido(x, null); });
+    var of = validas(gta.oficial, DIAS_GAMING, "oficial");
+    var otras = validas(g.otras, DIAS_GAMING, null);
+    var nota = util(gta.nota) && !especulativo(gta.nota) ? gta.nota : null;
     return {
       cuenta: of.length + otras.length,
       cuerpo: h("div", { class: "dos" },
         h("div", { class: "caja" }, h("h4", null, "GTA 6"),
-          of.length ? of.map(function (x) { return itemGaming(x, "oficial"); }) : null,
-          util(gta.nota) ? h("p", { style: "margin:6px 0 0;font-size:14px" }, gta.nota) : (of.length ? null : vacio("Sin novedades oficiales verificadas."))),
-        h("div", null, h("h4", null, "Más novedades"), otras.length ? otras.map(function (x) { return itemGaming(x, null); }) : vacio("Sin novedades verificadas.")))
+          of.length ? of.map(itemGaming) : null,
+          nota ? h("p", { style: "margin:6px 0 0;font-size:14px" }, nota) : (of.length ? null : vacio("Sin novedades oficiales ni confirmadas por varias fuentes."))),
+        h("div", null, h("h4", null, "Más novedades"), otras.length ? otras.map(itemGaming) : vacio("Sin novedades confirmadas por varias fuentes.")))
     };
   }
 
@@ -527,13 +902,14 @@
     document.title = "Asistente de Alex — " + fechaLarga(d.fecha);
     document.getElementById("marca-fecha").textContent = fechaLarga(d.fecha);
     document.getElementById("hoy-corto").textContent = DIAS[partes(d.fecha).getDay()].slice(0, 3) + " " + fechaCorta(d.fecha);
-    var zona = (d.tiempo && d.tiempo.zona) || "";
+    var at = auto.tiempo || null;
+    var zona = (at && at.lugar) || (d.tiempo && d.tiempo.zona) || "";
     var secciones = [
       ["hoy", "📋", "Hoy y proyectos", "Lo prioritario para empezar", secProyectos(d.proyectos)],
-      ["tiempo", "🌦️", "El tiempo", (zona ? zona + " · " : "") + ((d.tiempo && d.tiempo.sub) || "Previsión del día"), secTiempo(d.tiempo)],
-      ["noticias", "📰", "Noticias verificadas", "Solo confirmadas por 2+ fuentes fiables, con fecha", secNoticias(d.noticias)],
-      ["activos", "📈", "Activos", "Importe, fecha y variación del día", secActivos(d.inversiones)],
-      ["gaming", "🎮", "Gaming", "Solo oficial o confirmado · sin spoilers", secGaming(d.gaming)],
+      ["tiempo", "🌦️", "El tiempo", (zona ? zona + " · " : "") + "por horas, mañana y avisos", secTiempo(d.tiempo, at)],
+      ["noticias", "📰", "Noticias verificadas", "Solo lo que cuentan varias fuentes que coinciden (o la oficial), con fecha", secNoticias(d.noticias)],
+      ["mercados", "📈", "Mercados y activos", "Cierres por sesión de cada bolsa · variación diaria · gráfico interactivo", secMercados(auto.mercados, d.inversiones)],
+      ["gaming", "🎮", "Gaming", "Oficial o confirmado por varias fuentes · sin spoilers", secGaming(d.gaming)],
       ["futbol", "⚽", "Fútbol", "LaLiga · Real Madrid · Barça", secFutbol(d.futbol)],
       ["sabias", "💡", "¿Sabías que…?", "Píldoras útiles del día", secSabias(d.sabias)]
     ].filter(function (s) { return s[4]; });
@@ -544,13 +920,19 @@
       var c = s[4].cuenta;
       add(menu, h("a", { href: "#" + s[0], "data-sec": s[0] }, h("span", { class: "i", "aria-hidden": "true" }, s[1]), h("span", null, s[2]),
         (c != null && c !== "") ? h("span", { class: "c" }, String(c)) : null));
+      // Mercados: acceso directo a cada activo desde el menú
+      if (s[0] === "mercados" && MERC.activos.length) add(menu, h("div", { class: "submenu", role: "group", "aria-label": "Activos" }, MERC.activos.map(function (a) {
+        var c = cambio(a, false);
+        var b = h("button", { type: "button", "data-id": a.id, class: a.id === M.id ? "activo" : null, title: a.nombre },
+          h("span", null, a.nombre), h("span", { class: "num " + cls(c && c.pct) }, c ? (c.pct > 0 ? "+" : "") + fmt(c.pct, 1) + "%" : ""));
+        b.onclick = function () { menuAbierto(false); elegirActivo(a.id); document.getElementById("mercados").scrollIntoView(); };
+        return b;
+      })));
     });
 
     var avisos = (d.avisos || []).filter(function (a) { return a && !dudoso(a); });
-    var vistazo = (d.vistazo || []).filter(function (v) { return v && v.texto && !dudoso(v.texto); });
+    var vistazo = (d.vistazo || []).filter(function (v) { return v && v.texto && !dudoso(v.texto) && !especulativo(v.texto); });
     var chips = [];
-    if (zona) chips.push(h("span", { class: "chip" }, "📍 " + zona));
-    if (d.tiempo && typeof d.tiempo.max === "number") chips.push(h("span", { class: "chip num" }, (d.tiempo.icono || "🌤️") + " " + d.tiempo.max + "° / " + (typeof d.tiempo.min === "number" ? d.tiempo.min + "°" : "—")));
     if (d.hora) chips.push(h("span", { class: "chip" }, "🕐 Generado a las " + d.hora));
 
     add(app, [
@@ -559,16 +941,18 @@
         h("h1", null, "Buenos días, Alex"),
         d.frase ? h("p", { class: "frase" }, d.frase) : null,
         chips.length ? h("div", { class: "chips" }, chips) : null),
+      tarjetaTiempo(at, d.tiempo, false),
       avisos.length ? h("div", { class: "avisos", role: "note" }, avisos.map(function (a) { return h("div", { class: "aviso" }, h("span", { "aria-hidden": "true" }, "⚠️"), h("span", null, a)); })) : null,
       vistazo.length ? h("div", null, h("h4", null, "De un vistazo"),
         h("div", { class: "resumen" }, vistazo.map(function (v) { return h("div", { class: "r" }, h("span", { class: "i", "aria-hidden": "true" }, v.icono), h("span", null, v.texto)); }))) : null,
       secciones.map(function (s) { return bloque(s[0], s[1], s[2], s[3], s[4].cuerpo); }),
       h("footer", { class: "pie" },
         (d.fuentes ? "Fuentes consultadas: " + textoFuentes(d.fuentes) + ". " : "") +
-        "Solo se muestran noticias confirmadas y con fecha; lo dudoso se descarta." +
-        (d.inversiones ? " Los datos de activos son informativos, no asesoramiento financiero." : ""))
+        "Noticias, fútbol y videojuegos: solo lo que confirman varias fuentes coincidentes o la fuente oficial, con fecha; lo que sale en una sola fuente o suena a rumor se descarta." +
+        (auto.mercados || d.inversiones ? " Los datos de mercado son informativos, no asesoramiento financiero." : ""))
     ]);
     activarMenu();
+    tiempoEnDirecto(d.tiempo);
   }
 
   // Cajón del menú en móvil

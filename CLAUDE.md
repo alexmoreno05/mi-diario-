@@ -34,9 +34,11 @@ Este proyecto es mi asistente de mañana. Cada día a las 05:30 (y al escribir `
 | `historial_cartera.json` | Foto diaria del valor de la cartera (la va llenando el asistente) para el resumen semanal |
 | `periodico.html` | **El asistente del día en un único archivo autocontenido** (datos incrustados; se abre desde cualquier sitio). Lo genera `generar-periodico.ps1`; no se edita a mano |
 | `plantilla/periodico.plantilla.html` | Diseño del asistente, con menú de secciones (aquí se cambia el aspecto) |
-| `herramientas/limpiar-publico.js` | Filtro de la edición pública: quita activos, bulos, rumores y noticias sin 2 fuentes o sin fecha actual |
+| `herramientas/limpiar-publico.js` | Filtro de la edición pública (consenso multifuente): quita posiciones, rumores, bulos y lo que no confirman 2+ fuentes (o la oficial) con fecha actual |
+| `herramientas/titulares.ps1` | Junta titulares de RSS y Google News y agrupa los temas que cuentan 2+ medios → `.cache/titulares.json` (no se sube) |
+| `herramientas/datos-auto.ps1` | Tiempo de Montijo (Open-Meteo) y cotizaciones diarias de Mercados y activos (Yahoo Finance, diferidas) → `AAAA-MM-DD.auto.json` junto al JSON del día |
 | `publico/` | Edición pública (la genera GitHub Actions y se publica en GitHub Pages) |
-| `generar-periodico.ps1` | Incrusta `briefings/datos/*.json` en la plantilla → `periodico.html` + `briefings/archivo/AAAA-MM-DD.html` |
+| `generar-periodico.ps1` | Incrusta `briefings/datos/*.json` (+ `*.auto.json`) en la plantilla → `periodico.html` + `briefings/archivo/AAAA-MM-DD.html` |
 | `briefings/` | Un `.md` por día con el parte; `datos/` con el JSON de cada día; `archivo/` con cada edición autocontenida; `graficas/` con las gráficas semanales HTML |
 | `.claude/skills/manana/SKILL.md` | Instrucciones completas del parte (`/manana`) |
 

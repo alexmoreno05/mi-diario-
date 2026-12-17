@@ -1,17 +1,37 @@
 // Limpia los JSON de la EDICION PUBLICA antes de publicarlos (lo usa .github/workflows/manana.yml).
 //   node herramientas/limpiar-publico.js publico/datos
-// - Quita la seccion de activos/inversiones (es privada).
-// - Noticias: solo "confirmado", con 2+ fuentes y fecha de hoy o de hasta 2 dias antes de la edicion.
-// - Gaming: solo "oficial" (1 fuente oficial) o "confirmado" (2+ fuentes), con fecha de hasta 14 dias.
-// - Fuera bulos y rumores. Mismas reglas que plantilla/periodico.plantilla.html.
+// - Quita la seccion de activos personales (inversiones): es privada. Los datos generales de
+//   mercado van aparte (AAAA-MM-DD.auto.json) y no se tocan.
+// - Regla de CONSENSO (noticias y videojuegos): solo se publica lo que cuentan 2+ fuentes distintas
+//   que coinciden, o la fuente oficial; con fecha reciente (noticias: hasta 3 dias; videojuegos: 14).
+//   Lo que aparece en una sola fuente, las redes sociales sin confirmar, rumores, filtraciones,
+//   especulaciones y desmentidos se descartan.
+// Mismas reglas que plantilla/periodico.plantilla.html (funcion "confirmacion").
 "use strict";
 const fs = require("fs");
 const path = require("path");
 
+const DIAS_NOTICIAS = 3;
+const DIAS_GAMING = 14;
+
 function lista(x) {
   if (x == null) return [];
-  if (Array.isArray(x)) return x.filter(Boolean);
+  if (Array.isArray(x)) return x.filter(Boolean).map(String);
   return String(x).split(/[,;·]/).map((s) => s.trim()).filter(Boolean);
+}
+function plano(s) {
+  return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+// Redes sociales: sirven de pista, pero no cuentan como fuente salvo que sea la cuenta oficial
+const RED_SOCIAL = /^(x|twitter|instagram|tiktok|facebook|reddit|threads|bluesky|youtube|telegram|whatsapp)\b/;
+function fuentesDistintas(x, oficial) {
+  const vistas = new Set();
+  for (const f of lista(x.fuentes || x.fuente)) {
+    const p = plano(f).replace(/^www\./, "").replace(/\.(com|es|net|org)\b.*$/, "").replace(/[^a-z0-9@]/g, " ").trim();
+    if (!p || (!oficial && RED_SOCIAL.test(p))) continue;
+    vistas.add(p.replace(/\s+/g, ""));
+  }
+  return vistas.size;
 }
 function aDia(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
@@ -21,30 +41,40 @@ function fechaValida(edicion, fecha, max) {
   const d = Math.round((aDia(edicion) - aDia(fecha)) / 86400000);
   return d >= 0 && d <= max;
 }
-function noticiaValida(n, ed) {
-  return !!n && n.estado === "confirmado" && lista(n.fuentes).length >= 2 && fechaValida(ed, n.fecha, 2);
-}
-function gamingValido(x, ed, porDefecto) {
-  if (!x) return false;
-  const est = x.estado || porDefecto;
-  const nf = lista(x.fuentes || x.fuente).length;
-  const ok = est === "oficial" ? nf >= 1 : est === "confirmado" ? nf >= 2 : false;
-  return ok && fechaValida(ed, x.fecha, 14);
-}
-
-// Frases que delatan un dato dudoso o de relleno (mismas que la plantilla)
+// Frases que delatan un dato dudoso o de relleno
 function dudoso(v) {
-  return /sin contrastar|fuente única|una sola fuente|un solo medio|no confirmad|sin confirmar|no verificad|no se han? podido (contrastar|confirmar|verificar)|se contradicen|rumor|filtraci/i.test(String(v || ""));
+  return /sin contrastar|fuente única|una sola fuente|un solo medio|no confirmad|sin confirmar|no verificad|no se han? podido (contrastar|confirmar|verificar)|se contradicen|rumor|filtraci|especula/i.test(String(v || ""));
+}
+// Titulares en condicional o "según X podría…": no son hechos
+function especulativo(t) {
+  return /(^|[^a-záéíóúñ])(podr[ií]an?|apunta a que|se rumorea|seg[uú]n (rumores|filtraciones|fuentes no)|habr[ií]an?)([^a-záéíóúñ]|$)/i.test(String(t || ""));
 }
 function util(v) {
   return v != null && v !== "" && !/^\s*(no confirmado|no he podido|no disponible|sin confirmar|n\/d)/i.test(String(v)) && !dudoso(v);
 }
 
+// Devuelve el nivel de confirmacion ({nivel, n}) o null si no pasa la regla de consenso
+function confirmacion(x, ed, maxDias, porDefecto) {
+  if (!x || !x.titulo) return null;
+  const est = plano(x.estado || porDefecto || "");
+  if (/rumor|bulo|desmentid|filtraci|especula|no.?confirmad|dudos/.test(est)) return null;
+  if (!fechaValida(ed, x.fecha, maxDias)) return null;
+  if (dudoso(x.titulo) || dudoso(x.texto) || especulativo(x.titulo)) return null;
+  const oficial = est === "oficial";
+  const n = fuentesDistintas(x, oficial);
+  if (oficial && n >= 1) return { nivel: "oficial", n };
+  if (n >= 3) return { nivel: "consenso", n };
+  if (n >= 2) return { nivel: "confirmado", n };
+  return null;
+}
+const noticiaValida = (n, ed) => !!confirmacion(n, ed, DIAS_NOTICIAS, null);
+const gamingValido = (x, ed, porDefecto) => !!confirmacion(x, ed, DIAS_GAMING, porDefecto);
+
 function limpiar(d) {
   const ed = d.fecha;
   d.inversiones = null;
   d.avisos = (d.avisos || []).filter((a) => a && !dudoso(a));
-  d.vistazo = (d.vistazo || []).filter((v) => v && v.texto && !dudoso(v.texto));
+  d.vistazo = (d.vistazo || []).filter((v) => v && v.texto && !dudoso(v.texto) && !especulativo(v.texto));
   if (d.futbol) {
     const f = d.futbol;
     if (dudoso(f.jornada)) f.clasificacion = [];   // clasificacion marcada como no contrastada: fuera
@@ -63,7 +93,7 @@ function limpiar(d) {
     if (d.gaming.gta6) {
       d.gaming.gta6.oficial = (d.gaming.gta6.oficial || []).filter((x) => gamingValido(x, ed, "oficial"));
       delete d.gaming.gta6.rumores;
-      if (!util(d.gaming.gta6.nota)) d.gaming.gta6.nota = null;
+      if (!util(d.gaming.gta6.nota) || especulativo(d.gaming.gta6.nota)) d.gaming.gta6.nota = null;
     }
     d.gaming.otras = (d.gaming.otras || []).filter((x) => gamingValido(x, ed, null));
   }
@@ -83,4 +113,4 @@ if (require.main === module) {
   }
   console.log("OK: datos publicos revisados (" + total + " archivo(s) actualizados).");
 }
-module.exports = { limpiar, noticiaValida, gamingValido, dudoso };
+module.exports = { limpiar, confirmacion, noticiaValida, gamingValido, dudoso, especulativo, fuentesDistintas };

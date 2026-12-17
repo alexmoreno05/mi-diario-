@@ -1,5 +1,6 @@
-# Genera el periodico como archivos HTML UNICOS y AUTOCONTENIDOS (sin fetch ni .js externos).
-# Lee los datos de <Datos>/AAAA-MM-DD.json y los incrusta en plantilla/periodico.plantilla.html.
+# Genera el asistente como archivos HTML UNICOS y AUTOCONTENIDOS (sin .js externos).
+# Lee los datos de <Datos>/AAAA-MM-DD.json (+ AAAA-MM-DD.auto.json si existe: tiempo y mercados)
+# y los incrusta en plantilla/periodico.plantilla.html.
 # Si un JSON no es valido, se salta y no toca lo que ya habia.
 #
 # Edicion PRIVADA (tu PC, con inversiones) - valores por defecto:
@@ -28,7 +29,7 @@ if (-not (Test-Path $plantilla)) { Write-Error "No encuentro la plantilla: $plan
 New-Item -ItemType Directory -Force $dirArch | Out-Null
 New-Item -ItemType Directory -Force (Split-Path $rutaSal -Parent) | Out-Null
 $html = [IO.File]::ReadAllText($plantilla, [Text.Encoding]::UTF8)
-if (-not $html.Contains("__PARTE__") -or -not $html.Contains("__CONFIG__")) { Write-Error "La plantilla no tiene los marcadores __PARTE__ / __CONFIG__"; exit 1 }
+if (-not $html.Contains("__PARTE__") -or -not $html.Contains("__CONFIG__") -or -not $html.Contains("__AUTO__")) { Write-Error "La plantilla no tiene los marcadores __PARTE__ / __CONFIG__ / __AUTO__"; exit 1 }
 
 # 1) Leer y validar todos los dias
 $dias = @{}
@@ -55,10 +56,20 @@ $indiceJson = '[' + (($indice | ForEach-Object { '"' + $_ + '"' }) -join ',') + 
 $escapeMenor = [string][char]92 + 'u003c'
 function Get-JsonSeguro([string]$json) { return $json.Replace('<', $escapeMenor) }
 
+# Datos automaticos del dia (tiempo y mercados), si existen: <Datos>/AAAA-MM-DD.auto.json (herramientas/datos-auto.ps1)
+function Get-Auto([string]$fecha) {
+  $ruta = Join-Path $dirDatos "$fecha.auto.json"
+  if (-not (Test-Path $ruta)) { return "null" }
+  $texto = [IO.File]::ReadAllText($ruta, [Text.Encoding]::UTF8).Trim()
+  if ($texto.Length -gt 0 -and [int][char]$texto[0] -eq 0xFEFF) { $texto = $texto.Substring(1) }
+  try { $null = $texto | ConvertFrom-Json; return $texto }
+  catch { Write-Warning "JSON NO VALIDO en $fecha.auto.json -> la pagina sale sin datos automaticos."; return "null" }
+}
+
 function New-Pagina([string]$fecha, [string]$base, [string]$raizRel) {
   $config = '{"indice":' + $indiceJson + ',"base":"' + $base + '","raiz":"' + $raizRel + '","generado":"' + (Get-Date -Format "yyyy-MM-dd HH:mm") + '"}'
-  # Primero CONFIG y luego PARTE, para que el texto del parte nunca se confunda con un marcador
-  return $html.Replace("__CONFIG__", (Get-JsonSeguro $config)).Replace("__PARTE__", (Get-JsonSeguro $dias[$fecha]))
+  # Primero CONFIG y AUTO, y PARTE el ultimo, para que el texto del parte nunca se confunda con un marcador
+  return $html.Replace("__CONFIG__", (Get-JsonSeguro $config)).Replace("__AUTO__", (Get-JsonSeguro (Get-Auto $fecha))).Replace("__PARTE__", (Get-JsonSeguro $dias[$fecha]))
 }
 
 # 2) Una pagina autocontenida por dia
