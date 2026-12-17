@@ -3,11 +3,14 @@
 #   - Mercado general: cierres diarios de los ultimos ~3 meses (Yahoo Finance, cotizacion diferida), con la
 #     fecha de la sesion en la zona horaria de su bolsa y el cambio EUR/USD de cada dia.
 #   - LaLiga: clasificacion completa y ultimo/proximo partido del Real Madrid y el Barca (ESPN, sin clave).
+#   - Con -Activos (web publica, en la nube): el importe diario en EUR de los activos de
+#     herramientas/activos-publicos.json (solo nombre, importe, fecha y variacion; nunca cantidades),
+#     y solo si ese archivo tiene "autorizado": true (lo decide Alex).
 #   - Solo con -Cartera (en tu PC): tus posiciones con su serie de precios en EUR, para "Mi espacio".
 # Deja un JSON junto al del dia (AAAA-MM-DD.auto.json) que generar-periodico.ps1 incrusta en la pagina.
 #
 # Edicion publica (GitHub Actions):
-#   pwsh ./herramientas/datos-auto.ps1 -Salida publico/datos/2026-12-18.auto.json
+#   pwsh ./herramientas/datos-auto.ps1 -Salida publico/datos/2026-12-18.auto.json -Activos herramientas/activos-publicos.json
 # Edicion privada (tu PC; -Cartera anade los tickers de tus posiciones, solo en local):
 #   powershell -NoProfile -ExecutionPolicy Bypass -File .\herramientas\datos-auto.ps1 -Salida briefings\datos\2026-12-18.auto.json -Cartera cartera.json
 #
@@ -15,6 +18,7 @@
 param(
   [Parameter(Mandatory = $true)][string]$Salida,
   [string]$Cartera = "",
+  [string]$Activos = "",
   [string]$Lugar = "Montijo (Badajoz)",
   [double]$Lat = 38.908,
   [double]$Lon = -6.617
@@ -99,7 +103,7 @@ try {
 }
 
 # ---------------- 2) Mercados (cierres diarios) ----------------
-$activos = $Lista | ForEach-Object { $_.Clone() }
+$defsMercado = $Lista | ForEach-Object { $_.Clone() }
 # Solo en local (-Cartera): tus posiciones, con su serie de precios, para "Mi espacio".
 # En GitHub Actions no se pasa -Cartera y cartera.json no existe: este bloque no sale nunca en la web publica.
 $carteraJson = $null
@@ -113,6 +117,22 @@ if ($Cartera -and (Test-Path $Cartera)) {
     if ([string]$p.tipo -notin @("accion", "etf", "materia_prima")) { continue }   # lo que no cotiza (p. ej. privada) va con su valor manual
     if (@($carteraActivos | Where-Object { $_.id -eq $y }).Count) { continue }
     $carteraActivos += @{ id = $y; nombre = [string]$p.nombre; tipo = $(if ($p.tipo -eq "materia_prima") { "materia" } else { "accion" }); mercado = ""; opcional = $true }
+  }
+}
+
+# Con -Activos: activos publicos autorizados por Alex (web publica). Sin "autorizado": true no sale nada.
+$pubJson = $null
+$pubActivos = @()
+if ($Activos -and (Test-Path $Activos)) {
+  $pj = [IO.File]::ReadAllText((Resolve-Path $Activos), [Text.Encoding]::UTF8).TrimStart([char]0xFEFF) | ConvertFrom-Json
+  if ($pj.autorizado -eq $true) {
+    $pubJson = $pj
+    foreach ($p in @($pj.activos)) {
+      if (-not $p.yahoo -or $null -eq $p.cantidad) { continue }
+      $pubActivos += @{ id = [string]$p.yahoo; nombre = [string]$p.nombre; tipo = $(if ($p.tipo -eq "materia") { "materia" } else { "accion" }); mercado = ""; opcional = $true }
+    }
+  } else {
+    Write-Host "Activos: el archivo no tiene autorizacion de Alex ('autorizado': true); no se publican."
   }
 }
 
@@ -157,8 +177,9 @@ function Get-Lista([array]$defs) {
 }
 $script:descargados = New-Object System.Collections.ArrayList
 $mercados = $null
-$lista = Get-Lista $activos
+$lista = Get-Lista $defsMercado
 $listaCartera = Get-Lista $carteraActivos
+$listaPub = Get-Lista $pubActivos
 
 # Cambio EUR/USD de cada dia (para pasar a euros lo que cotiza en dolares)
 $fx = @($lista | Where-Object { $_.id -eq "EURUSD=X" })[0]
@@ -207,6 +228,27 @@ if ($carteraJson) {
     posiciones = $pos; activos = $listaCartera
   }
   Write-Host "Cartera: OK ($($pos.Count) posiciones, $($listaCartera.Count) con serie de precios)."
+}
+
+# ---------------- 3b) Activos publicos (solo importes; sin cantidades) ----------------
+$seguimiento = $null
+if ($pubJson) {
+  $pos = @()
+  foreach ($p in @($pubJson.activos)) {
+    $s = @($listaPub | Where-Object { $_.id -eq [string]$p.yahoo })[0]
+    if (-not $s) { continue }
+    $imp = New-Object System.Collections.ArrayList
+    foreach ($x in $s.serie) {
+      $pe = $(if ($null -ne $x.eur) { $x.eur } elseif ($s.moneda -eq "EUR") { $x.c } else { $null })
+      if ($null -eq $pe) { continue }
+      [void]$imp.Add([ordered]@{ f = $x.f; eur = Get-Redondeo ([double]$p.cantidad * [double]$pe) 2 })
+    }
+    if ($imp.Count) { $pos += [ordered]@{ nombre = [string]$p.nombre; mercado = $s.mercado; abierto = $s.abierto; hora_precio = $s.hora_precio; serie = $imp } }
+  }
+  if ($pos.Count) {
+    $seguimiento = [ordered]@{ fuente = "Yahoo Finance (cotizacion diferida)"; generado = Get-Ahora; posiciones = $pos }
+    Write-Host "Activos publicos: OK ($($pos.Count) activos, solo importes)."
+  }
 }
 
 # ---------------- 4) LaLiga (ESPN, publico y gratuito) ----------------
@@ -268,6 +310,7 @@ try {
 $salidaAbs = if ([IO.Path]::IsPathRooted($Salida)) { $Salida } else { Join-Path (Get-Location) $Salida }
 New-Item -ItemType Directory -Force (Split-Path $salidaAbs -Parent) | Out-Null
 $todo = [ordered]@{ generado = Get-Ahora; tiempo = $tiempo; mercados = $mercados; futbol = $futbol; avisos = @($avisos) }
+if ($seguimiento) { $todo.seguimiento = $seguimiento }
 if ($miCartera) { $todo.cartera = $miCartera }
 $json = $todo | ConvertTo-Json -Depth 12 -Compress
 [IO.File]::WriteAllText($salidaAbs, $json, (New-Object System.Text.UTF8Encoding $false))

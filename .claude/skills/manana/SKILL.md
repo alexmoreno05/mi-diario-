@@ -18,6 +18,7 @@ description: Genera el parte diario de Alex (tiempo, noticias verificadas, merca
 5. Busca en la web (WebSearch: búsqueda general tipo Google; WebFetch) los datos de HOY. Nada de memoria para datos de actualidad: tu conocimiento puede estar desfasado meses.
 
 ## Reglas de oro
+- **Nada se publica sin permiso explícito de Alex.** Aunque sean datos ficticios o desvinculados de él: no añadas activos, cifras, datos de nadie ni categorías nuevas a la web o al repo sin que lo autorice en el chat. Lo ya autorizado está en `CLAUDE.md` ("Regla estricta de publicación").
 - **Cero inventos.** Si no encuentras un dato fiable, **no lo pongas** (o `null` en el JSON). Nada de "no confirmado" de relleno.
 - **Verificación por consenso multifuente (noticias, deportes y videojuegos):**
   - Se publica un hecho cuando **2 o más medios distintos cuentan lo mismo y al menos uno es de referencia** (lista en `herramientas/fuentes-referencia.json`: agencias, grandes periódicos, BBC/Reuters, prensa deportiva, IGN/3DJuegos/Vandal…; nivel *Confirmada*; 3+ = *Consenso*) o lo publica la **fuente oficial** (organismo, club, LaLiga, Rockstar/Take-Two, AEMET…; nivel *Oficial*, con `estado: "oficial"`). Pon todas las fuentes coincidentes en `fuentes`: la página muestra el nivel solo.
@@ -66,7 +67,8 @@ Las cifras (temperatura actual, máx/mín, cielo, lluvia %, viento y rachas, por
 ### 4. 📈 MERCADO GENERAL Y MI ESPACIO (datos objetivos)
 Son **dos secciones separadas** y las dos se montan solas con `datos-auto.ps1`:
 - **Mercado general** (pública y privada): IBEX 35, Euro Stoxx 50, S&P 500, Nasdaq 100, EUR/USD, oro, Brent y bitcoin, con gráfico interactivo, cierre de cada sesión en la hora de su bolsa y variación diaria. Aquí no van tus posiciones.
-- **Mi espacio** (solo privada, nunca en la web pública): tus posiciones de `cartera.json` con su valor de cada día, gráfico aparte de **cuánto sube o baja la cartera cada día** (€), tabla de posiciones y desde la compra. Sale del bloque `cartera` de `HOY.auto.json`.
+- **Activos** (web pública, en la nube): importe, fecha y variación diaria de los activos de `herramientas/activos-publicos.json`, con gráfico de **cuánto sube o baja cada día** (€). Lo monta el workflow (`datos-auto.ps1 -Activos`, bloque `seguimiento`); la web nunca enseña cantidades. Ese archivo **solo se cambia con permiso explícito de Alex** y sin `"autorizado": true` no se publica nada.
+- **Mi espacio** (solo edición privada en mi PC, opcional): tus posiciones de `cartera.json` con invertido, desde la compra y efectivo. Sale del bloque `cartera` de `HOY.auto.json` y nunca va a la web.
 Presenta todo como **datos de mercado objetivos**: importe, fecha del precio y si han subido o bajado. Sin valoraciones personales, sin escenarios ni predicciones.
 
 **4A. Diario (solo edición privada)** — el bloque `inversiones` del JSON es ahora un **respaldo** (la página lo usa solo si `HOY.auto.json` no trae `cartera`) y sirve para el `.md` y el historial:
@@ -109,5 +111,5 @@ Si es un dato legal o de cifras oficiales, que esté vigente y con fuente oficia
 5. **Genera la página autocontenida** ejecutando en PowerShell, desde la carpeta del proyecto:
    `powershell -NoProfile -ExecutionPolicy Bypass -File .\generar-periodico.ps1`
    Incrusta los datos (y `HOY.auto.json`, si existe) en `periodico.html` (un solo archivo, se abre desde cualquier sitio) y deja una copia por día en `briefings/archivo/`. **No edites `periodico.html` a mano**; el diseño está en `plantilla/periodico.plantilla.html`. Si avisa de "JSON NO VALIDO", corrige el `.json` y repite hasta que diga `OK`.
-   **En GitHub Actions** se hace la **edición pública**: sin posiciones (`inversiones: null`, sin Mi espacio), JSON en `publico/datos/`, sin ejecutar ningún script (el workflow junta titulares, filtra, añade tiempo, mercado general y LaLiga, genera con `-Publica` y publica). El prompt del workflow manda sobre estas instrucciones.
+   **En GitHub Actions** se hace la **edición pública**: `inversiones: null` y sin Mi espacio, JSON en `publico/datos/`, sin ejecutar ningún script (el workflow junta titulares, filtra, añade tiempo, mercado general, Activos autorizados y LaLiga, genera con `-Publica` y publica). El prompt del workflow manda sobre estas instrucciones.
 6. Si la sesión es interactiva, resume el parte en el chat y da la ruta de `periodico.html`.

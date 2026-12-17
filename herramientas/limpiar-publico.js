@@ -1,8 +1,10 @@
 // Limpia los JSON de la EDICION PUBLICA antes de publicarlos (lo usa .github/workflows/manana.yml).
 //   node herramientas/limpiar-publico.js publico/datos
-// - Quita lo personal: activos (inversiones), proyectos y, en los AAAA-MM-DD.auto.json, el bloque
-//   "cartera" (Mi espacio; solo se crea en local, esto es una red de seguridad). El tiempo, el mercado
-//   general y LaLiga de los .auto.json son datos publicos y no se tocan.
+// - Quita lo personal: inversiones del parte, proyectos y, en los AAAA-MM-DD.auto.json, el bloque
+//   "cartera" (Mi espacio; solo se crea en local, esto es una red de seguridad). El bloque
+//   "seguimiento" (activos publicos) solo se queda si herramientas/activos-publicos.json tiene
+//   "autorizado": true, y solo con nombre, mercado e importes con fecha (nunca cantidades).
+//   El tiempo, el mercado general y LaLiga de los .auto.json son datos publicos y no se tocan.
 // - Regla de CONSENSO (noticias y videojuegos): solo se publica lo que cuentan 2+ fuentes distintas
 //   (al menos una, medio de referencia: herramientas/fuentes-referencia.json)
 //   que coinciden, o la fuente oficial; con fecha reciente (noticias: hasta 3 dias; videojuegos: 14).
@@ -117,6 +119,10 @@ function limpiar(d) {
   return d;
 }
 
+// Activos que Alex ha autorizado publicar (herramientas/activos-publicos.json)
+let PUB = null;
+try { PUB = JSON.parse(fs.readFileSync(path.join(__dirname, "activos-publicos.json"), "utf8").replace(/^﻿/, "")); } catch (e) { PUB = null; }
+
 if (require.main === module) {
   const dir = process.argv[2] || "publico/datos";
   let total = 0;
@@ -125,7 +131,26 @@ if (require.main === module) {
     const ruta = path.join(dir, f);
     try {
       const a = JSON.parse(fs.readFileSync(ruta, "utf8").replace(/^﻿/, ""));
-      if (a && a.cartera !== undefined) { delete a.cartera; fs.writeFileSync(ruta, JSON.stringify(a), "utf8"); total++; }
+      if (!a) continue;
+      const antes = JSON.stringify(a);
+      delete a.cartera;
+      // Activos publicos: solo si Alex los ha autorizado, y solo nombre, mercado e importes con fecha
+      if (a.seguimiento !== undefined) {
+        const ok = PUB && PUB.autorizado === true;
+        const nombres = ok ? (PUB.activos || []).map((x) => String(x.nombre)) : [];
+        const pos = ok ? (a.seguimiento.posiciones || [])
+          .filter((p) => p && nombres.indexOf(String(p.nombre)) >= 0)
+          .map((p) => ({
+            nombre: String(p.nombre), mercado: String(p.mercado || ""), abierto: !!p.abierto,
+            hora_precio: typeof p.hora_precio === "string" ? p.hora_precio : null,
+            serie: (p.serie || []).filter((x) => x && typeof x.eur === "number" && /^\d{4}-\d{2}-\d{2}$/.test(String(x.f)))
+              .map((x) => ({ f: String(x.f), eur: x.eur })),
+          })) : [];
+        if (pos.length) a.seguimiento = { fuente: String(a.seguimiento.fuente || ""), generado: String(a.seguimiento.generado || ""), posiciones: pos };
+        else delete a.seguimiento;
+      }
+      const despues = JSON.stringify(a);
+      if (despues !== antes) { fs.writeFileSync(ruta, despues, "utf8"); total++; }
     } catch (e) { console.error("JSON no valido, se deja igual: " + f); }
   }
   for (const f of fs.readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))) {

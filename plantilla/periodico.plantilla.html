@@ -902,7 +902,7 @@
         var fs = se.fechas, u = fs[fs.length - 1], a = fs[fs.length - 2], pu = se.mapa[u], pa = a ? se.mapa[a] : null;
         fila.precio = pu; fila.valor = p.cantidad * pu; fila.fecha = u;
         fila.diaEur = pa != null ? p.cantidad * (pu - pa) : null; fila.diaPct = pa != null ? (pu - pa) / pa * 100 : null;
-        fila.detalle = fmt(p.cantidad, p.cantidad < 1 ? 4 : 2) + (p.unidad ? " " + p.unidad : " acc.") + " · " + (se.activo.mercado || se.activo.id);
+        fila.detalle = ca.soloImportes ? (se.activo.mercado || "") : fmt(p.cantidad, p.cantidad < 1 ? 4 : 2) + (p.unidad ? " " + p.unidad : " acc.") + " · " + (se.activo.mercado || se.activo.id);
       } else {
         fila.valor = typeof p.valor_manual_eur === "number" ? p.valor_manual_eur : null; fila.manual = true; fila.fecha = p.fecha_valor_manual;
         fila.detalle = (typeof p.cantidad === "number" ? fmt(p.cantidad, 2) + " · " : "") + "no cotiza en bolsa: valor que marca " + (ca.plataforma || "tu app");
@@ -916,10 +916,22 @@
     posiciones.forEach(function (p) { if (typeof p.invertido === "number") invertido += p.invertido; else conInv = false; });
     return { puntos: puntos, posiciones: posiciones, invertido: conInv ? invertido : null };
   }
+  // Activos de la web pública (bloque "seguimiento"): solo nombre, mercado e importe de cada día en €.
+  // Se adapta al formato de la cartera, con el importe como "precio" de una unidad.
+  function deSeguimiento(sg) {
+    if (!sg || !(sg.posiciones || []).length) return null;
+    return {
+      soloImportes: true,
+      activos: sg.posiciones.map(function (p, i) {
+        return { id: "s" + i, moneda: "EUR", mercado: p.mercado, serie: (p.serie || []).map(function (x) { return { f: x.f, c: x.eur, eur: x.eur }; }) };
+      }),
+      posiciones: sg.posiciones.map(function (p, i) { return { nombre: p.nombre, serie: "s" + i, cantidad: 1 }; })
+    };
+  }
   var ESP = { modo: "dia", rango: "1M", pintar: null, animado: false };
   function secMiEspacio(ca, inv) {
     if (!ca || !(ca.posiciones || []).length) return inv ? secActivos(inv) : null;
-    var r = calcCartera(ca), pts = r.puntos;
+    var r = calcCartera(ca), pts = r.puntos, pub = !!ca.soloImportes;
     if (pts.length < 2) return inv ? secActivos(inv) : null;
     var hoy = pts[pts.length - 1], total = hoy.v;
     var zona = h("div");
@@ -931,7 +943,8 @@
       var graf = h("div", { class: "graf" });
       add(zona, [
         h("div", { class: "graf-cab" },
-          h("div", null, h("div", { class: "nom" }, ESP.modo === "dia" ? "Cuánto ha subido o bajado tu cartera cada día (€)" : "Valor de tu cartera al cierre de cada día (€)")),
+          h("div", null, h("div", { class: "nom" }, pub ? (ESP.modo === "dia" ? "Cuánto sube o baja el importe total cada día (€)" : "Importe total al cierre de cada día (€)")
+            : (ESP.modo === "dia" ? "Cuánto ha subido o bajado tu cartera cada día (€)" : "Valor de tu cartera al cierre de cada día (€)"))),
           h("div", { class: "ctrl" },
             h("div", { class: "seg", role: "group", "aria-label": "Qué ver" }, [["dia", "Cambio diario"], ["valor", "Valor total"]].map(function (o) {
               var b = h("button", { type: "button", "aria-pressed": ESP.modo === o[0] ? "true" : "false" }, o[1]);
@@ -949,8 +962,8 @@
         return [h("span", { class: "muted" }, fechaSesion(p.f)), h("b", { class: "num " + cls(p.cambio) }, eurSig(p.cambio)),
           h("span", { class: "num " + cls(p.pct) }, flecha(p.pct) + pct(p.pct)), h("span", { class: "muted num" }, "Valor: " + eur(p.v))];
       };
-      if (ESP.modo === "dia") graficoBarras(graf, tramo.map(function (p) { return { f: p.f, v: p.cambio }; }), { etiqueta: "Cambio diario de tu cartera en euros.", tip: tipDia, animar: !ESP.animado });
-      else graficoLinea(graf, tramo.map(function (p) { return { f: p.f, v: p.v }; }), { etiqueta: "Valor total de tu cartera.", tip: tipDia });
+      if (ESP.modo === "dia") graficoBarras(graf, tramo.map(function (p) { return { f: p.f, v: p.cambio }; }), { etiqueta: pub ? "Cambio diario del importe total en euros." : "Cambio diario de tu cartera en euros.", tip: tipDia, animar: !ESP.animado });
+      else graficoLinea(graf, tramo.map(function (p) { return { f: p.f, v: p.v }; }), { etiqueta: pub ? "Importe total de los activos." : "Valor total de tu cartera.", tip: tipDia });
       ESP.animado = true;
       add(zona, h("details", { class: "datos" }, h("summary", null, "Ver los días en tabla"),
         h("div", { class: "tabla" }, h("table", null,
@@ -963,6 +976,34 @@
     ESP.pintar = pintar;
     var desde = r.invertido != null ? total - r.invertido : null;
     var semana = pts.length > 5 ? hoy.v - pts[pts.length - 6].v : null;
+    if (pub) {
+      var mes = hoy.v - pts[Math.max(0, pts.length - 23)].v;
+      return {
+        cuenta: flecha(hoy.pct) + pct(hoy.pct),
+        tras: function () { pintar(); },
+        cuerpo: h("div", null,
+          h("div", { class: "heroe" },
+            h("div", null, h("div", { class: "et" }, "Importe total · cierre del " + fechaSesion(hoy.f)),
+              h("div", { class: "v" }, eur(total)),
+              h("div", { class: "d " + cls(hoy.cambio) }, flecha(hoy.cambio) + eurSig(hoy.cambio) + " (" + pct(hoy.pct) + ")", h("small", null, "vs. " + fechaSesion(pts[pts.length - 2].f))))),
+          h("dl", { class: "cifras" },
+            h("div", null, h("dt", null, "Últimos 5 días"), h("dd", { class: "num " + cls(semana) }, eurSig(semana))),
+            h("div", null, h("dt", null, "Último mes"), h("dd", { class: "num " + cls(mes) }, eurSig(mes)))),
+          zona,
+          h("h4", null, "Activos"),
+          h("div", { class: "tabla" }, h("table", { class: "pos" },
+            h("thead", null, h("tr", null, h("th", null, "Activo"), h("th", { class: "n" }, "Importe"), h("th", { class: "n" }, "Hoy"))),
+            h("tbody", null, r.posiciones.map(function (p) {
+              return h("tr", null,
+                h("td", null, h("b", null, p.nombre), p.detalle ? h("span", { class: "sub" }, p.detalle) : null),
+                h("td", { class: "n" }, eur(p.valor), p.fecha ? h("span", { class: "sub" }, "cierre " + fechaCorta(p.fecha)) : null),
+                h("td", { class: "n " + cls(p.diaPct) }, flecha(p.diaPct) + pct(p.diaPct), h("span", { class: "sub" }, eurSig(p.diaEur))));
+            })))),
+          h("ul", { class: "notas" },
+            h("li", null, "Importe de cada día con el cierre de su bolsa pasado a euros con el EUR/USD de ese día. El oro va con el futuro COMEX."),
+            h("li", null, "Fuente: Yahoo Finance (cotización diferida). Datos de mercado informativos. No es asesoramiento financiero.")))
+      };
+    }
     var notas = [
       "Cálculo con tus cantidades actuales (" + (ca.plataforma || "cartera.json") + ", actualizada el " + (ca.actualizado ? fechaCorta(ca.actualizado) : "—") + ") y el cierre de cada día pasado a euros con el EUR/USD de ese día. Si has comprado o vendido entre medias, los días anteriores no lo reflejan.",
       "El oro va con el precio del futuro COMEX en €: puede diferir unos euros del de tu app.",
@@ -1189,7 +1230,9 @@
       ["tiempo", "tiempo", "El tiempo", (zonaT ? zonaT + " · " : "") + "por horas, mañana y avisos", secTiempo(d.tiempo, at)],
       ["noticias", "noticias", "Noticias verificadas", "Solo lo que cuentan varias fuentes que coinciden (o la oficial), con fecha", secNoticias(d.noticias)],
       ["mercados", "mercado", "Mercado general", "Índices, divisas, materias primas y cripto · cierre de cada sesión", secMercados(auto.mercados)],
-      ["mi-espacio", "espacio", "Mi espacio", "Tus posiciones: si suben o bajan cada día", secMiEspacio(auto.cartera, d.inversiones)],
+      auto.cartera ? ["activos", "espacio", "Mi espacio", "Tus posiciones: si suben o bajan cada día", secMiEspacio(auto.cartera, d.inversiones)]
+        : auto.seguimiento ? ["activos", "espacio", "Activos", "Importe, fecha y variación diaria", secMiEspacio(deSeguimiento(auto.seguimiento), null)]
+        : ["activos", "espacio", "Mi espacio", "Tus posiciones: si suben o bajan cada día", secMiEspacio(null, d.inversiones)],
       ["gaming", "gaming", "Gaming", "Oficial o confirmado por varias fuentes · sin spoilers", secGaming(d.gaming)],
       ["futbol", "futbol", "Fútbol", "LaLiga completa · Real Madrid · Barça", secFutbol(d.futbol, auto.futbol)],
       ["sabias", "sabias", "¿Sabías que…?", "Píldoras útiles del día", secSabias(d.sabias)]

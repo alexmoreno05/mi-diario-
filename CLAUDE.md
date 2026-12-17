@@ -7,8 +7,13 @@ Este proyecto es mi asistente de mañana. Cada día a las 05:30 (y al escribir `
 - Quiero aprender cosas útiles cada día y no olvidarme de mis proyectos.
 - Mi perfil completo está en `CLAUDE.local.md` (solo en mi PC; no se sube al repo público).
 
+## Regla estricta de publicación
+- **Nunca publiques ninguna información sin mi permiso explícito en el chat**, aunque sean datos ficticios o desvinculados de mí. Eso incluye añadir o cambiar activos o cantidades en `herramientas/activos-publicos.json`, tocar su `autorizado`, subir datos nuevos a la web o al repo, o crear categorías de información nuevas.
+- El permiso es para lo concreto que te autorizo, no vale para cambios posteriores. Si dudas, pregúntame antes de hacer commit o push.
+- Lo que ya está autorizado y se publica solo cada día: tiempo, noticias verificadas, mercado general, gaming, fútbol, "¿sabías que…?" y los activos de `herramientas/activos-publicos.json` (autorizados el 2026-12-17: NVIDIA, Microsoft, Amazon y oro; en la web solo nombre, importe, fecha y variación diaria).
+
 ## Privacidad (el repo es público)
-- Nunca escribas en archivos que se suben (todo lo que no está en `.gitignore`) datos personales: edad, trabajo, familia, cartera, importes, correos ni rutas de mi PC.
+- Nunca escribas en archivos que se suben (todo lo que no está en `.gitignore`) datos personales: edad, trabajo, familia, correos ni rutas de mi PC; ni cartera ni importes, salvo lo autorizado en `herramientas/activos-publicos.json`.
 - Lo privado va en `CLAUDE.local.md`, `cartera.json`, `historial_cartera.json` y `briefings/` (ignorados por git).
 
 ## Configuración (completa)
@@ -17,7 +22,7 @@ Este proyecto es mi asistente de mañana. Cada día a las 05:30 (y al escribir `
 - **Sistema operativo:** Windows 11
 - **Moneda:** EUR (todo en euros)
 - **Inversiones:** ver `cartera.json` (solo existe en mi PC; no se sube al repo público)
-- **Dos ediciones:** la privada (mi PC, con inversiones → `periodico.html`) y la pública (GitHub Actions + Pages, sin inversiones → `publico/index.html`)
+- **Dos ediciones:** la pública (GitHub Actions + Pages → `publico/index.html`), que funciona sola en la nube sin mi PC e incluye la sección **Activos** (desde `herramientas/activos-publicos.json`), y la privada opcional (mi PC → `periodico.html`, con "Mi espacio" desde `cartera.json`)
 - **Equipos de fútbol:** Real Madrid y FC Barcelona (más LaLiga en general)
 - **Gaming:** sin spoilers de historia, foco GTA 6
 
@@ -36,6 +41,7 @@ Este proyecto es mi asistente de mañana. Cada día a las 05:30 (y al escribir `
 | `plantilla/periodico.plantilla.html` | Diseño del asistente, con menú de secciones (aquí se cambia el aspecto) |
 | `plantilla/fuentes/` | Tipografía de los titulares (Newsreader, licencia OFL), incrustada en la página por el generador |
 | `herramientas/limpiar-publico.js` | Filtro de la edición pública (consenso multifuente): quita posiciones, rumores, bulos y lo que no confirman 2+ fuentes (o la oficial) con fecha actual |
+| `herramientas/activos-publicos.json` | Activos que salen en la web pública (nombre, símbolo y cantidad). **Se publica**: solo se cambia con mi permiso explícito; sin `"autorizado": true` no sale nada |
 | `herramientas/fuentes-referencia.json` | Lista de medios de referencia: un hecho necesita 2+ fuentes y al menos una de esta lista (o la oficial) |
 | `herramientas/titulares.ps1` | Junta titulares de RSS y Google News y agrupa los temas que cuentan 2+ medios → `.cache/titulares.json` (no se sube) |
 | `herramientas/datos-auto.ps1` | Tiempo de Montijo (Open-Meteo), cotizaciones del Mercado general (Yahoo Finance, diferidas), clasificación de LaLiga y partidos del Madrid y el Barça (ESPN) y, con `-Cartera` (solo en mi PC), las series de mis posiciones para Mi espacio → `AAAA-MM-DD.auto.json` junto al JSON del día |
