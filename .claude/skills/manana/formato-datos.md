@@ -10,7 +10,7 @@ Las cifras y nombres del ejemplo son **ficticios**.
 
 Se descarta lo de una sola fuente, `estado` con rumor/filtración/bulo/desmentido/no confirmado y los titulares especulativos ("podría", "habría", "apunta a que…"). Las redes sociales no cuentan como fuente (salvo `estado: "oficial"`): van en `senales`. En la edición pública lo descartado se borra del JSON.
 
-**Datos automáticos:** el tiempo (Open-Meteo) y los mercados (Yahoo Finance) **no van en este JSON**: los escribe `herramientas/datos-auto.ps1` en `AAAA-MM-DD.auto.json`, junto a este archivo, y `generar-periodico.ps1` los incrusta.
+**Datos automáticos:** el tiempo (Open-Meteo), el mercado general (Yahoo Finance), la clasificación de LaLiga con los partidos del Madrid y el Barça (ESPN) y, solo en privado, las series de tu cartera (bloque `cartera`, con `-Cartera`) **no van en este JSON**: los escribe `herramientas/datos-auto.ps1` en `AAAA-MM-DD.auto.json`, junto a este archivo, y `generar-periodico.ps1` los incrusta (con `-Publica` nunca incrusta un `cartera`).
 
 ```jsonc
 {
@@ -19,13 +19,7 @@ Se descarta lo de una sola fuente, `estado` con rumor/filtración/bulo/desmentid
   "edicion": "Edición de las 05:30",     // o "Edición semanal (lunes)" / "Edición pública (automática)"
   "frase": "Frase corta para arrancar el día",
   "avisos": ["Aviso importante del día (p. ej. alerta meteorológica)"],   // [] si no hay; nunca "configuración pendiente"
-  "vistazo": [ { "icono": "🌧️", "texto": "Lluvia desde las 10:00 (AEMET)" } ],  // 3-5, solo datos verificados
-
-  "proyectos": {
-    "pendientes": [ { "nombre": "Nombre del proyecto", "desc": "texto corto", "urgente": false } ],  // máx 8, urgentes primero
-    "mas": 0,
-    "siguiente_paso": "Acción concreta de 15-30 min"
-  },
+  "vistazo": [ { "icono": "🌧️", "texto": "Lluvia desde las 10:00 (AEMET)" } ],  // 3-5, solo datos verificados (el icono ya no se muestra; puede omitirse)
 
   "tiempo": {
     "zona": "Montijo (Badajoz)",
@@ -52,6 +46,7 @@ Se descarta lo de una sola fuente, `estado` con rumor/filtración/bulo/desmentid
   },
 
   // SOLO edición privada (en la pública: null). Datos objetivos, sin escenarios ni opiniones.
+  // Respaldo: "Mi espacio" se monta con el bloque cartera del .auto.json; esto solo se usa si falta.
   "inversiones": {
     "fecha_precios": "Cierre del 17/12/2026",
     "eurusd": 1.10,
@@ -76,7 +71,7 @@ Se descarta lo de una sola fuente, `estado` con rumor/filtración/bulo/desmentid
   "futbol": {
     "actualizado": "2026-12-17",          // fecha de los datos (última jornada comprobada)
     "jornada": "Jornada 17",
-    "clasificacion": [ { "pos": 1, "equipo": "Equipo A", "pj": 16, "pts": 39, "dg": "+22" } ],  // top 5 + Madrid y Barça si no están
+    "clasificacion": [ { "pos": 1, "equipo": "Equipo A", "pj": 16, "pts": 39, "dg": "+22" } ],  // RESPALDO si ESPN falla (la tabla completa es automática): top 5 + Madrid y Barça
     "equipos": [
       { "nombre": "Real Madrid", "racha": "VVEVD",   // últimos 5, el más reciente al final; solo V/E/D (o null)
         "ultimo": "Real Madrid 2-1 Rival (Goleador 2)", "proximo": "vs Rival · Sáb 20/12 · 21:00",

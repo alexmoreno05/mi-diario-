@@ -14,7 +14,8 @@ param(
   [string]$Archivo = "briefings/archivo",   # carpeta donde se deja una pagina por dia
   [string]$Salida  = "periodico.html",      # pagina con la edicion mas reciente
   [string]$Base    = "briefings/archivo/",  # ruta desde $Salida hasta $Archivo (para Anterior/Siguiente)
-  [string]$RaizDesdeArchivo = "../../"      # ruta desde $Archivo hasta la raiz del proyecto
+  [string]$RaizDesdeArchivo = "../../",     # ruta desde $Archivo hasta la raiz del proyecto
+  [switch]$Publica                          # edicion publica: nunca incrusta el bloque "cartera" (Mi espacio)
 )
 
 $ErrorActionPreference = "Stop"
@@ -29,6 +30,10 @@ if (-not (Test-Path $plantilla)) { Write-Error "No encuentro la plantilla: $plan
 New-Item -ItemType Directory -Force $dirArch | Out-Null
 New-Item -ItemType Directory -Force (Split-Path $rutaSal -Parent) | Out-Null
 $html = [IO.File]::ReadAllText($plantilla, [Text.Encoding]::UTF8)
+# Fuente de los titulares (Newsreader, licencia OFL) incrustada en base64: la pagina sigue sin cargar nada de fuera
+$rutaFuente = Join-Path $raiz "plantilla/fuentes/newsreader-600-latin.woff2"
+$fuente = $(if (Test-Path $rutaFuente) { "data:font/woff2;base64," + [Convert]::ToBase64String([IO.File]::ReadAllBytes($rutaFuente)) } else { "" })
+$html = $html.Replace("__FUENTE__", $fuente)
 if (-not $html.Contains("__PARTE__") -or -not $html.Contains("__CONFIG__") -or -not $html.Contains("__AUTO__")) { Write-Error "La plantilla no tiene los marcadores __PARTE__ / __CONFIG__ / __AUTO__"; exit 1 }
 
 # 1) Leer y validar todos los dias
@@ -62,6 +67,11 @@ function Get-Auto([string]$fecha) {
   if (-not (Test-Path $ruta)) { return "null" }
   $texto = [IO.File]::ReadAllText($ruta, [Text.Encoding]::UTF8).Trim()
   if ($texto.Length -gt 0 -and [int][char]$texto[0] -eq 0xFEFF) { $texto = $texto.Substring(1) }
+  if ($Publica -and $texto -match '"cartera"\s*:\s*\{') {
+    # Red de seguridad: si por error llega tu cartera a la edicion publica, se sale sin datos automaticos
+    Write-Warning "$fecha.auto.json trae el bloque 'cartera' y esta es la edicion publica: no se incrusta."
+    return "null"
+  }
   try { $null = $texto | ConvertFrom-Json; return $texto }
   catch { Write-Warning "JSON NO VALIDO en $fecha.auto.json -> la pagina sale sin datos automaticos."; return "null" }
 }

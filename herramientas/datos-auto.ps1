@@ -1,7 +1,9 @@
 # Datos automaticos del dia, sacados de APIs publicas y gratuitas (sin Claude y sin claves):
 #   - Tiempo en Montijo (Badajoz): Open-Meteo (actual, maxima/minima, cielo, lluvia, viento, por horas).
-#   - Mercados: cierres diarios de los ultimos ~3 meses (Yahoo Finance, cotizacion diferida), con la
+#   - Mercado general: cierres diarios de los ultimos ~3 meses (Yahoo Finance, cotizacion diferida), con la
 #     fecha de la sesion en la zona horaria de su bolsa y el cambio EUR/USD de cada dia.
+#   - LaLiga: clasificacion completa y ultimo/proximo partido del Real Madrid y el Barca (ESPN, sin clave).
+#   - Solo con -Cartera (en tu PC): tus posiciones con su serie de precios en EUR, para "Mi espacio".
 # Deja un JSON junto al del dia (AAAA-MM-DD.auto.json) que generar-periodico.ps1 incrusta en la pagina.
 #
 # Edicion publica (GitHub Actions):
@@ -22,22 +24,21 @@ $ErrorActionPreference = "Stop"
 $inv = [Globalization.CultureInfo]::InvariantCulture
 $cabeceras = @{ "User-Agent" = "Mozilla/5.0 (asistente-matutino)" }
 
-# Lista publica de mercados (datos generales, nada personal). Cambiala aqui si quieres otros.
-#   tipo: indice (puntos) | accion | materia | divisa
+# Lista publica del MERCADO GENERAL (indices, divisas, materias primas y cripto; nada personal).
+# Tus posiciones van aparte, en el bloque "cartera" (solo en local, con -Cartera).
+#   tipo: indice (puntos) | materia | divisa | cripto
 $Lista = @(
-  @{ id = "^IBEX";    nombre = "IBEX 35";     tipo = "indice";  mercado = "BME Madrid" },
-  @{ id = "^GSPC";    nombre = "S&P 500";     tipo = "indice";  mercado = "EE. UU." },
-  @{ id = "^NDX";     nombre = "Nasdaq 100";  tipo = "indice";  mercado = "Nasdaq (EE. UU.)" },
-  @{ id = "NVDA";     nombre = "NVIDIA";      tipo = "accion";  mercado = "Nasdaq (EE. UU.)" },
-  @{ id = "AAPL";     nombre = "Apple";       tipo = "accion";  mercado = "Nasdaq (EE. UU.)" },
-  @{ id = "MSFT";     nombre = "Microsoft";   tipo = "accion";  mercado = "Nasdaq (EE. UU.)" },
-  @{ id = "AMZN";     nombre = "Amazon";      tipo = "accion";  mercado = "Nasdaq (EE. UU.)" },
-  @{ id = "GOOGL";    nombre = "Alphabet";    tipo = "accion";  mercado = "Nasdaq (EE. UU.)" },
-  @{ id = "META";     nombre = "Meta";        tipo = "accion";  mercado = "Nasdaq (EE. UU.)" },
-  @{ id = "TSLA";     nombre = "Tesla";       tipo = "accion";  mercado = "Nasdaq (EE. UU.)" },
-  @{ id = "GC=F";     nombre = "Oro (onza)";  tipo = "materia"; mercado = "COMEX (EE. UU.)" },
-  @{ id = "EURUSD=X"; nombre = "EUR/USD";     tipo = "divisa";  mercado = "Divisas" }
+  @{ id = "^IBEX";     nombre = "IBEX 35";        tipo = "indice";  mercado = "BME Madrid" },
+  @{ id = "^STOXX50E"; nombre = "Euro Stoxx 50";  tipo = "indice";  mercado = "Eurozona" },
+  @{ id = "^GSPC";     nombre = "S&P 500";        tipo = "indice";  mercado = "EE. UU." },
+  @{ id = "^NDX";      nombre = "Nasdaq 100";     tipo = "indice";  mercado = "Nasdaq (EE. UU.)" },
+  @{ id = "EURUSD=X";  nombre = "EUR/USD";        tipo = "divisa";  mercado = "Divisas" },
+  @{ id = "GC=F";      nombre = "Oro (onza)";     tipo = "materia"; mercado = "COMEX (EE. UU.)" },
+  @{ id = "BZ=F";      nombre = "Brent";          tipo = "materia"; mercado = "ICE (Londres)" },
+  @{ id = "BTC-EUR";   nombre = "Bitcoin";        tipo = "cripto";  mercado = "Cripto (24 h)" }
 )
+# Simbolo de Yahoo para lo que en tu cartera se llama distinto
+$Yahoo = @{ "XAU" = "GC=F" }
 
 function Get-Json([string]$url) {
   for ($i = 1; $i -le 3; $i++) {
@@ -99,15 +100,19 @@ try {
 
 # ---------------- 2) Mercados (cierres diarios) ----------------
 $activos = $Lista | ForEach-Object { $_.Clone() }
+# Solo en local (-Cartera): tus posiciones, con su serie de precios, para "Mi espacio".
+# En GitHub Actions no se pasa -Cartera y cartera.json no existe: este bloque no sale nunca en la web publica.
+$carteraJson = $null
+$carteraActivos = @()
 if ($Cartera -and (Test-Path $Cartera)) {
-  # Solo en local: anade los tickers de cartera.json que coticen y no esten ya en la lista
-  $carteraJson = [IO.File]::ReadAllText((Resolve-Path $Cartera), [Text.Encoding]::UTF8) | ConvertFrom-Json
+  $carteraJson = [IO.File]::ReadAllText((Resolve-Path $Cartera), [Text.Encoding]::UTF8).TrimStart([char]0xFEFF) | ConvertFrom-Json
   foreach ($p in @($carteraJson.posiciones)) {
     $t = [string]$p.ticker
     if (-not $t) { continue }
-    if ($t -eq "XAU" -or [string]$p.tipo -notin @("accion", "etf")) { continue }   # el oro ya va como GC=F; lo que no cotiza, fuera
-    if (@($activos | Where-Object { $_.id -eq $t }).Count) { continue }
-    $activos += @{ id = $t; nombre = [string]$p.nombre; tipo = "accion"; mercado = ""; opcional = $true }
+    $y = $(if ($p.yahoo) { [string]$p.yahoo } elseif ($Yahoo.ContainsKey($t)) { $Yahoo[$t] } else { $t })
+    if ([string]$p.tipo -notin @("accion", "etf", "materia_prima")) { continue }   # lo que no cotiza (p. ej. privada) va con su valor manual
+    if (@($carteraActivos | Where-Object { $_.id -eq $y }).Count) { continue }
+    $carteraActivos += @{ id = $y; nombre = [string]$p.nombre; tipo = $(if ($p.tipo -eq "materia_prima") { "materia" } else { "accion" }); mercado = ""; opcional = $true }
   }
 }
 
@@ -138,28 +143,38 @@ function Get-Serie([hashtable]$a) {
   }
 }
 
+function Get-Lista([array]$defs) {
+  $l = New-Object System.Collections.ArrayList
+  foreach ($a in $defs) {
+    # el mismo simbolo no se descarga dos veces (p. ej. el oro en el mercado general y en tu cartera)
+    $ya = @($script:descargados | Where-Object { $_.id -eq $a.id })[0]
+    if ($ya) { $c = [ordered]@{}; foreach ($k in $ya.Keys) { $c[$k] = $ya[$k] }; $c.nombre = $a.nombre; [void]$l.Add($c); continue }
+    try { $s = Get-Serie $a; [void]$l.Add($s); [void]$script:descargados.Add($s) }
+    catch { if (-not $a.opcional) { [void]$avisos.Add("Sin datos de $($a.nombre)") }; Write-Aviso "Mercados: sin datos de $($a.id) ($($_.Exception.Message))." }
+    Start-Sleep -Milliseconds 300
+  }
+  return ,$l
+}
+$script:descargados = New-Object System.Collections.ArrayList
 $mercados = $null
-$lista = New-Object System.Collections.ArrayList
-foreach ($a in $activos) {
-  try { [void]$lista.Add((Get-Serie $a)) }
-  catch { if (-not $a.opcional) { [void]$avisos.Add("Sin datos de $($a.nombre)") }; Write-Aviso "Mercados: sin datos de $($a.id) ($($_.Exception.Message))." }
-  Start-Sleep -Milliseconds 300
+$lista = Get-Lista $activos
+$listaCartera = Get-Lista $carteraActivos
+
+# Cambio EUR/USD de cada dia (para pasar a euros lo que cotiza en dolares)
+$fx = @($lista | Where-Object { $_.id -eq "EURUSD=X" })[0]
+$tipos = @{}
+if ($fx) { foreach ($p in $fx.serie) { $tipos[$p.f] = $p.c } }
+$fechasFx = @($tipos.Keys | Sort-Object)
+foreach ($a in @($script:descargados)) {
+  if ($a.moneda -ne "USD" -or $a.tipo -in @("indice", "divisa") -or -not $fechasFx.Count) { continue }
+  foreach ($p in $a.serie) {
+    # tipo del mismo dia o, si ese dia no hubo, el ultimo anterior
+    $k = $null; foreach ($f in $fechasFx) { if ($f -le $p.f) { $k = $f } else { break } }
+    if (-not $k) { $k = $fechasFx[0] }
+    $p.eur = Get-Redondeo ($p.c / $tipos[$k]) 4
+  }
 }
 if ($lista.Count) {
-  # Cambio EUR/USD de cada dia (para pasar a euros lo que cotiza en dolares)
-  $fx = @($lista | Where-Object { $_.id -eq "EURUSD=X" })[0]
-  $tipos = @{}
-  if ($fx) { foreach ($p in $fx.serie) { $tipos[$p.f] = $p.c } }
-  $fechasFx = @($tipos.Keys | Sort-Object)
-  foreach ($a in $lista) {
-    if ($a.moneda -ne "USD" -or $a.tipo -in @("indice", "divisa") -or -not $fechasFx.Count) { continue }
-    foreach ($p in $a.serie) {
-      # tipo del mismo dia o, si ese dia no hubo, el ultimo anterior
-      $k = $null; foreach ($f in $fechasFx) { if ($f -le $p.f) { $k = $f } else { break } }
-      if (-not $k) { $k = $fechasFx[0] }
-      $p.eur = Get-Redondeo ($p.c / $tipos[$k]) 4
-    }
-  }
   $mercados = [ordered]@{
     fuente = "Yahoo Finance (cotizacion diferida)"; generado = Get-Ahora
     eurusd = $(if ($fx -and $fx.serie.Count) { [ordered]@{ valor = $fx.serie[-1].c; fecha = $fx.serie[-1].f } } else { $null })
@@ -168,10 +183,92 @@ if ($lista.Count) {
   Write-Host "Mercados: OK ($($lista.Count) activos)."
 }
 
-# ---------------- 3) Guardar ----------------
+# ---------------- 3) Tu cartera (solo en local) ----------------
+$miCartera = $null
+if ($carteraJson) {
+  $pos = @()
+  foreach ($p in @($carteraJson.posiciones)) {
+    $t = [string]$p.ticker
+    $y = $(if ($p.yahoo) { [string]$p.yahoo } elseif ($Yahoo.ContainsKey($t)) { $Yahoo[$t] } else { $t })
+    $cotiza = @($listaCartera | Where-Object { $_.id -eq $y }).Count -gt 0
+    $pos += [ordered]@{
+      nombre = [string]$p.nombre; ticker = $t; tipo = [string]$p.tipo; cantidad = $p.cantidad; unidad = $p.unidad
+      serie = $(if ($cotiza) { $y } else { $null })
+      invertido_eur = $p.invertido_eur
+      valor_manual_eur = $(if (-not $cotiza) { $(if ($null -ne $p.valor_manual_eur) { $p.valor_manual_eur } else { $p.valor_captura_eur }) } else { $null })
+      fecha_valor_manual = $(if (-not $cotiza) { $(if ($p.fecha_valor_manual) { [string]$p.fecha_valor_manual } else { [string]$carteraJson.ultima_actualizacion }) } else { $null })
+    }
+  }
+  $otros = $null
+  if ($carteraJson.totales_captura -and $null -ne $carteraJson.totales_captura.otros_sin_desglosar_eur) { $otros = $carteraJson.totales_captura.otros_sin_desglosar_eur }
+  $miCartera = [ordered]@{
+    plataforma = [string]$carteraJson.plataforma; actualizado = [string]$carteraJson.ultima_actualizacion
+    efectivo_eur = $carteraJson.efectivo_eur; otros_sin_desglosar_eur = $otros
+    posiciones = $pos; activos = $listaCartera
+  }
+  Write-Host "Cartera: OK ($($pos.Count) posiciones, $($listaCartera.Count) con serie de precios)."
+}
+
+# ---------------- 4) LaLiga (ESPN, publico y gratuito) ----------------
+$futbol = $null
+try {
+  $base = "https://site.api.espn.com/apis"
+  $o = Get-Json "$base/v2/sports/soccer/esp.1/standings"
+  $grupo = @($o.children)[0]
+  $tabla = @()
+  foreach ($e in @($grupo.standings.entries)) {
+    $s = @{}; foreach ($st in @($e.stats)) { $s[[string]$st.name] = $st.value }
+    $tabla += [ordered]@{
+      pos = [int]$s["rank"]; equipo = [string]$e.team.displayName; id = [string]$e.team.id
+      pj = [int]$s["gamesPlayed"]; g = [int]$s["wins"]; e = [int]$s["ties"]; p = [int]$s["losses"]
+      gf = [int]$s["pointsFor"]; gc = [int]$s["pointsAgainst"]; dg = [int]$s["pointDifferential"]; pts = [int]$s["points"]
+      zona = $(if ($e.note) { [string]$e.note.description } else { $null })
+    }
+  }
+  $tabla = @($tabla | Sort-Object { $_.pos })
+  # Real Madrid (86) y FC Barcelona (83): ultimo resultado, proximo partido y racha en LaLiga
+  $equipos = @()
+  foreach ($eq in @(@{ id = "86"; nombre = "Real Madrid" }, @{ id = "83"; nombre = "FC Barcelona" })) {
+    $jugados = @(); $pendientes = @()
+    foreach ($q in @("", "?fixture=true")) {
+      try {
+        $sc = Get-Json "$base/site/v2/sports/soccer/esp.1/teams/$($eq.id)/schedule$q"
+        foreach ($ev in @($sc.events)) {
+          $c = @($ev.competitions)[0]
+          $loc = @($c.competitors | Where-Object { $_.homeAway -eq "home" })[0]
+          $vis = @($c.competitors | Where-Object { $_.homeAway -eq "away" })[0]
+          $p = [ordered]@{ fecha = Get-Iso $ev.date; local = [string]$loc.team.displayName; visitante = [string]$vis.team.displayName
+            local_id = [string]$loc.team.id; visitante_id = [string]$vis.team.id }
+          if ([string]$c.status.type.completed -eq "True") {
+            $p.gl = [int]$loc.score.value; $p.gv = [int]$vis.score.value; $jugados += $p
+          } elseif ([string]$c.status.type.state -eq "pre") { $pendientes += $p }
+        }
+      } catch { Write-Aviso "LaLiga: sin calendario de $($eq.nombre) ($($_.Exception.Message))." }
+    }
+    $jugados = @($jugados | Sort-Object { $_.fecha } -Unique)
+    $pendientes = @($pendientes | Sort-Object { $_.fecha })
+    $racha = ""
+    foreach ($m in @($jugados | Select-Object -Last 5)) {
+      $mio = $(if ($m.local_id -eq $eq.id) { $m.gl } else { $m.gv }); $suyo = $(if ($m.local_id -eq $eq.id) { $m.gv } else { $m.gl })
+      $racha += $(if ($mio -gt $suyo) { "V" } elseif ($mio -eq $suyo) { "E" } else { "D" })
+    }
+    $equipos += [ordered]@{ id = $eq.id; nombre = $eq.nombre
+      ultimo = $(if ($jugados.Count) { $jugados[-1] } else { $null })
+      proximo = $(if ($pendientes.Count) { $pendientes[0] } else { $null })
+      racha = $racha }
+  }
+  $futbol = [ordered]@{ fuente = "ESPN"; generado = Get-Ahora; temporada = [string]$grupo.name; tabla = $tabla; equipos = $equipos }
+  Write-Host "LaLiga: OK ($($tabla.Count) equipos)."
+} catch {
+  [void]$avisos.Add("LaLiga: la clasificacion automatica no ha respondido")
+  Write-Aviso "LaLiga: no se ha podido descargar ($($_.Exception.Message))."
+}
+
+# ---------------- 5) Guardar ----------------
 $salidaAbs = if ([IO.Path]::IsPathRooted($Salida)) { $Salida } else { Join-Path (Get-Location) $Salida }
 New-Item -ItemType Directory -Force (Split-Path $salidaAbs -Parent) | Out-Null
-$todo = [ordered]@{ generado = Get-Ahora; tiempo = $tiempo; mercados = $mercados; avisos = @($avisos) }
+$todo = [ordered]@{ generado = Get-Ahora; tiempo = $tiempo; mercados = $mercados; futbol = $futbol; avisos = @($avisos) }
+if ($miCartera) { $todo.cartera = $miCartera }
 $json = $todo | ConvertTo-Json -Depth 12 -Compress
 [IO.File]::WriteAllText($salidaAbs, $json, (New-Object System.Text.UTF8Encoding $false))
 Write-Host "OK: $Salida guardado."

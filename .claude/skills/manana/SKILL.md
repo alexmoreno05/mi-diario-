@@ -1,19 +1,19 @@
 ---
 name: manana
-description: Genera el parte diario de Alex (proyectos, tiempo, noticias verificadas, activos en EUR, gaming/GTA 6, LaLiga, "¿sabías que…?"). Úsalo cuando Alex escriba /manana, pida "el parte", "el briefing" o en la ejecución automática de las 05:30. Los lunes añade el resumen semanal de los activos con gráfica.
+description: Genera el parte diario de Alex (tiempo, noticias verificadas, mercado general y su espacio de inversiones en EUR, gaming/GTA 6, LaLiga, "¿sabías que…?"). Úsalo cuando Alex escriba /manana, pida "el parte", "el briefing" o en la ejecución automática de las 05:30. Los lunes añade el resumen semanal de los activos con gráfica.
 ---
 
 # /manana — Parte diario de Alex
 
 ## 0. Antes de empezar
 1. Mira la **fecha y hora actuales** (zona Europe/Madrid) del sistema o de la que te dé el prompt, nunca de memoria: esa es la fecha de la edición (`HOY`). Si es **lunes**, activa el **modo semanal** (sección 4B).
-2. Lee `CLAUDE.md`, `CLAUDE.local.md` (si existe: perfil privado), `proyectos.md`, `cartera.json` e `historial_cartera.json`.
+2. Lee `CLAUDE.md`, `CLAUDE.local.md` (si existe: perfil privado), `cartera.json` e `historial_cartera.json`. (Los proyectos de `proyectos.md` ya no salen en el parte: se gestionan hablando conmigo.)
 3. **Configuración:** está completa (zona fija: **Montijo, Badajoz**). Nunca pongas avisos de "configuración pendiente".
    - **Edición pública (GitHub Actions):** `cartera.json`, `historial_cartera.json` y `CLAUDE.local.md` NO existen a propósito (son privados). Es lo normal: no avises de que faltan y no menciones activos ni cartera.
    - **Edición privada (mi PC):** solo si `cartera.json` existe pero tiene todo a `null`, añade un aviso corto de que falta rellenarla.
 4. **Datos automáticos (solo edición privada, en mi PC; en GitHub Actions ya lo hace el workflow):** ejecuta en PowerShell, desde la carpeta del proyecto:
    - `powershell -NoProfile -ExecutionPolicy Bypass -File .\herramientas\titulares.ps1 -Salida .cache\titulares.json` → junta ~1.500 titulares de RSS y Google News de los últimos días y agrupa los **temas que cuentan 2+ medios distintos** (candidatos para noticias, fútbol y gaming).
-   - `powershell -NoProfile -ExecutionPolicy Bypass -File .\herramientas\datos-auto.ps1 -Salida briefings\datos\HOY.auto.json -Cartera cartera.json` (con la fecha real en vez de `HOY`) → tiempo de Montijo (Open-Meteo) y cotizaciones diarias por sesión (Yahoo Finance, diferidas) con EUR/USD. La página lo incrusta sola en el bloque del tiempo y en **Mercados y activos**.
+   - `powershell -NoProfile -ExecutionPolicy Bypass -File .\herramientas\datos-auto.ps1 -Salida briefings\datos\HOY.auto.json -Cartera cartera.json` (con la fecha real en vez de `HOY`) → tiempo de Montijo (Open-Meteo), cotizaciones diarias del **mercado general** (índices, divisas, oro, Brent y bitcoin; Yahoo Finance, diferidas), el bloque privado `cartera` con las series de tus posiciones (por `-Cartera`) y la **clasificación completa de LaLiga** con los partidos del Madrid y el Barça (ESPN). La página lo incrusta solo en El tiempo, **Mercado general**, **Mi espacio** y **Fútbol**.
    Si alguno falla, sigue: no es imprescindible.
 5. Busca en la web (WebSearch: búsqueda general tipo Google; WebFetch) los datos de HOY. Nada de memoria para datos de actualidad: tu conocimiento puede estar desfasado meses.
 
@@ -48,10 +48,8 @@ description: Genera el parte diario de Alex (proyectos, tiempo, noticias verific
 {⚠️ Avisos importantes del día, si los hay (p. ej. alerta meteorológica)}
 ```
 
-### 1. 📋 HOY Y PROYECTOS
-- **De un vistazo** (3-5 viñetas): lo más importante del parte, **solo con datos verificados** de las secciones de abajo.
-- **Proyectos pendientes** (de `proyectos.md`): los 🔥 primero. Si hay más de 8, muestra 8 y "+N más".
-- Un **siguiente paso pequeño** (15-30 min) para el proyecto más prioritario.
+### 1. 👀 DE UN VISTAZO
+- 3-5 viñetas con lo más importante del parte, **solo con datos verificados** de las secciones de abajo. (En la página van en la portada, no como sección aparte.)
 
 ### 2. 🌦️ EL TIEMPO EN MONTIJO
 Las cifras (temperatura actual, máx/mín, cielo, lluvia %, viento y rachas, por horas y mañana) salen solas de `datos-auto.ps1` (Open-Meteo) y la página las refresca en directo si se abre ese mismo día. Tú aporta lo que no da la API: **AEMET** (predicción y avisos de Meteoalerta), contrastado con otra (Meteored, eltiempo.es).
@@ -65,11 +63,14 @@ Las cifras (temperatura actual, máx/mín, cielo, lluvia %, viento y rachas, por
 - Cada una: titular claro, 1-2 líneas de qué pasa y por qué importa, **fecha de publicación** y **todas las fuentes coincidentes** (2+, o la fuente oficial con `estado: "oficial"`).
 - Lo que no pase la verificación por consenso no se escribe.
 
-### 4. 📈 MERCADOS Y ACTIVOS (datos objetivos)
-La sección **Mercados y activos** de la página se monta sola con `datos-auto.ps1`: índices, grandes tecnológicas, oro y EUR/USD (y, solo en privado, los tickers de `cartera.json`), con gráfico interactivo, cierre de cada sesión en la hora de su bolsa y variación diaria. Tú solo rellenas el bloque privado `inversiones` (posiciones). Presenta todo como **datos de mercado objetivos**: importe, fecha del precio y si han subido o bajado. Sin valoraciones personales, sin escenarios ni predicciones, sin tono de "ficha privada".
+### 4. 📈 MERCADO GENERAL Y MI ESPACIO (datos objetivos)
+Son **dos secciones separadas** y las dos se montan solas con `datos-auto.ps1`:
+- **Mercado general** (pública y privada): IBEX 35, Euro Stoxx 50, S&P 500, Nasdaq 100, EUR/USD, oro, Brent y bitcoin, con gráfico interactivo, cierre de cada sesión en la hora de su bolsa y variación diaria. Aquí no van tus posiciones.
+- **Mi espacio** (solo privada, nunca en la web pública): tus posiciones de `cartera.json` con su valor de cada día, gráfico aparte de **cuánto sube o baja la cartera cada día** (€), tabla de posiciones y desde la compra. Sale del bloque `cartera` de `HOY.auto.json`.
+Presenta todo como **datos de mercado objetivos**: importe, fecha del precio y si han subido o bajado. Sin valoraciones personales, sin escenarios ni predicciones.
 
-**4A. Diario (solo edición privada)**
-1. Lee las posiciones de `cartera.json` (no asumas cuáles son). Para cada acción con ticker usa el **último cierre** en USD con su **fecha** y el **EUR/USD** de `briefings/datos/HOY.auto.json` (`mercados.activos[].serie`, `mercados.eurusd`); si falta, búscalo en la web. Convierte a EUR. Metales: precio en EUR por **onza troy** si la cantidad está en onzas. Activos que no cotizan: usa `valor_manual_eur` de `cartera.json` y su fecha; si tiene más de 7 días, ponlo en `aviso`. Suma `efectivo_eur` al total. Si existe `totales_captura.otros_sin_desglosar_eur`, menciónalo en `aviso` sin valorarlo.
+**4A. Diario (solo edición privada)** — el bloque `inversiones` del JSON es ahora un **respaldo** (la página lo usa solo si `HOY.auto.json` no trae `cartera`) y sirve para el `.md` y el historial:
+1. Lee las posiciones de `cartera.json` (no asumas cuáles son). Para cada acción con ticker usa el **último cierre** con su **fecha** del bloque `cartera.activos[].serie` de `briefings/datos/HOY.auto.json` (trae `eur` ya convertido con el EUR/USD de cada día); si falta, búscalo en la web y convierte a EUR. Metales: precio en EUR por **onza troy** si la cantidad está en onzas. Activos que no cotizan: usa `valor_manual_eur` de `cartera.json` y su fecha; si tiene más de 7 días, ponlo en `aviso`. Suma `efectivo_eur` al total. Si existe `totales_captura.otros_sin_desglosar_eur`, menciónalo en `aviso` sin valorarlo.
 2. Por activo: **precio €**, **importe €**, **fecha del precio** y **variación de hoy** (€ y %). Total: importe y variación de hoy.
 3. Añade el registro de hoy a `historial_cartera.json` → `registros`: `{ "fecha": "AAAA-MM-DD", "eurusd": n, "posiciones": { "TICKER": {"precio_eur": n, "valor_eur": n}, ... }, "total_eur": n }`. Si la fecha ya existe, sustitúyela.
 4. Nota final: "Datos de mercado informativos. No es asesoramiento financiero."
@@ -84,8 +85,8 @@ La sección **Mercados y activos** de la página se monta sola con `datos-auto.p
 
 ### 6. ⚽ FÚTBOL — LALIGA, REAL MADRID Y BARÇA
 Fuentes: laliga.com, webs oficiales de los clubes, AS, Mundo Deportivo, Marca, Relevo.
-- **Clasificación actual** (top 5 + Madrid y Barça), comprobando la última jornada disputada **a fecha de HOY**.
-- **Real Madrid** y **FC Barcelona**: último resultado (marcador y goleadores), próximo partido (rival, competición, día, hora de España), racha (últimos 5), un dato de jugador con fecha, bajas/noticias oficiales.
+- **Clasificación completa, último y próximo partido de liga y racha: automáticos** (ESPN, en `HOY.auto.json` → `futbol`). La página además los refresca sola al abrirla con conexión, y la web pública se actualiza por la noche tras los partidos. `futbol.clasificacion` del JSON queda como **respaldo** por si ESPN falla (top 5 + Madrid y Barça, comprobada a fecha de HOY).
+- **Real Madrid** y **FC Barcelona**: tú aportas lo que no da la API: goleadores, partidos de otras competiciones si son hoy, un dato de jugador con fecha, bajas/noticias oficiales (`jugador`, `noticias`; `ultimo`/`proximo` solo como respaldo).
 - **LaLiga hoy:** partidos del día o resultados recientes.
 - Lo que no puedas verificar a fecha de hoy, **no lo pongas** (`null`).
 
@@ -108,5 +109,5 @@ Si es un dato legal o de cifras oficiales, que esté vigente y con fuente oficia
 5. **Genera la página autocontenida** ejecutando en PowerShell, desde la carpeta del proyecto:
    `powershell -NoProfile -ExecutionPolicy Bypass -File .\generar-periodico.ps1`
    Incrusta los datos (y `HOY.auto.json`, si existe) en `periodico.html` (un solo archivo, se abre desde cualquier sitio) y deja una copia por día en `briefings/archivo/`. **No edites `periodico.html` a mano**; el diseño está en `plantilla/periodico.plantilla.html`. Si avisa de "JSON NO VALIDO", corrige el `.json` y repite hasta que diga `OK`.
-   **En GitHub Actions** se hace la **edición pública**: sin posiciones (`inversiones: null`), JSON en `publico/datos/`, sin ejecutar ningún script (el workflow junta titulares, filtra, añade tiempo y mercados, genera y publica). El prompt del workflow manda sobre estas instrucciones.
+   **En GitHub Actions** se hace la **edición pública**: sin posiciones (`inversiones: null`, sin Mi espacio), JSON en `publico/datos/`, sin ejecutar ningún script (el workflow junta titulares, filtra, añade tiempo, mercado general y LaLiga, genera con `-Publica` y publica). El prompt del workflow manda sobre estas instrucciones.
 6. Si la sesión es interactiva, resume el parte en el chat y da la ruta de `periodico.html`.

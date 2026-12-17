@@ -1,0 +1,2 @@
+Newsreader (peso 600, subconjunto latin) - Copyright The Newsreader Project Authors (https://github.com/productiontype/Newsreader).
+Licencia: SIL Open Font License 1.1 (https://openfontlicense.org). generar-periodico.ps1 la incrusta en base64 en cada pagina para los titulares.

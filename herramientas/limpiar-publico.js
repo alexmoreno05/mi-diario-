@@ -1,7 +1,8 @@
 // Limpia los JSON de la EDICION PUBLICA antes de publicarlos (lo usa .github/workflows/manana.yml).
 //   node herramientas/limpiar-publico.js publico/datos
-// - Quita la seccion de activos personales (inversiones): es privada. Los datos generales de
-//   mercado van aparte (AAAA-MM-DD.auto.json) y no se tocan.
+// - Quita lo personal: activos (inversiones), proyectos y, en los AAAA-MM-DD.auto.json, el bloque
+//   "cartera" (Mi espacio; solo se crea en local, esto es una red de seguridad). El tiempo, el mercado
+//   general y LaLiga de los .auto.json son datos publicos y no se tocan.
 // - Regla de CONSENSO (noticias y videojuegos): solo se publica lo que cuentan 2+ fuentes distintas
 //   (al menos una, medio de referencia: herramientas/fuentes-referencia.json)
 //   que coinciden, o la fuente oficial; con fecha reciente (noticias: hasta 3 dias; videojuegos: 14).
@@ -88,6 +89,7 @@ const gamingValido = (x, ed, porDefecto) => !!confirmacion(x, ed, DIAS_GAMING, p
 function limpiar(d) {
   const ed = d.fecha;
   d.inversiones = null;
+  delete d.proyectos;
   d.avisos = (d.avisos || []).filter((a) => a && !dudoso(a));
   d.vistazo = (d.vistazo || []).filter((v) => v && v.texto && !dudoso(v.texto) && !especulativo(v.texto));
   if (d.futbol) {
@@ -118,6 +120,14 @@ function limpiar(d) {
 if (require.main === module) {
   const dir = process.argv[2] || "publico/datos";
   let total = 0;
+  for (const f of fs.readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.auto\.json$/.test(f))) {
+    // Red de seguridad: los datos automaticos publicos nunca llevan tu cartera
+    const ruta = path.join(dir, f);
+    try {
+      const a = JSON.parse(fs.readFileSync(ruta, "utf8").replace(/^﻿/, ""));
+      if (a && a.cartera !== undefined) { delete a.cartera; fs.writeFileSync(ruta, JSON.stringify(a), "utf8"); total++; }
+    } catch (e) { console.error("JSON no valido, se deja igual: " + f); }
+  }
   for (const f of fs.readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))) {
     const ruta = path.join(dir, f);
     const texto = fs.readFileSync(ruta, "utf8").replace(/^﻿/, "");
