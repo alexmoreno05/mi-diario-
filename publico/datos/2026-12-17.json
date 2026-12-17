@@ -117,31 +117,10 @@
   "inversiones": null,
   "gaming": {
     "gta6": {
-      "oficial": [
-        {
-          "titulo": "GTA 6 gana el Juego del Año en The Game Awards 2026",
-          "texto": "El juego de Rockstar se lleva el premio principal y otros siete galardones en la ceremonia.",
-          "fecha": "2026-12-14",
-          "fuentes": [
-            "Autonocion",
-            "El Chapuzas Informático"
-          ]
-        }
-      ],
+      "oficial": [],
       "nota": "Sin novedades oficiales de Rockstar confirmadas hoy."
     },
-    "otras": [
-      {
-        "titulo": "Mega Man: Dual Override llegará el 23 de abril de 2027",
-        "texto": "Se ha anunciado la fecha de lanzamiento y el regreso de Magnet Man, jefe de Mega Man 3.",
-        "fecha": "2026-12-17",
-        "fuentes": [
-          "HardZone",
-          "portalgeek",
-          "GamerFocus"
-        ]
-      }
-    ]
+    "otras": []
   },
   "futbol": {
     "actualizado": "2026-12-17",
