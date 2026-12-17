@@ -142,7 +142,12 @@ jobs:
         run: |
           $hoy = "${{ steps.hora.outputs.hoy }}"
           if (Test-Path "publico/datos/$hoy.json") {
-            ./herramientas/datos-auto.ps1 -Salida "publico/datos/$hoy.auto.json"
+            try { ./herramientas/datos-auto.ps1 -Salida "publico/datos/$hoy.auto.json" }
+            catch {
+              $donde = $_.InvocationInfo.ScriptLineNumber
+              Write-Host "::error title=datos-auto::$($_.Exception.Message) (linea $donde)"
+              exit 1
+            }
           } else {
             Write-Host "No hay parte de $hoy: no se actualizan tiempo ni mercados."
           }

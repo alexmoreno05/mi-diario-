@@ -47,6 +47,10 @@ function Get-Json([string]$url) {
 }
 function Get-Redondeo([object]$n, [int]$dec = 2) { if ($null -eq $n) { return $null }; return [math]::Round([double]$n, $dec) }
 function Get-Ahora { return (Get-Date).ToString("yyyy-MM-ddTHH:mm", $inv) }
+# pwsh 7 (Linux, GitHub Actions) convierte los textos con fecha del JSON en DateTime: se vuelven a ISO
+function Get-Iso([object]$v) { if ($v -is [datetime]) { return $v.ToString("yyyy-MM-ddTHH:mm", $inv) }; return [string]$v }
+# En GitHub Actions los avisos salen como anotaciones visibles en la ejecucion
+function Write-Aviso([string]$t) { if ($env:GITHUB_ACTIONS) { Write-Host "::warning title=datos-auto::$t" } else { Write-Warning $t } }
 
 $avisos = New-Object System.Collections.ArrayList
 
@@ -63,26 +67,26 @@ try {
   $dias = @()
   for ($i = 0; $i -lt $o.daily.time.Count; $i++) {
     $dias += [ordered]@{
-      fecha = [string]$o.daily.time[$i]; codigo = $o.daily.weather_code[$i]
+      fecha = (Get-Iso $o.daily.time[$i]).Substring(0, 10); codigo = $o.daily.weather_code[$i]
       max = Get-Redondeo $o.daily.temperature_2m_max[$i] 1; min = Get-Redondeo $o.daily.temperature_2m_min[$i] 1
       lluvia_prob = $o.daily.precipitation_probability_max[$i]; lluvia_mm = Get-Redondeo $o.daily.precipitation_sum[$i] 1
       viento_max = Get-Redondeo $o.daily.wind_speed_10m_max[$i] 0; rachas_max = Get-Redondeo $o.daily.wind_gusts_10m_max[$i] 0
       dir = $o.daily.wind_direction_10m_dominant[$i]; uv = Get-Redondeo $o.daily.uv_index_max[$i] 1
-      amanece = ([string]$o.daily.sunrise[$i]).Substring(11, 5); anochece = ([string]$o.daily.sunset[$i]).Substring(11, 5)
+      amanece = (Get-Iso $o.daily.sunrise[$i]).Substring(11, 5); anochece = (Get-Iso $o.daily.sunset[$i]).Substring(11, 5)
     }
   }
   # Proximas 24 horas desde la hora actual
-  $horaActual = ([string]$c.time).Substring(0, 13)
+  $horaActual = (Get-Iso $c.time).Substring(0, 13)
   $desde = 0
-  for ($i = 0; $i -lt $o.hourly.time.Count; $i++) { if (([string]$o.hourly.time[$i]).Substring(0, 13) -ge $horaActual) { $desde = $i; break } }
+  for ($i = 0; $i -lt $o.hourly.time.Count; $i++) { if ((Get-Iso $o.hourly.time[$i]).Substring(0, 13) -ge $horaActual) { $desde = $i; break } }
   $horas = @()
   for ($i = $desde; $i -lt [math]::Min($desde + 24, $o.hourly.time.Count); $i++) {
-    $horas += [ordered]@{ h = [string]$o.hourly.time[$i]; temp = Get-Redondeo $o.hourly.temperature_2m[$i] 1; codigo = $o.hourly.weather_code[$i]
+    $horas += [ordered]@{ h = Get-Iso $o.hourly.time[$i]; temp = Get-Redondeo $o.hourly.temperature_2m[$i] 1; codigo = $o.hourly.weather_code[$i]
       lluvia_prob = $o.hourly.precipitation_probability[$i]; viento = Get-Redondeo $o.hourly.wind_speed_10m[$i] 0 }
   }
   $tiempo = [ordered]@{
     lugar = $Lugar; lat = $Lat; lon = $Lon; fuente = "Open-Meteo"; generado = Get-Ahora
-    actual = [ordered]@{ hora = [string]$c.time; temp = Get-Redondeo $c.temperature_2m 1; sensacion = Get-Redondeo $c.apparent_temperature 1
+    actual = [ordered]@{ hora = Get-Iso $c.time; temp = Get-Redondeo $c.temperature_2m 1; sensacion = Get-Redondeo $c.apparent_temperature 1
       humedad = $c.relative_humidity_2m; codigo = $c.weather_code; viento = Get-Redondeo $c.wind_speed_10m 0; rachas = Get-Redondeo $c.wind_gusts_10m 0
       dir = $c.wind_direction_10m; precip = Get-Redondeo $c.precipitation 1 }
     dias = $dias; horas = $horas
@@ -90,7 +94,7 @@ try {
   Write-Host "Tiempo: OK ($Lugar, $($c.temperature_2m) grados ahora)."
 } catch {
   [void]$avisos.Add("Tiempo: la API no ha respondido")
-  Write-Warning "Tiempo: no se ha podido descargar ($($_.Exception.Message))."
+  Write-Aviso "Tiempo: no se ha podido descargar ($($_.Exception.Message))."
 }
 
 # ---------------- 2) Mercados (cierres diarios) ----------------
@@ -138,7 +142,7 @@ $mercados = $null
 $lista = New-Object System.Collections.ArrayList
 foreach ($a in $activos) {
   try { [void]$lista.Add((Get-Serie $a)) }
-  catch { if (-not $a.opcional) { [void]$avisos.Add("Sin datos de $($a.nombre)") }; Write-Warning "Mercados: sin datos de $($a.id) ($($_.Exception.Message))." }
+  catch { if (-not $a.opcional) { [void]$avisos.Add("Sin datos de $($a.nombre)") }; Write-Aviso "Mercados: sin datos de $($a.id) ($($_.Exception.Message))." }
   Start-Sleep -Milliseconds 300
 }
 if ($lista.Count) {
