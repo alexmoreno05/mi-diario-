@@ -142,20 +142,14 @@ jobs:
         run: |
           $hoy = "${{ steps.hora.outputs.hoy }}"
           if (Test-Path "publico/datos/$hoy.json") {
-            $ErrorActionPreference = "Continue"
-            try {
-              $log = & ./herramientas/datos-auto.ps1 -Salida "publico/datos/$hoy.auto.json" *>&1
-              # Resumen visible en la ejecucion (los logs completos piden iniciar sesion)
-              $log | ForEach-Object { Write-Host "::notice title=datos-auto::$($_ -replace '[\r\n]+', ' ')" }
-            } catch {
+            try { ./herramientas/datos-auto.ps1 -Salida "publico/datos/$hoy.auto.json" }
+            catch {
+              # Visible en el resumen de la ejecucion (los logs completos piden iniciar sesion)
               Write-Host "::error title=datos-auto::$($_.Exception.Message -replace '[\r\n]+', ' ') (linea $($_.InvocationInfo.ScriptLineNumber))"
+              exit 1
             }
-            if (Test-Path "publico/datos/$hoy.auto.json") {
-              Write-Host "::notice title=datos-auto::Archivo: $((Get-Item "publico/datos/$hoy.auto.json").Length) bytes, $((Get-Item "publico/datos/$hoy.auto.json").LastWriteTime.ToString('HH:mm'))"
-            }
-            exit 0
           } else {
-            Write-Host "No hay parte de $hoy: no se actualizan tiempo ni mercados."
+            Write-Host "No hay parte de ${hoy}: no se actualizan tiempo ni mercados."
           }
 
       - name: Generar la web (archivo unico autocontenido)
