@@ -66,8 +66,18 @@ function Get-Auto([string]$fecha) {
   catch { Write-Warning "JSON NO VALIDO en $fecha.auto.json -> la pagina sale sin datos automaticos."; return "null" }
 }
 
+# Medios de referencia para la regla de consenso (herramientas/fuentes-referencia.json)
+$refJson = "null"
+$rutaRef = Join-Path $raiz "herramientas/fuentes-referencia.json"
+if (Test-Path $rutaRef) {
+  try {
+    $r = [IO.File]::ReadAllText($rutaRef, [Text.Encoding]::UTF8).TrimStart([char]0xFEFF) | ConvertFrom-Json
+    $refJson = (@{ exactas = @($r.exactas); prefijos = @($r.prefijos) } | ConvertTo-Json -Compress)
+  } catch { Write-Warning "fuentes-referencia.json no es valido: la pagina solo exigira 2+ fuentes." }
+}
+
 function New-Pagina([string]$fecha, [string]$base, [string]$raizRel) {
-  $config = '{"indice":' + $indiceJson + ',"base":"' + $base + '","raiz":"' + $raizRel + '","generado":"' + (Get-Date -Format "yyyy-MM-dd HH:mm") + '"}'
+  $config = '{"indice":' + $indiceJson + ',"base":"' + $base + '","raiz":"' + $raizRel + '","generado":"' + (Get-Date -Format "yyyy-MM-dd HH:mm") + '","referencia":' + $refJson + '}'
   # Primero CONFIG y AUTO, y PARTE el ultimo, para que el texto del parte nunca se confunda con un marcador
   return $html.Replace("__CONFIG__", (Get-JsonSeguro $config)).Replace("__AUTO__", (Get-JsonSeguro (Get-Auto $fecha))).Replace("__PARTE__", (Get-JsonSeguro $dias[$fecha]))
 }

@@ -1,0 +1,18 @@
+{
+  "_nota": "Medios de referencia para la regla de consenso: un hecho necesita 2+ fuentes distintas y AL MENOS UNA de esta lista (o la fuente oficial). Los nombres se comparan en minusculas, sin tildes, sin www/.com/.es y sin espacios ni signos ('El País' = 'elpais'). 'exactas' tiene que coincidir entero; 'prefijos' vale si el nombre empieza asi ('bbc' cubre 'BBC Mundo'). Lo usan herramientas/limpiar-publico.js, herramientas/titulares.ps1 y la pagina (via generar-periodico.ps1).",
+  "exactas": [
+    "ap", "as", "diarioas", "ft", "hoy", "sport", "publico", "cope", "dw", "npr", "wsj", "elmundo", "cuatro", "vgc", "afp", "cnn", "abc"
+  ],
+  "prefijos": [
+    "efe", "europapress", "elpais", "lavanguardia", "rtve", "20minutos", "elconfidencial", "eldiario", "elperiodico", "larazon",
+    "cadenaser", "ondacero", "antena3", "lasexta", "telecinco", "newtral", "maldita", "elcorreo", "lavozdegalicia", "heraldo",
+    "canalextremadura", "expansion", "cincodias", "eleconomista", "elespanol", "infolibre", "huffpost", "lainformacion",
+    "bbc", "reuters", "associatedpress", "apnews", "theguardian", "nytimes", "newyorktimes", "washingtonpost", "financialtimes",
+    "bloomberg", "euronews", "deutschewelle", "france24", "lemonde", "lefigaro", "aljazeera", "politico", "spiegel", "abcnews",
+    "marca", "mundodeportivo", "relevo", "laliga", "realmadrid", "fcbarcelona", "rfef", "uefa", "fifa", "espn", "theathletic",
+    "estadiodeportivo", "movistarplus",
+    "ign", "3djuegos", "vandal", "meristation", "eurogamer", "gamespot", "polygon", "theverge", "kotaku", "xataka", "vidaextra",
+    "hobbyconsolas", "millenium", "areajugones", "pcgamer", "videogameschronicle", "gamesindustry", "rockstar", "taketwo",
+    "playstation", "xbox", "nintendo", "epicgames", "steam", "capcom", "ubisoft", "bethesda"
+  ]
+}

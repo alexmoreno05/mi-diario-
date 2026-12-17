@@ -342,21 +342,28 @@
   function dudoso(v) { return /sin contrastar|fuente única|una sola fuente|un solo medio|no confirmad|sin confirmar|no verificad|no se han? podido (contrastar|confirmar|verificar)|se contradicen|rumor|filtraci/i.test(String(v || "")); }
 
   // ---------- regla de consenso (las mismas reglas que herramientas/limpiar-publico.js) ----------
-  // Se publica lo que cuentan 2+ fuentes distintas que coinciden (o la fuente oficial), con fecha reciente:
+  // Se publica lo que cuentan 2+ fuentes distintas que coinciden, al menos una de ellas medio de referencia
+  // (o la fuente oficial), con fecha reciente:
   // noticias hasta 3 días, videojuegos hasta 14. Una sola fuente, redes sin confirmar, rumores,
   // filtraciones, especulaciones o desmentidos: fuera.
   var DIAS_NOTICIAS = 3, DIAS_GAMING = 14;
   function plano(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   var RED_SOCIAL = /^(x|twitter|instagram|tiktok|facebook|reddit|threads|bluesky|youtube|telegram|whatsapp)\b/;
-  function fuentesDistintas(x, oficial) {
-    var vistas = {}, n = 0;
+  // Medios de referencia (herramientas/fuentes-referencia.json, lo incrusta el generador): hace falta al menos uno
+  var REF = config.referencia || null;
+  function deReferencia(clave) {
+    if (!REF) return true;
+    return (REF.exactas || []).indexOf(clave) >= 0 || (REF.prefijos || []).some(function (p) { return clave.indexOf(p) === 0; });
+  }
+  function contarFuentes(x, oficial) {
+    var vistas = {}, n = 0, ref = 0;
     lista(x.fuentes || x.fuente).forEach(function (f) {
       var p = plano(f).replace(/^www\./, "").replace(/\.(com|es|net|org)\b.*$/, "").replace(/[^a-z0-9@]/g, " ").trim();
       if (!p || (!oficial && RED_SOCIAL.test(p))) return;
       p = p.replace(/\s+/g, "");
-      if (!vistas[p]) { vistas[p] = 1; n++; }
+      if (!vistas[p]) { vistas[p] = 1; n++; if (deReferencia(p)) ref++; }
     });
-    return n;
+    return { n: n, ref: ref };
   }
   function diasDesde(fecha) {
     if (typeof fecha !== "string" || !/^\d{4}-\d{2}-\d{2}/.test(fecha) || !parte) return NaN;
@@ -370,8 +377,9 @@
     if (/rumor|bulo|desmentid|filtraci|especula|no.?confirmad|dudos/.test(est)) return null;
     if (!fechaValida(x.fecha, maxDias)) return null;
     if (dudoso(x.titulo) || dudoso(x.texto) || especulativo(x.titulo)) return null;
-    var oficial = est === "oficial", n = fuentesDistintas(x, oficial);
+    var oficial = est === "oficial", cf = contarFuentes(x, oficial), n = cf.n;
     if (oficial && n >= 1) return { nivel: "oficial", n: n };
+    if (cf.ref < 1) return null;   // dos blogs que coinciden no bastan: hace falta un medio de referencia
     if (n >= 3) return { nivel: "consenso", n: n };
     if (n >= 2) return { nivel: "confirmado", n: n };
     return null;
@@ -834,7 +842,7 @@
   function secGaming(g) {
     if (!g) return null;
     var gta = g.gta6 || {};
-    var of = validas(gta.oficial, DIAS_GAMING, "oficial");
+    var of = validas(gta.oficial, DIAS_GAMING, null);
     var otras = validas(g.otras, DIAS_GAMING, null);
     var nota = util(gta.nota) && !especulativo(gta.nota) ? gta.nota : null;
     return {
@@ -948,7 +956,7 @@
       secciones.map(function (s) { return bloque(s[0], s[1], s[2], s[3], s[4].cuerpo); }),
       h("footer", { class: "pie" },
         (d.fuentes ? "Fuentes consultadas: " + textoFuentes(d.fuentes) + ". " : "") +
-        "Noticias, fútbol y videojuegos: solo lo que confirman varias fuentes coincidentes o la fuente oficial, con fecha; lo que sale en una sola fuente o suena a rumor se descarta." +
+        "Noticias, fútbol y videojuegos: solo lo que confirman varias fuentes coincidentes (al menos un medio de referencia) o la fuente oficial, con fecha; lo que sale en una sola fuente, solo en blogs o suena a rumor se descarta." +
         (auto.mercados || d.inversiones ? " Los datos de mercado son informativos, no asesoramiento financiero." : ""))
     ]);
     activarMenu();

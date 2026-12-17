@@ -35,6 +35,7 @@ Este proyecto es mi asistente de mañana. Cada día a las 05:30 (y al escribir `
 | `periodico.html` | **El asistente del día en un único archivo autocontenido** (datos incrustados; se abre desde cualquier sitio). Lo genera `generar-periodico.ps1`; no se edita a mano |
 | `plantilla/periodico.plantilla.html` | Diseño del asistente, con menú de secciones (aquí se cambia el aspecto) |
 | `herramientas/limpiar-publico.js` | Filtro de la edición pública (consenso multifuente): quita posiciones, rumores, bulos y lo que no confirman 2+ fuentes (o la oficial) con fecha actual |
+| `herramientas/fuentes-referencia.json` | Lista de medios de referencia: un hecho necesita 2+ fuentes y al menos una de esta lista (o la oficial) |
 | `herramientas/titulares.ps1` | Junta titulares de RSS y Google News y agrupa los temas que cuentan 2+ medios → `.cache/titulares.json` (no se sube) |
 | `herramientas/datos-auto.ps1` | Tiempo de Montijo (Open-Meteo) y cotizaciones diarias de Mercados y activos (Yahoo Finance, diferidas) → `AAAA-MM-DD.auto.json` junto al JSON del día |
 | `publico/` | Edición pública (la genera GitHub Actions y se publica en GitHub Pages) |

@@ -142,8 +142,19 @@ $grupos = @{}
 for ($i = 0; $i -lt $N; $i++) { $r = Get-Raiz $i; if (-not $grupos.ContainsKey($r)) { $grupos[$r] = New-Object System.Collections.ArrayList }; [void]$grupos[$r].Add($items[$i]) }
 
 function Get-NombreFuente([string]$s) { return ((ConvertTo-Plano $s) -replace '^(www\.)|(\.(com|es|net|org))$', '' -replace '[^a-z0-9]', '') }
+# Medios de referencia (herramientas/fuentes-referencia.json): un tema necesita al menos uno
+$ref = $null
+$rutaRef = Join-Path $PSScriptRoot "fuentes-referencia.json"
+if (Test-Path $rutaRef) { try { $ref = [IO.File]::ReadAllText($rutaRef, [Text.Encoding]::UTF8).TrimStart([char]0xFEFF) | ConvertFrom-Json } catch { $ref = $null } }
+function Test-Referencia([string]$clave) {
+  if ($null -eq $ref) { return $true }
+  if (@($ref.exactas) -contains $clave) { return $true }
+  foreach ($p in @($ref.prefijos)) { if ($clave.StartsWith($p)) { return $true } }
+  return $false
+}
 $temas = New-Object System.Collections.ArrayList
 $aislados = 0
+$sinReferencia = 0
 foreach ($g in $grupos.Values) {
   $fu = [ordered]@{}
   foreach ($it in $g) {
@@ -151,12 +162,14 @@ foreach ($g in $grupos.Values) {
     foreach ($o in $it.otros) { $fu[(Get-NombreFuente $o.fuente)] = $o.fuente }
   }
   if ($fu.Count -lt 2) { $aislados++; continue }                  # una sola fuente: no hay consenso
+  $nRef = @($fu.Keys | Where-Object { Test-Referencia $_ }).Count
+  if ($nRef -lt 1) { $sinReferencia++; continue }                  # solo blogs o webs menores: no basta
   $secs = @($g | Group-Object { $_.seccion } | Sort-Object Count -Descending)
   $sec = $secs[0].Name; if ($sec -eq "general" -and $secs.Count -gt 1) { $sec = $secs[1].Name }
   $ord = @($g | Sort-Object { $_.fecha } -Descending)
   $tit = @($ord | Select-Object -First 6 | ForEach-Object { [ordered]@{ t = $_.t; fuente = $_.fuente; fecha = $_.fecha; link = $_.link } })
   foreach ($o in @($g | ForEach-Object { $_.otros } | Select-Object -First 4)) { $tit += [ordered]@{ t = $o.t; fuente = $o.fuente } }
-  [void]$temas.Add([ordered]@{ seccion = $sec; n_fuentes = $fu.Count; fuentes = @($fu.Values); ultima = $ord[0].fecha; primera = $ord[-1].fecha; titulares = $tit })
+  [void]$temas.Add([ordered]@{ seccion = $sec; n_fuentes = $fu.Count; n_referencia = $nRef; fuentes = @($fu.Values); ultima = $ord[0].fecha; primera = $ord[-1].fecha; titulares = $tit })
 }
 $temas = @($temas | Sort-Object @{ e = { $_.n_fuentes }; Descending = $true }, @{ e = { $_.ultima }; Descending = $true })
 # Los 15 temas con mas fuentes de cada seccion, con 3 titulares de muestra (para que se lea rapido)
@@ -168,8 +181,8 @@ $salidaAbs = if ([IO.Path]::IsPathRooted($Salida)) { $Salida } else { Join-Path 
 New-Item -ItemType Directory -Force (Split-Path $salidaAbs -Parent) | Out-Null
 $out = [ordered]@{
   generado = $ahora.ToString("yyyy-MM-ddTHH:mmzzz", $inv)
-  regla = "Cada tema agrupa titulares parecidos de medios distintos. n_fuentes = medios distintos que lo cuentan. Es una pista, no una verificacion: comprueba el hecho y su fecha en las fuentes antes de publicarlo. Si dos medios copian la misma agencia, cuenta como una."
-  feeds = @($estadoFeeds); titulares_leidos = $N; temas_de_una_sola_fuente = $aislados
+  regla = "Cada tema agrupa titulares parecidos de medios distintos. n_fuentes = medios distintos que lo cuentan; n_referencia = cuantos son medios de referencia (fuentes-referencia.json; se exige 1+). Es una pista, no una verificacion: comprueba el hecho y su fecha en las fuentes antes de publicarlo. Si dos medios copian la misma agencia, cuenta como una."
+  feeds = @($estadoFeeds); titulares_leidos = $N; temas_de_una_sola_fuente = $aislados; temas_sin_medio_de_referencia = $sinReferencia
   temas = $temas
 }
 # Un tema por linea: se lee bien con cualquier herramienta (sin lineas gigantes)

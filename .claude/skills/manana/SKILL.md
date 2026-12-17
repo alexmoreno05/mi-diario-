@@ -20,7 +20,8 @@ description: Genera el parte diario de Alex (proyectos, tiempo, noticias verific
 ## Reglas de oro
 - **Cero inventos.** Si no encuentras un dato fiable, **no lo pongas** (o `null` en el JSON). Nada de "no confirmado" de relleno.
 - **Verificación por consenso multifuente (noticias, deportes y videojuegos):**
-  - Se publica un hecho cuando **2 o más medios distintos cuentan lo mismo** (nivel *Confirmada*; 3+ = *Consenso*) o lo publica la **fuente oficial** (organismo, club, LaLiga, Rockstar/Take-Two, AEMET…; nivel *Oficial*, con `estado: "oficial"`). Pon todas las fuentes coincidentes en `fuentes`: la página muestra el nivel solo.
+  - Se publica un hecho cuando **2 o más medios distintos cuentan lo mismo y al menos uno es de referencia** (lista en `herramientas/fuentes-referencia.json`: agencias, grandes periódicos, BBC/Reuters, prensa deportiva, IGN/3DJuegos/Vandal…; nivel *Confirmada*; 3+ = *Consenso*) o lo publica la **fuente oficial** (organismo, club, LaLiga, Rockstar/Take-Two, AEMET…; nivel *Oficial*, con `estado: "oficial"`). Pon todas las fuentes coincidentes en `fuentes`: la página muestra el nivel solo.
+  - Dos blogs o webs menores que coinciden **no bastan**: la página lo descarta. Si un medio fiable no está en la lista y debería, añádelo allí (nombre en minúsculas, sin tildes ni espacios).
   - **Se descarta** lo que solo cuenta una fuente, rumores, filtraciones, titulares condicionales ("podría", "habría", "apunta a que…") y lo que tenga pinta de bulo. No hay sección de rumores ni de "en desarrollo".
   - Punto de partida: `.cache/titulares.json` (temas ya agrupados con 2+ medios, con titulares, fuentes y fechas). Elige lo relevante y contrástalo con WebSearch/WebFetch. Si no existe, busca tú directamente.
   - **Redes sociales** (X, Instagram, TikTok…): solo como **señal** en `senales` (cuenta + qué dice), que no cuenta como fuente; una cuenta **oficial** (club, editora, organismo) sí vale como fuente oficial. Muchas exigen iniciar sesión: no fuerces accesos bloqueados ni inventes publicaciones; usa lo que salga en la búsqueda web o en medios que las citen.
@@ -78,7 +79,7 @@ La sección **Mercados y activos** de la página se monta sola con `datos-auto.p
 2. **Gráfica HTML** en `briefings/graficas/semana-AAAA-MM-DD.html` (fecha del lunes), autocontenida (SVG inline): línea del importe total día a día + barras de variación semanal por activo.
 
 ### 5. 🎮 GAMING (sin spoilers)
-- **🚗 GTA 6 (siempre):** solo **comunicados oficiales** de Rockstar / Take-Two (`estado: "oficial"`) o hechos que cuentan 2+ medios coincidentes, con fecha. **Comprueba primero el estado real a HOY** (si ya salió, plataformas, parches). Si no hay nada nuevo: "Sin novedades oficiales hoy" + último dato oficial con su fecha en `nota`.
+- **🚗 GTA 6 (siempre):** solo **comunicados oficiales** de Rockstar / Take-Two (`estado: "oficial"`) o hechos que cuentan 2+ medios coincidentes (uno de referencia), con fecha. Sin `estado: "oficial"` no se trata como oficial. **Comprueba primero el estado real a HOY** (si ya salió, plataformas, parches). Si no hay nada nuevo: "Sin novedades oficiales hoy" + último dato oficial con su fecha en `nota`.
 - **Otras novedades** (2-4): lanzamientos, juegos gratis (Epic, PS Plus, Game Pass), actualizaciones, hardware. Solo oficial o confirmado, con fecha. **Sin rumores ni filtraciones.**
 
 ### 6. ⚽ FÚTBOL — LALIGA, REAL MADRID Y BARÇA

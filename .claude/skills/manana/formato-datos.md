@@ -5,7 +5,7 @@
 Las cifras y nombres del ejemplo son **ficticios**.
 
 **Filtro automático (consenso multifuente):** la página solo enseña noticias, fútbol y gaming con `fecha` válida (noticias: hoy o hasta 3 días antes; gaming: hasta 14) y que cumplan una de estas:
-- **2+ fuentes distintas** en `fuentes` → sello "✔ Confirmada · N fuentes" (3+ → "✔ Consenso · N fuentes").
+- **2+ fuentes distintas** en `fuentes`, **al menos una de referencia** (`herramientas/fuentes-referencia.json`) → sello "✔ Confirmada · N fuentes" (3+ → "✔ Consenso · N fuentes").
 - `estado: "oficial"` con la fuente oficial → sello "Fuente oficial".
 
 Se descarta lo de una sola fuente, `estado` con rumor/filtración/bulo/desmentido/no confirmado y los titulares especulativos ("podría", "habría", "apunta a que…"). Las redes sociales no cuentan como fuente (salvo `estado: "oficial"`): van en `senales`. En la edición pública lo descartado se borra del JSON.
@@ -15,7 +15,7 @@ Se descarta lo de una sola fuente, `estado` con rumor/filtración/bulo/desmentid
 ```jsonc
 {
   "fecha": "2026-12-18",                 // AAAA-MM-DD (= fecha de la edición)
-  "hora": "05:34",                       // hora de generación
+  "hora": "05:34",                       // hora REAL de generación (la del sistema), no la de la edición programada
   "edicion": "Edición de las 05:30",     // o "Edición semanal (lunes)" / "Edición pública (automática)"
   "frase": "Frase corta para arrancar el día",
   "avisos": ["Aviso importante del día (p. ej. alerta meteorológica)"],   // [] si no hay; nunca "configuración pendiente"
