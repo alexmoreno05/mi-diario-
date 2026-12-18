@@ -1,0 +1,246 @@
+{
+  "fecha": "2026-12-18",
+  "hora": "05:14",
+  "edicion": "Edición pública (automática)",
+  "frase": "Viernes de traspaso en Moncloa, Endrick y sorteo de Copa: lo comprobado, sin ruido.",
+  "avisos": [],
+  "vistazo": [
+    {
+      "icono": "🏛️",
+      "texto": "Primera reunión del traspaso de poderes en Moncloa con PP y Vox (Euronews, elDiario.es, El Confidencial)"
+    },
+    {
+      "icono": "⚖️",
+      "texto": "La CPI ordena arrestar a dos altos mandos militares venezolanos (BBC Mundo, Euronews)"
+    },
+    {
+      "icono": "🕹️",
+      "texto": "Mega Man: Dual Override ya tiene fecha: 23 de abril de 2027"
+    },
+    {
+      "icono": "⚽",
+      "texto": "Endrick pide salir del Real Madrid; el Getafe sigue vivo en la Conference League"
+    }
+  ],
+  "tiempo": null,
+  "noticias": {
+    "espana": [
+      {
+        "titulo": "Gobierno, PP y Vox acuerdan los primeros pasos del traspaso de poderes en Moncloa",
+        "texto": "Primera reunión de la transición en Moncloa. Según La Voz de Galicia, el Gobierno no entregó documentos al PP en esta primera cita.",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "Euronews",
+          "elDiario.es",
+          "El Confidencial",
+          "El Mundo",
+          "La Voz de Galicia"
+        ]
+      },
+      {
+        "titulo": "El jefe de la Policía Local de Badajoz, suspendido, sigue sin entregar sus armas",
+        "texto": "Fue suspendido tras estrellar un coche oficial y dar positivo en drogas; los medios señalan que no ha notificado su suspensión ni entregado el armamento.",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "ABC",
+          "Telecinco",
+          "Canal Extremadura"
+        ]
+      },
+      {
+        "titulo": "La Junta cesa al marido de la alcaldesa de Gévora por conectar las luces de Navidad a la red pública",
+        "texto": "La Junta de Extremadura lo ha cesado de sus funciones tras enganchar el alumbrado navideño de su casa a la red pública.",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "COPE",
+          "Hoy",
+          "Canal Extremadura",
+          "elDiario.es",
+          "Onda Cero"
+        ]
+      },
+      {
+        "titulo": "Benidorm Fest 2027 publica las 18 canciones que competirán",
+        "texto": "RTVE ha presentado los temas de los 18 artistas del certamen, entre ellos Merche, Vicco y Ladilla Rusa.",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "RTVE",
+          "El País",
+          "20minutos"
+        ]
+      },
+      {
+        "titulo": "Comienza en Cartagena la extracción del gasoil del buque Med Emre",
+        "texto": "Se retirarán unas 7.000 toneladas de gasoil del barco accidentado en Ibiza; la operación durará 6 o 7 días.",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "RTVE",
+          "La Vanguardia"
+        ]
+      }
+    ],
+    "internacional": [
+      {
+        "titulo": "La Corte Penal Internacional ordena arrestar a dos altos mandos militares venezolanos",
+        "texto": "Por presuntos crímenes de lesa humanidad durante el gobierno de Maduro; son, según Euronews, sus primeras órdenes de arresto contra militares venezolanos.",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "BBC Mundo",
+          "Euronews",
+          "El País"
+        ]
+      },
+      {
+        "titulo": "Guterres condena el ataque israelí que mató a cuatro cascos azules en Siria",
+        "texto": "El secretario general de la ONU lo ha condenado \"enérgicamente\"; una delegación de la ONU ha visitado a un herido.",
+        "fecha": "2026-12-18",
+        "fuentes": [
+          "DW",
+          "ABC",
+          "Europa Press",
+          "La Razón",
+          "infoLibre"
+        ]
+      },
+      {
+        "titulo": "Un alud en el sur de Perú deja al menos 13 muertos y 4 desaparecidos",
+        "texto": "Ocurre en plena emergencia por El Niño en la zona andina.",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "Euronews",
+          "El País",
+          "RTVE",
+          "ABC",
+          "CNN en Español"
+        ]
+      },
+      {
+        "titulo": "Zelenski espera la paz en 2027 y acusa a Trump de \"ponerse del lado de Rusia\"",
+        "texto": "El presidente ucraniano también ha dicho que estaría dispuesto a dimitir si Putin detiene la guerra.",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "DW",
+          "El Mundo",
+          "20minutos"
+        ]
+      }
+    ]
+  },
+  "inversiones": null,
+  "gaming": {
+    "gta6": {
+      "oficial": [],
+      "nota": "Sin novedades oficiales de Rockstar confirmadas hoy."
+    },
+    "otras": [
+      {
+        "titulo": "Mega Man: Dual Override llegará el 23 de abril de 2027",
+        "texto": "Se ha anunciado la fecha de lanzamiento y el regreso de Magnet Man, jefe de Mega Man 3.",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "Vandal",
+          "Eurogamer",
+          "HobbyConsolas",
+          "HardZone"
+        ]
+      }
+    ]
+  },
+  "futbol": {
+    "actualizado": "2026-12-17",
+    "jornada": null,
+    "clasificacion": [],
+    "equipos": [
+      {
+        "nombre": "Real Madrid",
+        "racha": null,
+        "ultimo": null,
+        "proximo": null,
+        "jugador": null,
+        "noticias": "Endrick ha confirmado que quiere dejar el Real Madrid para buscar los minutos que no encuentra con Mourinho.",
+        "fuentes": [
+          "ABC",
+          "Diario AS",
+          "MARCA",
+          "SPORT",
+          "El Mundo"
+        ]
+      },
+      {
+        "nombre": "FC Barcelona",
+        "racha": null,
+        "ultimo": null,
+        "proximo": null,
+        "jugador": null,
+        "noticias": null,
+        "fuentes": []
+      }
+    ],
+    "laliga_hoy": [
+      "El Getafe remonta en Ámsterdam y sigue vivo en la Conference League (RTVE, MARCA, SPORT, El País)",
+      "Marián Mouriño se presenta a la vicepresidencia de LaLiga (MARCA, Diario AS, La Voz de Galicia)",
+      "Hoy 18/12 se sortean los octavos de final de la Copa del Rey (RFEF)"
+    ],
+    "fuentes": [
+      "MARCA",
+      "Diario AS",
+      "RFEF"
+    ]
+  },
+  "sabias": [
+    {
+      "emoji": "🖥️",
+      "tema": "Informática",
+      "texto": "La World Wide Web nació en 1989 en el CERN, cuando Tim Berners-Lee propuso un sistema para compartir documentos enlazados entre ordenadores.",
+      "por_que": "De ahí vienen los enlaces y las páginas web que usamos cada día.",
+      "fuente": "CERN"
+    },
+    {
+      "emoji": "🤖",
+      "tema": "IA",
+      "texto": "En 1950 Alan Turing publicó \"Computing Machinery and Intelligence\", donde propuso el llamado test de Turing para valorar si una máquina puede imitar una conversación humana.",
+      "por_que": "Sigue siendo una referencia cuando se habla de inteligencia artificial.",
+      "fuente": "Mind (1950)"
+    },
+    {
+      "emoji": "💼",
+      "tema": "Vida real / trabajo",
+      "texto": "El Estatuto de los Trabajadores recoge dos gratificaciones extraordinarias al año, una de ellas en Navidad; el convenio puede fijar su cuantía y si se prorratean.",
+      "por_que": "Conviene mirar en la nómina si la paga va aparte o prorrateada.",
+      "fuente": "BOE (Estatuto de los Trabajadores, art. 31)"
+    }
+  ],
+  "fuentes": [
+    "Euronews",
+    "elDiario.es",
+    "El Confidencial",
+    "El Mundo",
+    "La Voz de Galicia",
+    "ABC",
+    "Telecinco",
+    "Canal Extremadura",
+    "COPE",
+    "Hoy",
+    "Onda Cero",
+    "RTVE",
+    "El País",
+    "20minutos",
+    "La Vanguardia",
+    "BBC Mundo",
+    "DW",
+    "Europa Press",
+    "La Razón",
+    "infoLibre",
+    "CNN en Español",
+    "Vandal",
+    "Eurogamer",
+    "HobbyConsolas",
+    "HardZone",
+    "Diario AS",
+    "MARCA",
+    "SPORT",
+    "RFEF",
+    "CERN",
+    "BOE"
+  ]
+}
