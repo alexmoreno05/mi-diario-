@@ -1,0 +1,219 @@
+{
+  "fecha": "2026-12-19",
+  "hora": "05:05",
+  "edicion": "Edición pública (automática)",
+  "frase": "Sábado: buen día para madrugar, abrigarte y aprovechar la luz de la mañana.",
+  "avisos": [],
+  "vistazo": [
+    {
+      "texto": "Copa del Rey: CE Europa-Real Madrid y Sporting de Gijón-Barcelona en octavos"
+    },
+    {
+      "texto": "El Gobierno envía 2.200 páginas a PP y Vox para el traspaso de poderes"
+    },
+    {
+      "texto": "Condenado Luigi Mangione por el asesinato del director de UnitedHealthcare"
+    },
+    {
+      "texto": "Samsung lleva GTA VI a sus Smart TV mediante Xbox Cloud Gaming"
+    }
+  ],
+  "tiempo": {
+    "zona": "Montijo (Badajoz)",
+    "sub": "AEMET · Vegas del Guadiana",
+    "icono": "🌤️",
+    "max": null,
+    "min": null,
+    "resumen": "Consulta las cifras del día en la sección automática del tiempo.",
+    "primera_hora": null,
+    "alertas": [],
+    "franjas": [],
+    "consejo": "En diciembre las mañanas son frías: ropa por capas y algo de abrigo para las primeras horas al aire libre.",
+    "fuentes": [
+      "AEMET"
+    ]
+  },
+  "noticias": {
+    "espana": [
+      {
+        "titulo": "El Gobierno entrega a PP y Vox 2.200 páginas para el traspaso de poderes",
+        "texto": "El Ejecutivo en funciones remite 28 documentos en respuesta a las peticiones de ambos partidos, aunque deja fuera informes del CNI.",
+        "fecha": "2026-12-18",
+        "fuentes": [
+          "Europa Press",
+          "20minutos",
+          "Euronews"
+        ]
+      },
+      {
+        "titulo": "El Supremo condena a Mediaset a pagar 1,8 millones a Cayetano Rivera",
+        "texto": "La sentencia le condena por vulnerar su derecho al honor y a la intimidad.",
+        "fecha": "2026-12-18",
+        "fuentes": [
+          "El País",
+          "La Vanguardia",
+          "Mundo Deportivo"
+        ]
+      },
+      {
+        "titulo": "El comité de expertos del ferrocarril exige una auditoría de las redes",
+        "texto": "Pide a Transportes más rigor en el mantenimiento de la red ferroviaria.",
+        "fecha": "2026-12-18",
+        "fuentes": [
+          "El País",
+          "El Mundo",
+          "ABC",
+          "La Voz de Galicia"
+        ]
+      }
+    ],
+    "internacional": [
+      {
+        "titulo": "Condenan a Luigi Mangione por el asesinato del director de UnitedHealthcare",
+        "texto": "Los medios cifran la condena en unos 35 años de prisión.",
+        "fecha": "2026-12-18",
+        "fuentes": [
+          "BBC Mundo",
+          "20minutos"
+        ]
+      },
+      {
+        "titulo": "El Congreso de EE.UU. anula el veto de Trump a la ley sobre los archivos Epstein",
+        "texto": "Trump afirma que no tiene \"nada que ocultar\" tras la votación.",
+        "fecha": "2026-12-18",
+        "fuentes": [
+          "BBC Mundo",
+          "BBC",
+          "El Mundo",
+          "RTVE"
+        ]
+      },
+      {
+        "titulo": "Lecornu supera cuatro mociones de censura y quedan adoptados los presupuestos franceses de 2027",
+        "texto": "El Gobierno francés saca adelante las cuentas tras superar las votaciones.",
+        "fecha": "2026-12-18",
+        "fuentes": [
+          "DW",
+          "El País"
+        ]
+      },
+      {
+        "titulo": "Declaran culpable de fraude electrónico al soldado de EE.UU. que apostó en Polymarket por la captura de Maduro",
+        "texto": "El veredicto se conoce en la madrugada de este sábado.",
+        "fecha": "2026-12-19",
+        "fuentes": [
+          "La Vanguardia",
+          "RTVE"
+        ]
+      }
+    ]
+  },
+  "inversiones": null,
+  "gaming": {
+    "gta6": {
+      "oficial": [
+        {
+          "titulo": "Samsung lleva GTA VI a sus Smart TV a través de Xbox Cloud Gaming",
+          "texto": "Samsung anuncia que el juego estará disponible en sus televisores con Xbox Cloud Gaming.",
+          "estado": "oficial",
+          "fecha": "2026-12-18",
+          "fuentes": [
+            "Samsung",
+            "EFE Comunica"
+          ]
+        }
+      ],
+      "nota": "GTA VI salió el 19/11/2026. Último dato oficial de Take-Two (20/11/2026): 32,5 millones de copias vendidas y unos 3.790 millones de dólares estimados el primer día."
+    },
+    "otras": [
+      {
+        "titulo": "Star Citizen fija fecha de lanzamiento para su modo historia",
+        "texto": "Doce años después de anunciarlo, el juego pone fecha a su campaña.",
+        "fecha": "2026-12-16",
+        "fuentes": [
+          "3DJuegos",
+          "Vandal"
+        ]
+      }
+    ]
+  },
+  "futbol": {
+    "actualizado": "2026-12-18",
+    "jornada": null,
+    "clasificacion": [],
+    "equipos": [
+      {
+        "nombre": "Real Madrid",
+        "racha": null,
+        "ultimo": null,
+        "proximo": null,
+        "jugador": null,
+        "noticias": "El sorteo de octavos de Copa del Rey le empareja con el CE Europa. En la Champions femenina se cruzará con la Roma.",
+        "fuentes": [
+          "El País",
+          "Marca",
+          "Mundo Deportivo",
+          "20minutos"
+        ]
+      },
+      {
+        "nombre": "FC Barcelona",
+        "racha": null,
+        "ultimo": null,
+        "proximo": null,
+        "jugador": null,
+        "noticias": "Visitará al Sporting de Gijón en octavos de Copa del Rey. João Cancelo, sancionado con dos partidos en la Copa.",
+        "fuentes": [
+          "El País",
+          "La Vanguardia",
+          "Mundo Deportivo"
+        ]
+      }
+    ],
+    "laliga_hoy": [
+      "Osasuna – Villarreal",
+      "Sevilla – Racing"
+    ],
+    "fuentes": [
+      "El País",
+      "La Vanguardia",
+      "Diario AS",
+      "Mundo Deportivo"
+    ]
+  },
+  "sabias": [
+    {
+      "emoji": "🖥️",
+      "tema": "Informática",
+      "texto": "El primer SMS de la historia se envió el 3 de diciembre de 1992 y decía \"Merry Christmas\".",
+      "por_que": "Se mandó a un teléfono de Vodafone en Reino Unido.",
+      "fuente": "Vodafone"
+    },
+    {
+      "emoji": "🤖",
+      "tema": "IA",
+      "texto": "En marzo de 2016, AlphaGo venció 4-1 al campeón de Go Lee Sedol.",
+      "por_que": "Se consideraba un juego demasiado complejo para una máquina.",
+      "fuente": "Google DeepMind"
+    },
+    {
+      "emoji": "🏛️",
+      "tema": "Ciudades e historia",
+      "texto": "El Teatro Romano de Mérida se construyó hacia el 16-15 a. C.",
+      "por_que": "El conjunto arqueológico de Mérida es Patrimonio de la Humanidad de la UNESCO desde 1993.",
+      "fuente": "UNESCO"
+    }
+  ],
+  "fuentes": [
+    "AEMET",
+    "Europa Press",
+    "El País",
+    "La Vanguardia",
+    "BBC Mundo",
+    "DW",
+    "20minutos",
+    "Mundo Deportivo",
+    "3DJuegos",
+    "Vandal"
+  ]
+}
