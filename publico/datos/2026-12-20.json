@@ -1,0 +1,184 @@
+{
+  "fecha": "2026-12-20",
+  "hora": "05:06",
+  "edicion": "Edición pública (automática)",
+  "frase": "Domingo: mañana tranquila para madrugar, abrigarte y aprovechar la luz.",
+  "avisos": [],
+  "vistazo": [
+    {
+      "texto": "La borrasca Diane mantiene alerta roja en Asturias, Cantabria, Galicia y País Vasco"
+    },
+    {
+      "texto": "Juan Carlos I se reúne con León XIV, su primer encuentro con un Papa desde la abdicación"
+    },
+    {
+      "texto": "Rumanía acusa a Rusia de atacar con drones tres buques en el mar Negro"
+    },
+    {
+      "texto": "El Real Madrid femenino pasa a cuartos de la Copa de la Reina (0-1 ante el CD Argual)"
+    }
+  ],
+  "tiempo": {
+    "zona": "Montijo (Badajoz)",
+    "sub": "AEMET · Vegas del Guadiana",
+    "icono": "🌤️",
+    "max": null,
+    "min": null,
+    "resumen": "Consulta las cifras del día en la sección automática del tiempo.",
+    "primera_hora": null,
+    "alertas": [],
+    "franjas": [],
+    "consejo": "En diciembre las mañanas son frías: ropa por capas y abrigo para las primeras horas al aire libre.",
+    "fuentes": [
+      "AEMET"
+    ]
+  },
+  "noticias": {
+    "espana": [
+      {
+        "titulo": "La borrasca Diane mantiene la alerta roja en el norte peninsular",
+        "texto": "Asturias, Cantabria, Galicia y País Vasco siguen en aviso rojo; el temporal ha dejado una ola de casi 19 metros y casi toda España, salvo Canarias y Navarra, está bajo algún aviso.",
+        "fecha": "2026-12-19",
+        "fuentes": [
+          "RTVE",
+          "El País",
+          "Diario AS"
+        ]
+      },
+      {
+        "titulo": "Juan Carlos I se reúne con León XIV en el Vaticano",
+        "texto": "Es su primer encuentro con un Papa desde la abdicación en 2014; el Papa lo recibió en audiencia privada.",
+        "fecha": "2026-12-19",
+        "fuentes": [
+          "El País",
+          "La Vanguardia",
+          "El Mundo",
+          "ABC",
+          "Euronews"
+        ]
+      },
+      {
+        "titulo": "Llegan a El Hierro dos cayucos con casi 300 migrantes",
+        "texto": "Las embarcaciones llevaban 296 personas, entre ellas 31 menores.",
+        "fecha": "2026-12-19",
+        "fuentes": [
+          "La Vanguardia",
+          "20minutos",
+          "RTVE",
+          "El Mundo",
+          "ABC"
+        ]
+      }
+    ],
+    "internacional": [
+      {
+        "titulo": "Rumanía acusa a Rusia de atacar con drones tres buques en aguas del mar Negro",
+        "texto": "La Unión Europea condenó los ataques y los calificó de amenaza para la seguridad marítima.",
+        "fecha": "2026-12-19",
+        "fuentes": [
+          "El País",
+          "La Vanguardia",
+          "BBC Mundo",
+          "DW",
+          "Euronews",
+          "EFE"
+        ]
+      },
+      {
+        "titulo": "Protestas en Israel contra el Gobierno de Gadi Eisenkot",
+        "texto": "Miles de personas acudieron a la llamada de Netanyahu y hubo disturbios, con más de 30 detenidos según los medios.",
+        "fecha": "2026-12-19",
+        "fuentes": [
+          "20minutos",
+          "El País",
+          "RTVE",
+          "DW",
+          "ABC",
+          "La Vanguardia"
+        ]
+      }
+    ]
+  },
+  "inversiones": null,
+  "gaming": {
+    "gta6": {
+      "oficial": [],
+      "nota": "GTA VI salió el 19/11/2026. Último dato oficial de Take-Two (20/11/2026): 32,5 millones de copias vendidas y unos 3.790 millones de dólares estimados el primer día."
+    },
+    "otras": []
+  },
+  "futbol": {
+    "actualizado": "2026-12-19",
+    "jornada": null,
+    "clasificacion": [],
+    "equipos": [
+      {
+        "nombre": "Real Madrid",
+        "racha": null,
+        "ultimo": null,
+        "proximo": null,
+        "jugador": null,
+        "noticias": "El Real Madrid femenino pasa a cuartos de la Copa de la Reina tras ganar 0-1 al CD Argual en La Palma.",
+        "fuentes": [
+          "Mundo Deportivo",
+          "Real Madrid",
+          "Marca",
+          "Europa Press"
+        ]
+      },
+      {
+        "nombre": "FC Barcelona",
+        "racha": null,
+        "ultimo": null,
+        "proximo": null,
+        "jugador": null,
+        "noticias": null,
+        "fuentes": []
+      }
+    ],
+    "laliga_hoy": [],
+    "fuentes": [
+      "Mundo Deportivo",
+      "Marca",
+      "Real Madrid"
+    ]
+  },
+  "sabias": [
+    {
+      "emoji": "🖥️",
+      "tema": "Informática",
+      "texto": "El CERN puso la tecnología de la World Wide Web en el dominio público el 30 de abril de 1993.",
+      "por_que": "Eso permitió que cualquiera la usara y la mejorara sin pagar licencias.",
+      "fuente": "CERN"
+    },
+    {
+      "emoji": "🤖",
+      "tema": "IA",
+      "texto": "Alan Turing propuso su famoso test en 1950, en el artículo \"Computing Machinery and Intelligence\".",
+      "por_que": "Plantea si una máquina puede conversar de forma indistinguible de una persona.",
+      "fuente": "Mind (1950)"
+    },
+    {
+      "emoji": "🏛️",
+      "tema": "Ciudades e historia",
+      "texto": "El casco antiguo de Segovia y su Acueducto son Patrimonio de la Humanidad de la UNESCO desde 1985.",
+      "por_que": "El acueducto romano se construyó sin argamasa, con sillares de granito.",
+      "fuente": "UNESCO"
+    }
+  ],
+  "fuentes": [
+    "AEMET",
+    "RTVE",
+    "El País",
+    "La Vanguardia",
+    "El Mundo",
+    "ABC",
+    "20minutos",
+    "BBC Mundo",
+    "DW",
+    "Euronews",
+    "EFE",
+    "Mundo Deportivo",
+    "Marca"
+  ]
+}
