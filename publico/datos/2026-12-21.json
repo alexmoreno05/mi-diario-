@@ -1,0 +1,214 @@
+{
+  "fecha": "2026-12-21",
+  "hora": "05:22",
+  "edicion": "Edición pública (automática)",
+  "frase": "Lunes y día más corto del año: madruga, abrígate y aprovecha la luz.",
+  "avisos": [],
+  "vistazo": [
+    {
+      "texto": "El Consejo de Ministros de hoy, el último de Sánchez, incluye el indulto al ex fiscal general García Ortiz"
+    },
+    {
+      "texto": "Un temporal y un incendio dañan más de 300 vehículos en el puerto de Gijón"
+    },
+    {
+      "texto": "El Real Madrid golea 0-3 al Deportivo y acaba el año a 8 puntos del Barça"
+    },
+    {
+      "texto": "Circana: GTA VI, el mayor lanzamiento de videojuegos en la historia de EE. UU."
+    }
+  ],
+  "tiempo": {
+    "zona": "Montijo (Badajoz)",
+    "sub": "AEMET · Vegas del Guadiana",
+    "icono": "🌤️",
+    "max": null,
+    "min": null,
+    "resumen": "Sin avisos de AEMET confirmados para las Vegas del Guadiana; consulta las cifras del día en la sección automática del tiempo.",
+    "primera_hora": null,
+    "alertas": [],
+    "franjas": [],
+    "consejo": "En diciembre las mañanas son frías: ropa por capas y abrigo para las primeras horas al aire libre.",
+    "fuentes": [
+      "AEMET"
+    ]
+  },
+  "noticias": {
+    "espana": [
+      {
+        "titulo": "El Gobierno lleva hoy al Consejo de Ministros el indulto al ex fiscal general García Ortiz",
+        "texto": "Será el último Consejo de Ministros presidido por Sánchez antes del traspaso de poderes. El Supremo se opuso a la medida de gracia.",
+        "fecha": "2026-12-21",
+        "fuentes": [
+          "ABC",
+          "El Mundo",
+          "El País",
+          "Europa Press"
+        ]
+      },
+      {
+        "titulo": "Un temporal y un incendio dañan más de 300 vehículos en el puerto de Gijón",
+        "texto": "El oleaje arrancó unos 60 metros del dique norte y un incendio destruyó unos 255 de los 320 vehículos híbridos almacenados. No hubo víctimas personales.",
+        "fecha": "2026-12-20",
+        "fuentes": [
+          "elDiario.es",
+          "20minutos",
+          "El País",
+          "El Mundo"
+        ]
+      },
+      {
+        "titulo": "Muere un joven de 27 años por una ráfaga de viento en La Pedriza (Madrid)",
+        "texto": "Fue derribado por el viento en plena jornada de temporal.",
+        "fecha": "2026-12-20",
+        "fuentes": [
+          "El Mundo",
+          "20minutos",
+          "El País"
+        ]
+      }
+    ],
+    "internacional": [
+      {
+        "titulo": "Luigi Mangione, condenado a más de 35 años de prisión por el asesinato del director de UnitedHealthcare",
+        "texto": "La jueza federal Margaret Garnett le impuso 35 años y cuatro meses, por encima del rango de 24 a 30 años de las directrices.",
+        "fecha": "2026-12-18",
+        "fuentes": [
+          "BBC Mundo",
+          "El País",
+          "OPB"
+        ]
+      },
+      {
+        "titulo": "Ucrania vuelve a atacar el puente de Crimea",
+        "texto": "Kiev asegura haber inutilizado la vía férrea del puente.",
+        "fecha": "2026-12-20",
+        "fuentes": [
+          "El País",
+          "La Vanguardia",
+          "DW",
+          "Euronews"
+        ]
+      },
+      {
+        "titulo": "Los hutíes reivindican tres ataques contra puertos e instalaciones petroleras saudíes",
+        "texto": "La reivindicación la recogen varias agencias y medios internacionales.",
+        "fecha": "2026-12-20",
+        "fuentes": [
+          "DW",
+          "EFE",
+          "Europa Press"
+        ]
+      }
+    ]
+  },
+  "inversiones": null,
+  "gaming": {
+    "gta6": {
+      "oficial": [],
+      "nota": "GTA VI ya está a la venta. Sin novedades oficiales de Rockstar hoy; según Circana (datos de noviembre, 17-18/12/2026) es el mayor lanzamiento de la historia de EE. UU."
+    },
+    "otras": [
+      {
+        "titulo": "Circana: GTA VI, el mayor lanzamiento de videojuegos en la historia de EE. UU.",
+        "texto": "Encabeza las ventas de noviembre en PS5 y Xbox Series; el gasto total en videojuegos en EE. UU. fue de 7.140 millones de dólares (+31 %).",
+        "fecha": "2026-12-18",
+        "fuentes": [
+          "IGN España",
+          "Vandal",
+          "Que.es"
+        ]
+      },
+      {
+        "titulo": "GTA VI arrasa en los premios GOTY de PlayStation",
+        "texto": "Se lleva 9 platinos, entre ellos Juego del Año.",
+        "fecha": "2026-12-18",
+        "fuentes": [
+          "Vandal",
+          "LEVELUP"
+        ]
+      }
+    ]
+  },
+  "futbol": {
+    "actualizado": "2026-12-21",
+    "jornada": "Jornada 17",
+    "clasificacion": [],
+    "equipos": [
+      {
+        "nombre": "Real Madrid",
+        "racha": null,
+        "ultimo": "Deportivo 0-3 Real Madrid",
+        "proximo": null,
+        "jugador": "Mbappé, protagonista de la goleada en Riazor.",
+        "noticias": "El Madrid acaba el año a 8 puntos del Barça en Liga.",
+        "fuentes": [
+          "20minutos",
+          "RTVE",
+          "Marca",
+          "El País"
+        ]
+      },
+      {
+        "nombre": "FC Barcelona",
+        "racha": null,
+        "ultimo": "Copa de la Reina: FC Barcelona 5-0 Logroño United (equipo femenino)",
+        "proximo": null,
+        "jugador": null,
+        "noticias": "El Barça femenino avanza a cuartos de la Copa de la Reina.",
+        "fuentes": [
+          "FC Barcelona",
+          "Marca",
+          "SPORT"
+        ]
+      }
+    ],
+    "laliga_hoy": [
+      "Celta 0-2 Atlético de Madrid",
+      "Getafe 1-0 Levante",
+      "Deportivo 0-3 Real Madrid"
+    ],
+    "fuentes": [
+      "Marca",
+      "Diario AS",
+      "Europa Press",
+      "20minutos"
+    ]
+  },
+  "sabias": [
+    {
+      "emoji": "🏛️",
+      "tema": "Ciudades e historia",
+      "texto": "Hoy, 21 de diciembre, es el solsticio de invierno en el hemisferio norte: el día más corto y la noche más larga del año.",
+      "por_que": "A partir de mañana los días empiezan a alargarse, algo que se agradece para trabajar al aire libre.",
+      "fuente": "Instituto Geográfico Nacional"
+    },
+    {
+      "emoji": "🖥️",
+      "tema": "Informática",
+      "texto": "La primera página web de la historia la publicó Tim Berners-Lee en el CERN en 1991 y sigue disponible en línea.",
+      "por_que": "Era una página de texto que explicaba qué era la World Wide Web.",
+      "fuente": "CERN"
+    },
+    {
+      "emoji": "💼",
+      "tema": "Vida real / trabajo en España",
+      "texto": "Los premios de la Lotería de Navidad hasta 40.000 euros por décimo están exentos de tributar.",
+      "por_que": "Solo la parte que supera esa cantidad tributa, con un gravamen del 20 %.",
+      "fuente": "Agencia Tributaria"
+    }
+  ],
+  "fuentes": [
+    "AEMET",
+    "ABC",
+    "El Mundo",
+    "El País",
+    "elDiario.es",
+    "20minutos",
+    "BBC Mundo",
+    "Europa Press",
+    "Marca",
+    "IGN España",
+    "Vandal"
+  ]
+}
