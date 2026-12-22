@@ -1,0 +1,246 @@
+{
+  "fecha": "2026-12-22",
+  "hora": "05:16",
+  "edicion": "Edición pública (automática)",
+  "frase": "Martes de Lotería: cielo cubierto y sin lluvia prevista en Montijo. A por el día.",
+  "avisos": [],
+  "vistazo": [
+    {
+      "icono": "🌥️",
+      "texto": "Montijo sin avisos de AEMET: 9-16 °C, 0 % de lluvia y rachas de 35 km/h del oeste"
+    },
+    {
+      "icono": "⛽",
+      "texto": "El Gobierno prorroga en enero la rebaja a los carburantes: 15 céntimos en gasolina y 20 en gasóleo"
+    },
+    {
+      "icono": "💻",
+      "texto": "La Diputación de Badajoz suspende servicios informáticos a ayuntamientos tras un ciberataque"
+    },
+    {
+      "icono": "🚀",
+      "texto": "SpaceX atrapa el propulsor de Starship y pone la nave en órbita"
+    },
+    {
+      "icono": "🎟️",
+      "texto": "Hoy, 22 de diciembre, sorteo de la Lotería de Navidad"
+    }
+  ],
+  "tiempo": {
+    "zona": "Montijo (Badajoz)",
+    "sub": "AEMET · previsión del día",
+    "icono": "🌥️",
+    "max": null,
+    "min": null,
+    "resumen": "AEMET: sin avisos en las Vegas del Guadiana, mínima de 9 °C, máxima de 16 °C y 0 % de probabilidad de lluvia. Viento del oeste a unos 20 km/h, rachas de 35 km/h.",
+    "primera_hora": "Cielo cubierto de madrugada y muy nuboso por la mañana, sin lluvia prevista (AEMET).",
+    "alertas": [],
+    "franjas": [],
+    "consejo": "Una capa de abrigo y cortavientos para primera hora; no se espera lluvia.",
+    "fuentes": [
+      "AEMET"
+    ]
+  },
+  "noticias": {
+    "espana": [
+      {
+        "titulo": "El Gobierno prorroga hasta el 31 de enero la rebaja a los carburantes y el escudo social",
+        "texto": "En enero se mantiene la rebaja de 15 céntimos por litro en gasolina y 20 en gasóleo de automoción. El Congreso, que se constituye mañana miércoles, tendrá que convalidar los decretos.",
+        "estado": "oficial",
+        "fecha": "2026-12-21",
+        "fuentes": [
+          "La Moncloa",
+          "RTVE",
+          "El País"
+        ]
+      },
+      {
+        "titulo": "El Gobierno concede un indulto parcial al ex fiscal general García Ortiz",
+        "texto": "La inhabilitación de dos años queda reducida a un mes. El Consejo de Ministros aprobó en total cuatro indultos, entre ellos uno al maquinista del accidente de Angrois.",
+        "estado": "oficial",
+        "fecha": "2026-12-21",
+        "fuentes": [
+          "La Moncloa"
+        ]
+      },
+      {
+        "titulo": "La Diputación de Badajoz sufre un ciberataque y suspende servicios informáticos a ayuntamientos",
+        "texto": "La suspensión es preventiva y afecta a los servicios que la institución presta a los municipios de la provincia.",
+        "fecha": "2026-12-21",
+        "fuentes": [
+          "20minutos",
+          "El Economista",
+          "Región Digital"
+        ]
+      },
+      {
+        "titulo": "Un joven agrede a Carlos Mazón en Alicante y se entrega en comisaría",
+        "texto": "La agresión se produjo mientras el expresidente valenciano caminaba por la calle. El presunto agresor, de 22 años, se presentó después ante la policía.",
+        "fecha": "2026-12-21",
+        "fuentes": [
+          "20minutos",
+          "elDiario.es",
+          "El País"
+        ]
+      },
+      {
+        "titulo": "El BCE recomienda guardar algo de efectivo en casa ante el riesgo de ciberataques",
+        "texto": "El consejo busca poder seguir pagando si un ataque informático afecta a los medios de pago.",
+        "fecha": "2026-12-21",
+        "fuentes": [
+          "La Vanguardia",
+          "20minutos",
+          "Expansión"
+        ]
+      }
+    ],
+    "internacional": [
+      {
+        "titulo": "SpaceX atrapa el propulsor de Starship y pone la nave en órbita",
+        "texto": "En el vuelo de prueba número 16, la torre de lanzamiento capturó el propulsor Super Heavy y la nave alcanzó la órbita.",
+        "fecha": "2026-12-22",
+        "fuentes": [
+          "RTVE",
+          "El País",
+          "Spaceflight Now"
+        ]
+      },
+      {
+        "titulo": "El Consejo de Seguridad propone a Catherine Pollard como secretaria general interina de la ONU",
+        "texto": "Ocuparía el cargo de forma temporal, durante dos meses, ante el bloqueo para elegir titular.",
+        "fecha": "2026-12-21",
+        "fuentes": [
+          "Europa Press",
+          "20minutos",
+          "El Mundo"
+        ]
+      },
+      {
+        "titulo": "China notifica tres casos de coronavirus MERS, uno de ellos mortal",
+        "texto": "La OMS ha confirmado la notificación. Son los primeros casos en el país desde 2015.",
+        "fecha": "2026-12-21",
+        "fuentes": [
+          "France 24",
+          "Euronews",
+          "20minutos"
+        ]
+      },
+      {
+        "titulo": "Sheinbaum rechaza cualquier intervención militar en Cuba",
+        "texto": "La presidenta de México se pronuncia así ante las amenazas de Estados Unidos.",
+        "fecha": "2026-12-21",
+        "fuentes": [
+          "DW",
+          "Euronews"
+        ]
+      }
+    ]
+  },
+  "inversiones": null,
+  "gaming": {
+    "gta6": {
+      "oficial": [],
+      "nota": "GTA VI está a la venta en PS5 y Xbox Series X|S desde el 19/11/2026. Hoy no hay novedades oficiales de Rockstar, ni fecha anunciada para PC o para el modo online."
+    },
+    "otras": [
+      {
+        "titulo": "Demonic Mahjong, gratis en Epic Games Store hasta hoy a las 17:00",
+        "texto": "Regalo navideño de 24 horas para PC: mezcla el mahjong con un roguelike al estilo Balatro.",
+        "fecha": "2026-12-21",
+        "fuentes": [
+          "3DJuegos",
+          "Generación Xbox"
+        ]
+      },
+      {
+        "titulo": "Un juez da la razón a Sony en la demanda por las subidas de precio de PS5",
+        "texto": "El tribunal de EE. UU. desestima que los compradores deban recibir parte de la devolución de aranceles; los demandantes pueden presentar una versión corregida.",
+        "fecha": "2026-12-21",
+        "fuentes": [
+          "3DJuegos",
+          "Push Square",
+          "GamesRadar"
+        ]
+      }
+    ]
+  },
+  "futbol": {
+    "actualizado": "2026-12-22",
+    "jornada": "Jornada 17",
+    "clasificacion": [],
+    "equipos": [
+      {
+        "nombre": "Real Madrid",
+        "racha": null,
+        "ultimo": "Deportivo 0-3 Real Madrid",
+        "proximo": "Copa del Rey: CE Europa - Real Madrid · Mié 6/01 · 21:00",
+        "jugador": "Mbappé marcó dos goles en Riazor (20/12).",
+        "noticias": "Ya hay horario para los octavos de Copa: visita al CE Europa el día de Reyes.",
+        "fuentes": [
+          "Cadena SER",
+          "Mundo Deportivo",
+          "20minutos"
+        ]
+      },
+      {
+        "nombre": "FC Barcelona",
+        "racha": null,
+        "ultimo": "FC Barcelona 3-0 Real Sociedad",
+        "proximo": "Copa del Rey: Sporting - FC Barcelona · Jue 7/01 · 21:00",
+        "jugador": "Pedri y Xavi Espart volvieron de sus lesiones ante la Real Sociedad (19/12).",
+        "noticias": "Octavos de Copa en Gijón el 7 de enero, ya con horario confirmado.",
+        "fuentes": [
+          "FC Barcelona",
+          "Cadena SER",
+          "Mundo Deportivo"
+        ]
+      }
+    ],
+    "laliga_hoy": [
+      "Lunes 21: Athletic Club 2-1 Real Betis (cierra la jornada 17), con remontada y gol decisivo de Nico Williams"
+    ],
+    "fuentes": [
+      "MARCA",
+      "COPE",
+      "SPORT",
+      "FC Barcelona"
+    ]
+  },
+  "sabias": [
+    {
+      "emoji": "🤖",
+      "tema": "IA",
+      "texto": "La expresión «inteligencia artificial» aparece en la propuesta que John McCarthy y otros investigadores redactaron en 1955 para un taller celebrado en Dartmouth en 1956.",
+      "por_que": "Aquel encuentro se considera el nacimiento de la IA como campo de investigación.",
+      "fuente": "Dartmouth College"
+    },
+    {
+      "emoji": "🏛️",
+      "tema": "Ciudades e historia",
+      "texto": "El puente romano de Alcántara, en Cáceres, se levantó sobre el Tajo en tiempos del emperador Trajano, a comienzos del siglo II.",
+      "por_que": "Casi 1.900 años después sigue en pie, y es una de las grandes obras de ingeniería romana de Extremadura.",
+      "fuente": "Turismo de Extremadura"
+    },
+    {
+      "emoji": "💼",
+      "tema": "Vida real / trabajo en España",
+      "texto": "Al firmar el finiquito puedes pedir que esté presente un representante legal de los trabajadores.",
+      "por_que": "Lo recoge el artículo 49.2 del Estatuto de los Trabajadores; si la empresa lo impide, se puede hacer constar en el propio documento.",
+      "fuente": "BOE · Estatuto de los Trabajadores"
+    }
+  ],
+  "fuentes": [
+    "AEMET",
+    "La Moncloa",
+    "20minutos",
+    "El País",
+    "La Vanguardia",
+    "Europa Press",
+    "RTVE",
+    "Euronews",
+    "3DJuegos",
+    "MARCA",
+    "Mundo Deportivo",
+    "Cadena SER"
+  ]
+}
