@@ -1,0 +1,258 @@
+{
+  "fecha": "2026-12-23",
+  "hora": "05:18",
+  "edicion": "Edición pública (automática)",
+  "frase": "Miércoles fresco y sin lluvia en Montijo: abrígate a primera hora y a por el día.",
+  "avisos": [],
+  "vistazo": [
+    {
+      "icono": "🌤️",
+      "texto": "Montijo sin avisos de AEMET: 5-15 °C, poco nuboso, 0 % de lluvia y viento flojo"
+    },
+    {
+      "icono": "🏛️",
+      "texto": "Hoy se constituyen las nuevas Cortes; PP y Vox han pactado que Álvarez de Toledo presida el Congreso"
+    },
+    {
+      "icono": "🎬",
+      "texto": "Muere Clint Eastwood a los 96 años"
+    },
+    {
+      "icono": "🎟️",
+      "texto": "El sorteo de Navidad deja casi 3 millones de euros en Extremadura"
+    },
+    {
+      "icono": "🎮",
+      "texto": "Dungeon Clawler, gratis en Epic Games Store hasta hoy a las 17:00"
+    }
+  ],
+  "tiempo": {
+    "zona": "Montijo (Badajoz)",
+    "sub": "AEMET · previsión del día",
+    "icono": "🌤️",
+    "max": null,
+    "min": null,
+    "resumen": "AEMET: poco nuboso, mínima de 5 °C, máxima de 15 °C y 0 % de probabilidad de lluvia. Viento flojo, de calma a 10 km/h del este. Sin avisos en las Vegas del Guadiana.",
+    "primera_hora": "Fresco, cerca de la mínima de 5 °C, con humedad alta y sin lluvia prevista (AEMET).",
+    "alertas": [],
+    "franjas": [],
+    "consejo": "Ve por capas: abrigo a primera hora y algo más ligero para el mediodía.",
+    "fuentes": [
+      "AEMET"
+    ]
+  },
+  "noticias": {
+    "espana": [
+      {
+        "titulo": "Las nuevas Cortes se constituyen hoy con acuerdo entre PP y Vox",
+        "texto": "Los dos partidos han pactado que Cayetana Álvarez de Toledo presida el Congreso. Es el primer paso de la legislatura antes de la investidura.",
+        "fecha": "2026-12-22",
+        "fuentes": [
+          "El País",
+          "La Vanguardia",
+          "elDiario.es",
+          "El Español"
+        ]
+      },
+      {
+        "titulo": "El Constitucional suspende la «prioridad nacional» de la Comunidad Valenciana",
+        "texto": "El tribunal admite a trámite el recurso contra la ley aprobada por PP y Vox, que queda suspendida mientras lo estudia.",
+        "fecha": "2026-12-22",
+        "fuentes": [
+          "La Vanguardia",
+          "20minutos",
+          "El País"
+        ]
+      },
+      {
+        "titulo": "Convalidados los nuevos permisos por nacimiento y duelo y la subida de las pensiones",
+        "texto": "La Diputación Permanente del Congreso da el visto bueno, entre otras medidas, a 20 semanas de permiso por nacimiento y 10 días por duelo.",
+        "fecha": "2026-12-22",
+        "fuentes": [
+          "elDiario.es",
+          "La Voz de Galicia",
+          "El País"
+        ]
+      },
+      {
+        "titulo": "La Lotería de Navidad deja casi 3 millones de euros en Extremadura",
+        "texto": "El reparto llega con un décimo del primer premio y dos series del segundo, que ha tocado en Badajoz y Plasencia.",
+        "fecha": "2026-12-22",
+        "fuentes": [
+          "Onda Cero",
+          "Hoy",
+          "Canal Extremadura",
+          "El Periódico Extremadura"
+        ]
+      }
+    ],
+    "internacional": [
+      {
+        "titulo": "Muere Clint Eastwood a los 96 años",
+        "texto": "El actor y director, ganador de cuatro Oscar, deja títulos como «Sin perdón» y «Million Dollar Baby».",
+        "fecha": "2026-12-23",
+        "fuentes": [
+          "El País",
+          "El Mundo",
+          "ABC",
+          "Euronews"
+        ]
+      },
+      {
+        "titulo": "EE. UU. hace maniobras militares cerca de Cuba en plena tensión",
+        "texto": "Los ejercicios llegan en un momento de creciente choque entre Washington y La Habana.",
+        "fecha": "2026-12-22",
+        "fuentes": [
+          "BBC Mundo",
+          "Euronews",
+          "DW"
+        ]
+      },
+      {
+        "titulo": "Un deslizamiento de tierra en el sur de Perú deja al menos 23 muertos",
+        "texto": "Hay además más de un centenar de heridos, tras fuertes lluvias vinculadas a El Niño.",
+        "fecha": "2026-12-22",
+        "fuentes": [
+          "BBC Mundo",
+          "Euronews",
+          "20minutos"
+        ]
+      },
+      {
+        "titulo": "Al menos 20 muertos por las explosiones en una fábrica de munición en Serbia",
+        "texto": "Las autoridades han elevado el balance de víctimas a lo largo del martes.",
+        "fecha": "2026-12-22",
+        "fuentes": [
+          "Euronews",
+          "El País",
+          "Heraldo de Aragón"
+        ]
+      },
+      {
+        "titulo": "Condenados seis miembros del equipo médico de Maradona",
+        "texto": "La justicia argentina les impone penas de hasta 10 años de prisión por la muerte del exfutbolista.",
+        "fecha": "2026-12-22",
+        "fuentes": [
+          "BBC",
+          "Euronews",
+          "El País"
+        ]
+      }
+    ]
+  },
+  "inversiones": null,
+  "gaming": {
+    "gta6": {
+      "oficial": [],
+      "nota": "GTA VI está a la venta en PS5 y Xbox Series X|S desde el 19/11/2026. Hoy no hay novedades oficiales de Rockstar, ni fecha anunciada para PC o para el modo online."
+    },
+    "otras": [
+      {
+        "titulo": "Dungeon Clawler, gratis en Epic Games Store hasta hoy a las 17:00",
+        "texto": "Un roguelike en el que consigues el equipo con una máquina de gancho. Si lo reclamas a tiempo, es tuyo para siempre.",
+        "fecha": "2026-12-22",
+        "fuentes": [
+          "3DJuegos",
+          "Generación Xbox",
+          "Neowin"
+        ]
+      },
+      {
+        "titulo": "Primer tráiler de la película de The Legend of Zelda",
+        "texto": "Nintendo ha mostrado el avance de la adaptación de acción real, que llega a los cines el 30 de abril de 2027.",
+        "fecha": "2026-12-22",
+        "fuentes": [
+          "Xataka",
+          "3DJuegos",
+          "La Nación"
+        ]
+      },
+      {
+        "titulo": "Xbox recupera el inicio de sesión tras una caída de varias horas",
+        "texto": "El 22 de diciembre muchos jugadores no pudieron entrar ni abrir juegos digitales. Microsoft lo atribuyó a un error de sincronización en sus servidores.",
+        "fecha": "2026-12-22",
+        "fuentes": [
+          "Kotaku",
+          "Windows Central",
+          "3DJuegos"
+        ]
+      }
+    ]
+  },
+  "futbol": {
+    "actualizado": "2026-12-23",
+    "jornada": null,
+    "clasificacion": [],
+    "equipos": [
+      {
+        "nombre": "Real Madrid",
+        "racha": null,
+        "ultimo": "Deportivo 0-3 Real Madrid",
+        "proximo": "Copa del Rey: CE Europa - Real Madrid · Mié 6/01 · 21:00",
+        "jugador": "Mbappé marcó dos goles en Riazor (20/12).",
+        "noticias": "Mourinho habló de una «mano oculta» tras ganar en A Coruña; después precisó que se refería a errores, y sus palabras siguen generando polémica.",
+        "fuentes": [
+          "Mundo Deportivo",
+          "ESPN Deportes",
+          "Cadena SER"
+        ]
+      },
+      {
+        "nombre": "FC Barcelona",
+        "racha": null,
+        "ultimo": "FC Barcelona 3-0 Real Sociedad",
+        "proximo": "Copa del Rey: Sporting - FC Barcelona · Jue 7/01 · 21:00",
+        "jugador": "Patri Guijarro, capitana del equipo femenino, ha renovado hasta 2029 (22/12).",
+        "noticias": "Una juez investiga al club, al expresidente Bartomeu y a un hermano de Messi por presunto fraude fiscal.",
+        "fuentes": [
+          "FC Barcelona",
+          "El País",
+          "MARCA",
+          "La Vanguardia"
+        ]
+      }
+    ],
+    "laliga_hoy": [],
+    "fuentes": [
+      "Mundo Deportivo",
+      "El País",
+      "FC Barcelona"
+    ]
+  },
+  "sabias": [
+    {
+      "emoji": "🖥️",
+      "tema": "Informática",
+      "texto": "En 1947, el equipo del ordenador Harvard Mark II encontró una polilla atrapada en un relé y la pegó en su cuaderno de incidencias.",
+      "por_que": "La palabra «bug» ya se usaba para los fallos técnicos, pero aquella anotación la hizo famosa en informática.",
+      "fuente": "Smithsonian · National Museum of American History"
+    },
+    {
+      "emoji": "🚗",
+      "tema": "Coches",
+      "texto": "Carl Benz solicitó el 29 de enero de 1886 la patente de su vehículo de tres ruedas con motor de gasolina.",
+      "por_que": "Ese documento se considera la partida de nacimiento del automóvil.",
+      "fuente": "Mercedes-Benz Group"
+    },
+    {
+      "emoji": "💼",
+      "tema": "Vida real / trabajo en España",
+      "texto": "Las vacaciones anuales pagadas no pueden ser inferiores a 30 días naturales, y debes conocer tus fechas al menos dos meses antes de disfrutarlas.",
+      "por_que": "Lo fija el artículo 38 del Estatuto de los Trabajadores; el convenio puede mejorarlo y, con carácter general, no se cambian por dinero.",
+      "fuente": "BOE · Estatuto de los Trabajadores"
+    }
+  ],
+  "fuentes": [
+    "AEMET",
+    "El País",
+    "La Vanguardia",
+    "elDiario.es",
+    "Euronews",
+    "BBC Mundo",
+    "20minutos",
+    "Onda Cero",
+    "3DJuegos",
+    "Xataka",
+    "Mundo Deportivo"
+  ]
+}
