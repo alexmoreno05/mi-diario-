@@ -1,0 +1,243 @@
+{
+  "fecha": "2026-12-24",
+  "hora": "05:19",
+  "edicion": "Edición pública (automática)",
+  "frase": "Nochebuena despejada y sin lluvia en Montijo: abrígate temprano y que acabes bien el día.",
+  "avisos": [],
+  "vistazo": [
+    {
+      "icono": "☀️",
+      "texto": "Montijo despejado, 4-16 °C y 0 % de lluvia (AEMET)"
+    },
+    {
+      "icono": "🏛️",
+      "texto": "El Rey cita a los partidos el 28 y 29 de diciembre para la investidura"
+    },
+    {
+      "icono": "🕊️",
+      "texto": "Arranca la primera de las treguas navideñas entre Rusia y Ucrania"
+    },
+    {
+      "icono": "🔵",
+      "texto": "Marc Bernal renueva con el FC Barcelona hasta 2031"
+    },
+    {
+      "icono": "🎮",
+      "texto": "Fortune Seller, gratis en Epic Games Store hasta hoy a las 17:00"
+    }
+  ],
+  "tiempo": {
+    "zona": "Montijo (Badajoz)",
+    "sub": "AEMET · previsión del día",
+    "icono": "☀️",
+    "max": null,
+    "min": null,
+    "resumen": "AEMET: cielo despejado, mínima de 4 °C, máxima de 16 °C y 0 % de probabilidad de lluvia. Viento flojo y UV bajo.",
+    "primera_hora": "Fresco, en torno a 4 °C y sin lluvia prevista (AEMET).",
+    "alertas": [],
+    "franjas": [],
+    "consejo": "Ve por capas: buen abrigo a primera hora y algo más ligero para el mediodía.",
+    "fuentes": [
+      "AEMET"
+    ]
+  },
+  "noticias": {
+    "espana": [
+      {
+        "titulo": "El Rey cita a los partidos el 28 y 29 de diciembre",
+        "texto": "Felipe VI sondeará en esos dos días los apoyos a la investidura de Alberto Núñez Feijóo.",
+        "fecha": "2026-12-23",
+        "fuentes": [
+          "Europa Press",
+          "La Voz de Galicia"
+        ]
+      },
+      {
+        "titulo": "Álvarez de Toledo se estrena como presidenta del Congreso",
+        "texto": "En su estreno ha anunciado una reforma de la Cámara. Francina Armengol ya ha criticado parte de sus planteamientos.",
+        "fecha": "2026-12-23",
+        "fuentes": [
+          "El País",
+          "20minutos",
+          "La Vanguardia"
+        ]
+      },
+      {
+        "titulo": "España tampoco participará en Eurovisión 2027",
+        "texto": "RTVE mantiene su retirada por la presencia de Israel. La organización del festival espera poder contar con España en el futuro.",
+        "fecha": "2026-12-23",
+        "fuentes": [
+          "RTVE",
+          "Euronews",
+          "20minutos"
+        ]
+      },
+      {
+        "titulo": "Tres muertos al estrellarse un helicóptero en el Pirineo de Lleida",
+        "texto": "La aeronave trabajaba en la prevención de aludes en la zona del puerto de la Bonaigua.",
+        "fecha": "2026-12-23",
+        "fuentes": [
+          "La Vanguardia",
+          "Euronews",
+          "Mundo Deportivo"
+        ]
+      }
+    ],
+    "internacional": [
+      {
+        "titulo": "Entra en vigor la primera tregua navideña entre Rusia y Ucrania",
+        "texto": "Es la primera de las tres previstas estas fiestas. Llega tras una jornada con al menos 15 muertos por ataques rusos en Zaporiyia y Kiev.",
+        "fecha": "2026-12-23",
+        "fuentes": [
+          "El Mundo",
+          "Europa Press",
+          "elDiario.es"
+        ]
+      },
+      {
+        "titulo": "Estados Unidos y China prorrogan seis meses su tregua comercial",
+        "texto": "El acuerdo alarga la pausa arancelaria entre las dos mayores economías del mundo.",
+        "fecha": "2026-12-23",
+        "fuentes": [
+          "20minutos",
+          "La Vanguardia",
+          "elDiario.es"
+        ]
+      },
+      {
+        "titulo": "Francia adelanta una semana sus elecciones presidenciales",
+        "texto": "El cambio busca que la votación no coincida con el Primero de Mayo.",
+        "fecha": "2026-12-23",
+        "fuentes": [
+          "El País",
+          "La Vanguardia",
+          "DW"
+        ]
+      },
+      {
+        "titulo": "Suben a 54 los muertos por el deslizamiento de tierra en Perú",
+        "texto": "El alud de lodo, tras las lluvias vinculadas a El Niño, deja además decenas de desaparecidos.",
+        "fecha": "2026-12-23",
+        "fuentes": [
+          "Telecinco",
+          "DW",
+          "BBC Mundo"
+        ]
+      }
+    ]
+  },
+  "inversiones": null,
+  "gaming": {
+    "gta6": {
+      "oficial": [],
+      "nota": "GTA VI está a la venta en PS5 y Xbox Series X|S desde el 19/11/2026. Hoy no he encontrado novedades oficiales de Rockstar, ni fecha anunciada para PC."
+    },
+    "otras": [
+      {
+        "titulo": "Fortune Seller, gratis en Epic Games Store hasta hoy a las 17:00",
+        "texto": "Si lo reclamas antes de esa hora (peninsular), se queda en tu biblioteca.",
+        "fecha": "2026-12-23",
+        "fuentes": [
+          "Vandal",
+          "Playnius"
+        ]
+      },
+      {
+        "titulo": "Resident Evil Requiem tendrá edición aniversario el 19 de marzo de 2027",
+        "texto": "Llega el mismo día que el contenido adicional «Echoes of Spencer», con el regreso de Chris Redfield.",
+        "fecha": "2026-12-23",
+        "fuentes": [
+          "Vandal",
+          "Instant Gaming News",
+          "Game Informer"
+        ]
+      },
+      {
+        "titulo": "Solo el 11 % de los jugadores ha terminado GTA VI",
+        "texto": "Es lo que reflejan las estadísticas de jugadores, más de un mes después del lanzamiento.",
+        "fecha": "2026-12-22",
+        "fuentes": [
+          "3DJuegos",
+          "Tenemos Noticias"
+        ]
+      }
+    ]
+  },
+  "futbol": {
+    "actualizado": "2026-12-24",
+    "jornada": null,
+    "clasificacion": [],
+    "equipos": [
+      {
+        "nombre": "Real Madrid",
+        "racha": null,
+        "ultimo": "Deportivo 0-3 Real Madrid",
+        "proximo": "Copa del Rey: CE Europa - Real Madrid · Mié 6/01 · 21:00",
+        "jugador": "Mbappé marcó dos goles en Riazor (20/12).",
+        "noticias": "El club y Florentino Pérez han felicitado la Navidad (23/12).",
+        "fuentes": [
+          "Real Madrid",
+          "MARCA",
+          "Mundo Deportivo"
+        ]
+      },
+      {
+        "nombre": "FC Barcelona",
+        "racha": null,
+        "ultimo": "FC Barcelona 3-0 Real Sociedad",
+        "proximo": "Copa del Rey: Sporting - FC Barcelona · Jue 7/01 · 21:00",
+        "jugador": "Marc Bernal ha renovado su contrato hasta 2031 (23/12).",
+        "noticias": "La renovación de Bernal es oficial.",
+        "fuentes": [
+          "FC Barcelona",
+          "La Vanguardia",
+          "Mundo Deportivo"
+        ]
+      }
+    ],
+    "laliga_hoy": [],
+    "fuentes": [
+      "FC Barcelona",
+      "Real Madrid",
+      "Mundo Deportivo"
+    ]
+  },
+  "sabias": [
+    {
+      "emoji": "🤖",
+      "tema": "IA",
+      "texto": "En mayo de 1997, el ordenador Deep Blue de IBM ganó a Garri Kaspárov un duelo de ajedrez a seis partidas por 3,5 a 2,5.",
+      "por_que": "Fue la primera vez que una máquina vencía a un campeón del mundo en un encuentro con ritmo de torneo.",
+      "fuente": "IBM"
+    },
+    {
+      "emoji": "🏛️",
+      "tema": "Historia",
+      "texto": "El 24 de diciembre de 1968, la tripulación del Apolo 8 fotografió desde la órbita lunar la Tierra asomando sobre el horizonte de la Luna.",
+      "por_que": "La imagen, conocida como «Earthrise», es una de las fotos más famosas de la exploración espacial.",
+      "fuente": "NASA"
+    },
+    {
+      "emoji": "💼",
+      "tema": "Vida real / trabajo en España",
+      "texto": "El 25 de diciembre es uno de los festivos nacionales que el Estatuto de los Trabajadores obliga a respetar; el 24 no figura entre ellos.",
+      "por_que": "En Nochebuena, salir antes o librar depende de tu convenio o de lo que acuerdes con la empresa.",
+      "fuente": "BOE · Estatuto de los Trabajadores, art. 37.2"
+    }
+  ],
+  "fuentes": [
+    "AEMET",
+    "Europa Press",
+    "El País",
+    "La Vanguardia",
+    "20minutos",
+    "El Mundo",
+    "elDiario.es",
+    "Euronews",
+    "DW",
+    "RTVE",
+    "Vandal",
+    "3DJuegos",
+    "FC Barcelona"
+  ]
+}
