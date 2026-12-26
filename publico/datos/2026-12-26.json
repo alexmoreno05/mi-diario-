@@ -1,0 +1,234 @@
+{
+  "fecha": "2026-12-26",
+  "hora": "05:11",
+  "edicion": "Edición pública (automática)",
+  "frase": "Sábado frío al amanecer y tranquilo después: abrígate bien a primera hora.",
+  "avisos": [],
+  "vistazo": [
+    {
+      "icono": "🌤️",
+      "texto": "Montijo poco nuboso, de 1 a 15 °C, sin lluvia y niebla por la noche (AEMET)"
+    },
+    {
+      "icono": "🕊️",
+      "texto": "Terminada la tregua de Navidad, Kiev denuncia un ataque con misiles"
+    },
+    {
+      "icono": "🔐",
+      "texto": "Iberia avisa de un ciberataque que expone datos de clientes con equipaje extraviado"
+    },
+    {
+      "icono": "🫒",
+      "texto": "Consumo retira un aceite de oliva picante por posibles semillas tóxicas"
+    },
+    {
+      "icono": "🎮",
+      "texto": "Deathloop, gratis en Epic Games Store hasta hoy a las 17:00"
+    }
+  ],
+  "tiempo": {
+    "zona": "Montijo (Badajoz)",
+    "sub": "AEMET · previsión del día",
+    "icono": "🌤️",
+    "max": 15,
+    "min": 1,
+    "resumen": "AEMET: poco nuboso, mínima de 1 °C, máxima de 15 °C, 0 % de lluvia, viento flojo y UV 1. Niebla a partir de las 18:00. Mañana domingo, nubes altas y de 0 a 14 °C.",
+    "primera_hora": "Mucho frío, cerca de la mínima de 1 °C, con poco viento y sin lluvia prevista.",
+    "alertas": [],
+    "franjas": [],
+    "consejo": "Guantes y capas a primera hora; si vuelves en coche al anochecer, cuidado con la niebla.",
+    "fuentes": [
+      "AEMET"
+    ]
+  },
+  "noticias": {
+    "espana": [
+      {
+        "titulo": "Iberia sufre un ciberataque en su sistema de equipaje extraviado",
+        "texto": "Quedaron expuestos datos personales y de vuelo de un número de clientes que la aerolínea califica de muy limitado; dice que no afecta a contraseñas ni tarjetas. Ojo a correos o mensajes fraudulentos.",
+        "fecha": "2026-12-25",
+        "fuentes": [
+          "20minutos",
+          "Euronews",
+          "El Español",
+          "COPE",
+          "Público"
+        ]
+      },
+      {
+        "titulo": "Consumo retira un aceite de oliva picante por posibles semillas tóxicas",
+        "texto": "Es el virgen extra «Picantona» de Doña Tomasa, botella de 250 ml, lotes Q0929A y Q1123A. La AESAN pide no consumirlo.",
+        "fecha": "2026-12-25",
+        "fuentes": [
+          "Telecinco",
+          "El Economista",
+          "20minutos",
+          "Onda Cero"
+        ]
+      },
+      {
+        "titulo": "El juez archiva la causa contra el empresario Barrabés en el caso Begoña Gómez",
+        "texto": "La decisión afecta a Juan Carlos Barrabés dentro de esa investigación.",
+        "fecha": "2026-12-25",
+        "fuentes": [
+          "La Vanguardia",
+          "20minutos",
+          "elDiario.es",
+          "El País"
+        ]
+      }
+    ],
+    "internacional": [
+      {
+        "titulo": "Kiev denuncia un ataque con misiles tras acabar la tregua de Navidad",
+        "texto": "Hubo explosiones en la capital ucraniana de madrugada, poco después de terminar el alto el fuego. El Kremlin había descartado prorrogarlo.",
+        "fecha": "2026-12-26",
+        "fuentes": [
+          "El País",
+          "Infobae",
+          "Excélsior"
+        ]
+      },
+      {
+        "titulo": "Finlandia afirma que derribó un misil ruso en su espacio aéreo",
+        "texto": "Las autoridades finlandesas sostienen que el objeto abatido el miércoles era un misil de Rusia.",
+        "fecha": "2026-12-25",
+        "fuentes": [
+          "El País",
+          "CNN en Español"
+        ]
+      },
+      {
+        "titulo": "Sube a 73 la cifra de muertos por la avalancha de lodo en el sur de Perú",
+        "texto": "El deslizamiento, tras intensas lluvias, deja además decenas de heridos.",
+        "fecha": "2026-12-25",
+        "fuentes": [
+          "DW",
+          "20minutos"
+        ]
+      },
+      {
+        "titulo": "Un incendio en una residencia de ancianos en Brasil deja al menos 13 muertos",
+        "texto": "El fuego se produjo en el sur del país y causó también varios heridos.",
+        "fecha": "2026-12-26",
+        "fuentes": [
+          "DW",
+          "Europa Press"
+        ]
+      },
+      {
+        "titulo": "Una tormenta invernal complica la Navidad en Estados Unidos",
+        "texto": "Dejó miles de vuelos retrasados, cientos cancelados y miles de hogares sin luz.",
+        "fecha": "2026-12-25",
+        "fuentes": [
+          "20minutos",
+          "DW"
+        ]
+      }
+    ]
+  },
+  "inversiones": null,
+  "gaming": {
+    "gta6": {
+      "oficial": [],
+      "nota": "GTA VI está a la venta en PS5 y Xbox Series X|S desde el 19/11/2026. Hoy no he encontrado comunicados nuevos de Rockstar ni anuncio oficial de versión para PC."
+    },
+    "otras": [
+      {
+        "titulo": "Deathloop, gratis en Epic Games Store hasta hoy a las 17:00",
+        "texto": "Es el regalo de 24 horas de la campaña navideña. Si lo reclamas a tiempo, se queda en tu biblioteca; a esa hora llega otro juego.",
+        "fecha": "2026-12-25",
+        "fuentes": [
+          "3DJuegos",
+          "Neowin",
+          "Profesional Review"
+        ]
+      },
+      {
+        "titulo": "La FTC de Estados Unidos demanda a Roblox por la seguridad de los menores",
+        "texto": "Junto a Pensilvania y Utah, acusa a la empresa de engañar a los padres sobre la protección de los niños. Son alegaciones: aún no hay sentencia.",
+        "fecha": "2026-12-25",
+        "fuentes": [
+          "3DJuegos",
+          "NBC Philadelphia",
+          "The Philadelphia Inquirer"
+        ]
+      }
+    ]
+  },
+  "futbol": {
+    "actualizado": "2026-12-26",
+    "jornada": null,
+    "clasificacion": [],
+    "equipos": [
+      {
+        "nombre": "Real Madrid",
+        "racha": null,
+        "ultimo": "Deportivo 0-3 Real Madrid",
+        "proximo": "Copa del Rey: CE Europa - Real Madrid · Mié 6/01 · 21:00",
+        "jugador": "Mbappé marcó dos goles en Riazor (20/12).",
+        "noticias": "Las entradas para el partido de Copa ante el Europa salen a la venta el 28 de diciembre.",
+        "fuentes": [
+          "Mundo Deportivo",
+          "El Periódico"
+        ]
+      },
+      {
+        "nombre": "FC Barcelona",
+        "racha": null,
+        "ultimo": "FC Barcelona 3-0 Real Sociedad",
+        "proximo": "Copa del Rey: Sporting - FC Barcelona · Jue 7/01 · 21:00",
+        "jugador": "Lamine Yamal asistió en Dubái al combate de boxeo de Jake Paul (25/12).",
+        "noticias": null,
+        "fuentes": [
+          "Mundo Deportivo",
+          "AS"
+        ]
+      }
+    ],
+    "laliga_hoy": [
+      "Sin partidos de LaLiga por el parón navideño."
+    ],
+    "fuentes": [
+      "Mundo Deportivo",
+      "AS"
+    ]
+  },
+  "sabias": [
+    {
+      "emoji": "⚗️",
+      "tema": "Ciencia",
+      "texto": "El 26 de diciembre de 1898, Pierre y Marie Curie, junto a Gustave Bémont, anunciaron a la Academia de Ciencias de París el descubrimiento del radio.",
+      "por_que": "Ese elemento se usó después en los primeros tratamientos de radioterapia contra el cáncer.",
+      "fuente": "Premio Nobel (nobelprize.org)"
+    },
+    {
+      "emoji": "🖥️",
+      "tema": "Informática",
+      "texto": "Charles Babbage, que diseñó en el siglo XIX la «máquina analítica», nació el 26 de diciembre de 1791.",
+      "por_que": "Aquel diseño mecánico ya separaba memoria y unidad de cálculo, como los ordenadores actuales.",
+      "fuente": "Encyclopaedia Britannica / Science Museum"
+    },
+    {
+      "emoji": "💼",
+      "tema": "Vida real / trabajo en España",
+      "texto": "Si el convenio no dice otra cosa, el periodo de prueba de un contrato indefinido no puede pasar de 6 meses para técnicos titulados ni de 2 meses para el resto (3 en empresas de menos de 25 trabajadores). Debe constar por escrito.",
+      "por_que": "Durante la prueba se puede romper el contrato sin preaviso legal ni indemnización, salvo que se pacte otra cosa.",
+      "fuente": "BOE · Estatuto de los Trabajadores, art. 14"
+    }
+  ],
+  "fuentes": [
+    "AEMET",
+    "El País",
+    "20minutos",
+    "Euronews",
+    "La Vanguardia",
+    "DW",
+    "Europa Press",
+    "Telecinco",
+    "El Economista",
+    "3DJuegos",
+    "Mundo Deportivo",
+    "AS"
+  ]
+}
