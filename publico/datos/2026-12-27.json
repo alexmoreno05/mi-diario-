@@ -1,0 +1,244 @@
+{
+  "fecha": "2026-12-27",
+  "hora": "05:17",
+  "edicion": "Edición pública (automática)",
+  "frase": "Domingo helador al amanecer y sin lluvia después: empieza bien abrigado.",
+  "avisos": [],
+  "vistazo": [
+    {
+      "icono": "🌤️",
+      "texto": "Montijo de -1 a 14 °C, nubes altas, sin lluvia y niebla de madrugada (AEMET)"
+    },
+    {
+      "icono": "🏛️",
+      "texto": "El Rey abre mañana lunes las consultas para la investidura"
+    },
+    {
+      "icono": "🤒",
+      "texto": "La gripe repunta en Navidad y suben las hospitalizaciones"
+    },
+    {
+      "icono": "🌍",
+      "texto": "Israel afirma haber matado al jefe militar de Hezbolá cerca de Beirut"
+    },
+    {
+      "icono": "🎮",
+      "texto": "UNBEATABLE, gratis en Epic Games Store hasta hoy a las 17:00"
+    }
+  ],
+  "tiempo": {
+    "zona": "Montijo (Badajoz)",
+    "sub": "AEMET · previsión del día",
+    "icono": "🌤️",
+    "max": 14,
+    "min": -1,
+    "resumen": "AEMET: nubes altas, mínima de -1 °C, máxima de 14 °C, 0 % de lluvia, viento flojo y UV 1. Niebla de madrugada. Mañana lunes, de 4 a 17 °C y sin lluvia. No he podido confirmar el estado de los avisos: míralo en AEMET.",
+    "primera_hora": "Helador, en torno a 1 °C a las 06:00, con niebla posible, viento en calma y sin lluvia prevista.",
+    "alertas": [],
+    "franjas": [],
+    "consejo": "Guantes, gorro y capas a primera hora; con niebla, chaleco reflectante y prudencia al volante.",
+    "fuentes": [
+      "AEMET"
+    ]
+  },
+  "noticias": {
+    "espana": [
+      {
+        "titulo": "El Rey abre mañana las consultas para la investidura",
+        "texto": "Felipe VI recibe a los partidos en La Zarzuela el lunes 28 y el martes 29. Adelante Andalucía, EH Bildu, ERC, Junts y BNG no acudirán.",
+        "fecha": "2026-12-24",
+        "fuentes": [
+          "Público",
+          "elDiario.es"
+        ]
+      },
+      {
+        "titulo": "La gripe repunta en plena Navidad y suben las hospitalizaciones",
+        "texto": "El aumento se nota en varias comunidades y se vuelve a recomendar la mascarilla en centros sanitarios.",
+        "fecha": "2026-12-26",
+        "fuentes": [
+          "20minutos",
+          "Canal Sur",
+          "Mundiario"
+        ]
+      },
+      {
+        "titulo": "Detenido un hombre por apuñalar a tres ancianos en un parque de Bilbao",
+        "texto": "Ocurrió el sábado por la mañana en el parque Etxebarria. Los heridos tienen 81, 86 y 91 años; el detenido, de 38, está acusado de intento de homicidio.",
+        "fecha": "2026-12-26",
+        "fuentes": [
+          "elDiario.es",
+          "El País",
+          "Euronews"
+        ]
+      },
+      {
+        "titulo": "Iberocio abre en Badajoz hasta el miércoles 30",
+        "texto": "La feria de ocio infantil y juvenil celebra su 36.ª edición con más de un millar de actividades.",
+        "fecha": "2026-12-26",
+        "fuentes": [
+          "Europa Press",
+          "Canal Extremadura",
+          "Hoy"
+        ]
+      }
+    ],
+    "internacional": [
+      {
+        "titulo": "Israel afirma haber matado al jefe militar de Hezbolá cerca de Beirut",
+        "texto": "El ejército israelí asegura que Bilal Abu Issa murió en un bombardeo aéreo el sábado.",
+        "fecha": "2026-12-26",
+        "fuentes": [
+          "Europa Press",
+          "El País",
+          "Cadena SER"
+        ]
+      },
+      {
+        "titulo": "Los ataques rusos dejan amplias zonas de Kiev sin agua ni luz tras la tregua",
+        "texto": "Zelenski advierte de que Rusia prepara nuevos ataques antes de fin de año.",
+        "fecha": "2026-12-26",
+        "fuentes": [
+          "CNN en Español",
+          "ABC",
+          "20minutos",
+          "Europa Press"
+        ]
+      },
+      {
+        "titulo": "Polonia denuncia que un dron ruso violó su espacio aéreo",
+        "texto": "El aviso llegó horas después de que cazas polacos interceptaran un avión militar ruso sobre el Báltico.",
+        "fecha": "2026-12-26",
+        "fuentes": [
+          "El País",
+          "France 24"
+        ]
+      },
+      {
+        "titulo": "Las lluvias dejan al menos 17 muertos en Esmeraldas, Ecuador",
+        "texto": "Las intensas precipitaciones se vinculan al fenómeno de El Niño.",
+        "fecha": "2026-12-26",
+        "fuentes": [
+          "BBC Mundo",
+          "RTVE",
+          "La Vanguardia"
+        ]
+      },
+      {
+        "titulo": "Serbia elige presidente este domingo",
+        "texto": "Las elecciones llegan marcadas por la reciente explosión en Baric.",
+        "fecha": "2026-12-26",
+        "fuentes": [
+          "RTVE",
+          "Euronews"
+        ]
+      }
+    ]
+  },
+  "inversiones": null,
+  "gaming": {
+    "gta6": {
+      "oficial": [],
+      "nota": "GTA VI está a la venta en PS5 y Xbox Series X|S desde el 19/11/2026. Hoy no he encontrado comunicados nuevos de Rockstar ni anuncio oficial de versión para PC."
+    },
+    "otras": [
+      {
+        "titulo": "UNBEATABLE, gratis en Epic Games Store hasta hoy a las 17:00",
+        "texto": "Aventura musical de ritmo. Si la reclamas antes de esa hora, se queda en tu biblioteca.",
+        "fecha": "2026-12-26",
+        "fuentes": [
+          "3DJuegos",
+          "Profesional Review"
+        ]
+      },
+      {
+        "titulo": "Siguen las rebajas de invierno de Steam hasta el 4 de enero",
+        "texto": "Empezaron el 17 de diciembre; el cierre está previsto a las 19:00 (hora peninsular).",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "Vandal",
+          "Popticular"
+        ]
+      }
+    ]
+  },
+  "futbol": {
+    "actualizado": "2026-12-27",
+    "jornada": null,
+    "clasificacion": [],
+    "equipos": [
+      {
+        "nombre": "Real Madrid",
+        "racha": null,
+        "ultimo": "Deportivo 0-3 Real Madrid",
+        "proximo": "vs Getafe · Dom 3/01",
+        "jugador": "Bellingham marcó en el 0-3 de Riazor (20/12), además del doblete de Mbappé.",
+        "noticias": "La plantilla vuelve a entrenar el miércoles 30 de diciembre en Valdebebas.",
+        "fuentes": [
+          "EFE",
+          "beIN Sports"
+        ]
+      },
+      {
+        "nombre": "FC Barcelona",
+        "racha": null,
+        "ultimo": "FC Barcelona 3-0 Real Sociedad",
+        "proximo": null,
+        "jugador": "Xavi Espart, en una entrevista (26/12): «Tener la confianza de Flick lo es todo».",
+        "noticias": null,
+        "fuentes": [
+          "SPORT",
+          "Mundo Deportivo"
+        ]
+      }
+    ],
+    "laliga_hoy": [
+      "Sin partidos de LaLiga por el parón navideño."
+    ],
+    "fuentes": [
+      "EFE",
+      "Mundo Deportivo",
+      "SPORT"
+    ]
+  },
+  "sabias": [
+    {
+      "emoji": "🧭",
+      "tema": "Ciencia e historia",
+      "texto": "El 27 de diciembre de 1831, el HMS Beagle zarpó de Plymouth con un joven Charles Darwin a bordo. El viaje duró casi cinco años.",
+      "por_que": "Lo que observó en esa expedición fue la base de su teoría de la evolución.",
+      "fuente": "Natural History Museum / Encyclopaedia Britannica"
+    },
+    {
+      "emoji": "🤖",
+      "tema": "IA",
+      "texto": "En 1958, Frank Rosenblatt presentó el perceptrón, un modelo que aprendía a clasificar a partir de ejemplos ajustando sus pesos.",
+      "por_que": "Es un antecesor directo de las redes neuronales que usa la IA actual.",
+      "fuente": "Cornell University"
+    },
+    {
+      "emoji": "💼",
+      "tema": "Vida real / trabajo en España",
+      "texto": "Las vacaciones anuales no pueden ser de menos de 30 días naturales y, mientras sigues en la empresa, no se pueden cambiar por dinero. Las fechas que te tocan debes conocerlas al menos con dos meses de antelación.",
+      "por_que": "Si el contrato termina sin haberlas disfrutado, las que queden se pagan en el finiquito.",
+      "fuente": "BOE · Estatuto de los Trabajadores, art. 38"
+    }
+  ],
+  "fuentes": [
+    "AEMET",
+    "Público",
+    "elDiario.es",
+    "20minutos",
+    "El País",
+    "Europa Press",
+    "Canal Extremadura",
+    "Euronews",
+    "CNN en Español",
+    "RTVE",
+    "BBC Mundo",
+    "3DJuegos",
+    "Vandal",
+    "Mundo Deportivo",
+    "SPORT"
+  ]
+}
