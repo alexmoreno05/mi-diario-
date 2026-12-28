@@ -1,0 +1,262 @@
+{
+  "fecha": "2026-12-28",
+  "hora": "05:30",
+  "edicion": "Edición pública (automática)",
+  "frase": "Último lunes del año: fresco al amanecer, suave por la tarde y sin lluvia a la vista.",
+  "avisos": [],
+  "vistazo": [
+    {
+      "icono": "🌤️",
+      "texto": "Montijo de 3 a 17 °C y sin lluvia (AEMET)"
+    },
+    {
+      "icono": "🏛️",
+      "texto": "El Rey abre hoy las consultas para la investidura"
+    },
+    {
+      "icono": "🚧",
+      "texto": "Muere un motorista de 33 años en un choque cerca de Talavera la Real"
+    },
+    {
+      "icono": "🌍",
+      "texto": "El candidato apoyado por los estudiantes se declara ganador en Serbia"
+    },
+    {
+      "icono": "🎮",
+      "texto": "Monument Valley 3, gratis en Epic Games Store hasta hoy a las 17:00"
+    }
+  ],
+  "tiempo": {
+    "zona": "Montijo (Badajoz)",
+    "sub": "AEMET · previsión del día",
+    "icono": "🌤️",
+    "max": 17,
+    "min": 3,
+    "resumen": "AEMET: poco nuboso por la mañana y nubes altas desde mediodía, de 3 a 17 °C, 0 % de lluvia, viento en calma o muy flojo y UV 1. Sin avisos para Vegas del Guadiana al generar el parte. Mañana martes, de 4 a 16 °C y sin lluvia.",
+    "primera_hora": "Fresco, con mínima de 3 °C (sensación de 2 °C), viento en calma y sin lluvia. La niebla se espera sobre todo en el este de Extremadura.",
+    "alertas": [],
+    "franjas": [],
+    "consejo": "Capas: abrigo y guantes a primera hora, que por la tarde sobrarán; si coges el coche hacia el este de la región, ojo a la niebla.",
+    "fuentes": [
+      "AEMET",
+      "Digital Extremadura"
+    ]
+  },
+  "noticias": {
+    "espana": [
+      {
+        "titulo": "El Rey abre hoy las consultas para la investidura",
+        "texto": "Felipe VI recibe a los partidos en La Zarzuela hoy y mañana, empezando a las 10:30 con UPN. Feijóo es el candidato previsto; ERC, Junts, EH Bildu y BNG no acuden.",
+        "fecha": "2026-12-27",
+        "fuentes": [
+          "ABC",
+          "Cadena SER",
+          "El Español",
+          "Deia"
+        ]
+      },
+      {
+        "titulo": "A prisión el detenido por apuñalar a tres ancianos en Bilbao",
+        "texto": "El juez ha decretado prisión provisional para el acusado del ataque del sábado en el parque Etxebarria.",
+        "fecha": "2026-12-27",
+        "fuentes": [
+          "La Vanguardia",
+          "elDiario.es",
+          "Mundo Deportivo",
+          "20minutos"
+        ]
+      },
+      {
+        "titulo": "Muere un motorista de 33 años en un accidente cerca de Talavera la Real",
+        "texto": "Su moto y un coche chocaron el domingo en las inmediaciones de la localidad pacense.",
+        "fecha": "2026-12-27",
+        "fuentes": [
+          "Onda Cero",
+          "El Confidencial",
+          "Telecinco",
+          "Hoy"
+        ]
+      }
+    ],
+    "internacional": [
+      {
+        "titulo": "Serbia: el candidato de los estudiantes se declara ganador de las presidenciales",
+        "texto": "El químico Radomir Saicic se impone con más del 80 % según las proyecciones, sin necesidad de segunda vuelta. Faltaban los resultados oficiales definitivos.",
+        "fecha": "2026-12-27",
+        "fuentes": [
+          "France 24",
+          "Al Jazeera",
+          "El País",
+          "RTVE"
+        ]
+      },
+      {
+        "titulo": "Sube la tensión entre Estados Unidos y Cuba",
+        "texto": "Trump afirma que su país tiene «la oportunidad de liberar Cuba» y Díaz-Canel responde: «No queremos la guerra, pero no la tememos».",
+        "fecha": "2026-12-27",
+        "fuentes": [
+          "El País",
+          "BBC Mundo",
+          "20minutos",
+          "El Periódico"
+        ]
+      },
+      {
+        "titulo": "Al menos 21 muertos en una estampida en Camerún",
+        "texto": "La avalancha se produjo en un estadio antes de un concierto del rapero Tiakola; hay además una treintena de heridos.",
+        "fecha": "2026-12-27",
+        "fuentes": [
+          "20minutos",
+          "Euronews",
+          "CNN en Español"
+        ]
+      },
+      {
+        "titulo": "Finlandia confirma que un misil ruso violó su espacio aéreo",
+        "texto": "La Policía ratifica que el objeto derribado el miércoles era un misil de crucero ruso Kh-101.",
+        "fecha": "2026-12-27",
+        "fuentes": [
+          "La Vanguardia",
+          "El País",
+          "El Mundo"
+        ]
+      },
+      {
+        "titulo": "El brote de ébola en el Congo supera los 7.000 muertos",
+        "texto": "El brote, declarado en mayo en la República Democrática del Congo, pasa también de los 14.000 casos.",
+        "fecha": "2026-12-27",
+        "fuentes": [
+          "SWI swissinfo.ch",
+          "Público",
+          "ABC",
+          "Euronews"
+        ]
+      }
+    ]
+  },
+  "inversiones": null,
+  "gaming": {
+    "gta6": {
+      "oficial": [],
+      "nota": "GTA VI está a la venta en PS5 y Xbox Series X|S desde el 19/11/2026. Hoy no he encontrado comunicados nuevos de Rockstar ni anuncio oficial de versión para PC o de modo online."
+    },
+    "otras": [
+      {
+        "titulo": "Monument Valley 3, gratis en Epic Games Store hasta hoy a las 17:00",
+        "texto": "Aventura de puzles, con la expansión El Jardín de la Vida incluida. Si la reclamas antes de esa hora, es tuya para siempre.",
+        "fecha": "2026-12-27",
+        "fuentes": [
+          "3DJuegos",
+          "Profesional Review"
+        ]
+      },
+      {
+        "titulo": "GTA VI, el videojuego más vendido de 2026",
+        "texto": "Encabeza las listas de ventas del año pese a haber salido en noviembre.",
+        "fecha": "2026-12-27",
+        "fuentes": [
+          "3DJuegos",
+          "Infobae",
+          "Bloomberg Línea"
+        ]
+      },
+      {
+        "titulo": "Siguen las rebajas de invierno de Steam hasta el 4 de enero",
+        "texto": "Empezaron el 17 de diciembre; el cierre está previsto a las 19:00 (hora peninsular).",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "Vandal",
+          "Popticular"
+        ]
+      }
+    ]
+  },
+  "futbol": {
+    "actualizado": "2026-12-28",
+    "jornada": null,
+    "clasificacion": [],
+    "equipos": [
+      {
+        "nombre": "Real Madrid",
+        "racha": null,
+        "ultimo": "Deportivo 0-3 Real Madrid",
+        "proximo": "vs Getafe · Dom 3/01",
+        "jugador": "Mbappé hizo un doblete y Bellingham el otro gol en el 0-3 de Riazor (20/12).",
+        "noticias": "La plantilla vuelve a entrenar el miércoles 30; el jueves 31 a las 10:30 hay entrenamiento a puerta abierta para socios en el Di Stéfano.",
+        "fuentes": [
+          "Real Madrid",
+          "EFE",
+          "beIN Sports"
+        ]
+      },
+      {
+        "nombre": "FC Barcelona",
+        "racha": null,
+        "ultimo": "FC Barcelona 3-0 Real Sociedad",
+        "proximo": "Espanyol vs FC Barcelona · Sáb 2/01 · 21:00",
+        "jugador": "Lamine Yamal se recupera de la lesión en el bíceps femoral que sufrió el 2/12; aún no está confirmado para el derbi.",
+        "noticias": null,
+        "fuentes": [
+          "beIN Sports",
+          "SPORT"
+        ]
+      }
+    ],
+    "laliga_hoy": [
+      "Sin partidos de LaLiga por el parón navideño."
+    ],
+    "fuentes": [
+      "Real Madrid",
+      "beIN Sports",
+      "SPORT"
+    ]
+  },
+  "sabias": [
+    {
+      "emoji": "🎬",
+      "tema": "Historia",
+      "texto": "El 28 de diciembre de 1895, los hermanos Lumière organizaron en el Grand Café de París la primera proyección de cine de pago.",
+      "por_que": "Se considera el nacimiento comercial del cine.",
+      "fuente": "History.com / Herodote.net"
+    },
+    {
+      "emoji": "🖥️",
+      "tema": "Informática",
+      "texto": "El primer dominio .com registrado fue symbolics.com, el 15 de marzo de 1985, a nombre de un fabricante de ordenadores.",
+      "por_que": "Hoy el .com es la terminación más conocida de internet.",
+      "fuente": "Historia de los dominios de internet (ICANN / symbolics.com)"
+    },
+    {
+      "emoji": "💼",
+      "tema": "Vida real / trabajo en España",
+      "texto": "Entre el final de una jornada y el comienzo de la siguiente deben pasar, como mínimo, 12 horas.",
+      "por_que": "Conviene saberlo si encadenas turnos o alargas el día en campaña; hay regímenes especiales en algunos sectores.",
+      "fuente": "BOE · Estatuto de los Trabajadores, art. 34.3"
+    }
+  ],
+  "fuentes": [
+    "AEMET",
+    "Digital Extremadura",
+    "ABC",
+    "Cadena SER",
+    "El Español",
+    "La Vanguardia",
+    "elDiario.es",
+    "20minutos",
+    "Onda Cero",
+    "Hoy",
+    "El País",
+    "BBC Mundo",
+    "France 24",
+    "Al Jazeera",
+    "RTVE",
+    "Euronews",
+    "SWI swissinfo.ch",
+    "3DJuegos",
+    "Vandal",
+    "Real Madrid",
+    "beIN Sports",
+    "SPORT",
+    "BOE"
+  ]
+}
