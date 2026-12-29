@@ -1,0 +1,258 @@
+{
+  "fecha": "2026-12-29",
+  "hora": "06:23",
+  "edicion": "Edición pública (automática)",
+  "frase": "Martes tranquilo y seco en Montijo, con el mundo pendiente de Cuba.",
+  "avisos": [
+    "AEMET: aviso amarillo por nieblas en Vegas del Guadiana mañana miércoles 30, de 00:00 a 09:59"
+  ],
+  "vistazo": [
+    {
+      "icono": "🌤️",
+      "texto": "Montijo de 4 a 16 °C y sin lluvia; aviso por niebla mañana (AEMET)"
+    },
+    {
+      "icono": "🌍",
+      "texto": "EE. UU. bombardea un objetivo militar en La Habana y Cuba rompe relaciones"
+    },
+    {
+      "icono": "🏛️",
+      "texto": "El Rey cierra hoy las consultas con Abascal, Armengol y Feijóo"
+    },
+    {
+      "icono": "📞",
+      "texto": "Ya se exige la nueva ley de atención al cliente: se puede pedir hablar con una persona"
+    },
+    {
+      "icono": "🎮",
+      "texto": "Alien: Isolation, gratis en Epic Games Store hasta hoy a las 17:00"
+    }
+  ],
+  "tiempo": {
+    "zona": "Montijo (Badajoz)",
+    "sub": "AEMET · previsión del día",
+    "icono": "🌤️",
+    "max": 16,
+    "min": 4,
+    "resumen": "AEMET: nubes altas, de 4 a 16 °C, 0 % de lluvia, viento en calma o muy flojo y UV 1. Mañana miércoles, de 5 a 15 °C, sin lluvia, más nublado por la tarde y con aviso amarillo por niebla hasta las 09:59.",
+    "primera_hora": "Fresco, en torno a la mínima de 4 °C, sin lluvia y casi sin viento. Puede haber bancos de niebla en el valle del Guadiana.",
+    "alertas": [],
+    "franjas": [],
+    "consejo": "Abrígate por capas a primera hora y, si mañana coges el coche temprano, cuenta con niebla.",
+    "fuentes": [
+      "AEMET"
+    ]
+  },
+  "noticias": {
+    "espana": [
+      {
+        "titulo": "El Rey cierra hoy la ronda de consultas para la investidura",
+        "texto": "Toca el turno de Abascal, Armengol y Feijóo. El líder del PP, favorito para ser propuesto, aún no tiene cerrado el acuerdo de Gobierno con Vox.",
+        "fecha": "2026-12-28",
+        "fuentes": [
+          "elDiario.es",
+          "El País",
+          "101TV"
+        ]
+      },
+      {
+        "titulo": "Ya es exigible la nueva ley de atención al cliente",
+        "texto": "Las grandes empresas y los servicios básicos (luz, agua, gas, telefonía, banca) deben permitir hablar con una persona y atender el 95 % de las llamadas en menos de tres minutos de media.",
+        "fecha": "2026-12-28",
+        "fuentes": [
+          "20minutos",
+          "ABC",
+          "Canal Sur",
+          "Xataka Móvil"
+        ]
+      },
+      {
+        "titulo": "La Diputación de Badajoz sigue recuperándose del ciberataque",
+        "texto": "Continúa restableciendo los servicios informáticos que presta a los ayuntamientos de la provincia y ha ampliado los plazos administrativos afectados.",
+        "fecha": "2026-12-28",
+        "fuentes": [
+          "Onda Cero",
+          "Hoy",
+          "Extremadura 7Días"
+        ]
+      }
+    ],
+    "internacional": [
+      {
+        "titulo": "Estados Unidos bombardea un objetivo militar en La Habana",
+        "texto": "El ataque fue en la madrugada del lunes, contra instalaciones en la zona del puerto. Cuba informa de un herido y ha roto relaciones diplomáticas con Washington.",
+        "fecha": "2026-12-28",
+        "fuentes": [
+          "Público",
+          "elDiario.es",
+          "Infobae",
+          "El Tiempo"
+        ]
+      },
+      {
+        "titulo": "La UE pide máxima contención y varias aerolíneas cancelan vuelos a Cuba",
+        "texto": "El Gobierno español en funciones condena el ataque y la embajada en La Habana suspende la atención al público. Si tienes un vuelo, consulta con tu aerolínea.",
+        "fecha": "2026-12-28",
+        "fuentes": [
+          "Euronews",
+          "Público",
+          "SWI swissinfo.ch",
+          "RTVE"
+        ]
+      },
+      {
+        "titulo": "EE. UU. destruye un dron marítimo iraní en el estrecho de Ormuz",
+        "texto": "Según Washington, se sospechaba que intentaba colocar minas.",
+        "fecha": "2026-12-29",
+        "fuentes": [
+          "El Mundo",
+          "Europa Press",
+          "DW"
+        ]
+      },
+      {
+        "titulo": "Putin reconoce que el misil que entró en Finlandia era ruso",
+        "texto": "Se lo confirmó al presidente finlandés y lo atribuyó a un fallo técnico.",
+        "fecha": "2026-12-28",
+        "fuentes": [
+          "20minutos",
+          "La Vanguardia"
+        ]
+      },
+      {
+        "titulo": "Derrumbe en Leverkusen: al menos dos muertos y varios desaparecidos",
+        "texto": "Un edificio de viviendas de cuatro plantas se vino abajo el lunes en la ciudad alemana; los equipos de rescate buscan entre los escombros.",
+        "fecha": "2026-12-29",
+        "fuentes": [
+          "Infobae",
+          "El País",
+          "La Vanguardia"
+        ]
+      }
+    ]
+  },
+  "inversiones": null,
+  "gaming": {
+    "gta6": {
+      "oficial": [],
+      "nota": "GTA VI está a la venta en PS5 y Xbox Series X|S desde el 19/11/2026. Hoy no he encontrado comunicados nuevos de Rockstar ni anuncio oficial de versión para PC o de modo online para GTA VI."
+    },
+    "otras": [
+      {
+        "titulo": "Alien: Isolation, gratis en Epic Games Store hasta hoy a las 17:00",
+        "texto": "Terror en una estación espacial, para PC. Se regala el juego base; si lo reclamas a tiempo, se queda en tu biblioteca.",
+        "fecha": "2026-12-28",
+        "fuentes": [
+          "3DJuegos",
+          "Infobae",
+          "Generación Xbox"
+        ]
+      },
+      {
+        "titulo": "La actriz de Lucía (GTA VI) recupera el papel en un videoclip de Travis Scott",
+        "texto": "Manni L. Perez vuelve a interpretar al personaje en imagen real.",
+        "fecha": "2026-12-24",
+        "fuentes": [
+          "Vandal",
+          "Hobbyconsolas"
+        ]
+      },
+      {
+        "titulo": "Siguen las rebajas de invierno de Steam hasta el 4 de enero",
+        "texto": "Empezaron el 17 de diciembre; el cierre está previsto a las 19:00 (hora peninsular).",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "Vandal",
+          "Popticular"
+        ]
+      }
+    ]
+  },
+  "futbol": {
+    "actualizado": "2026-12-29",
+    "jornada": null,
+    "clasificacion": [],
+    "equipos": [
+      {
+        "nombre": "Real Madrid",
+        "racha": null,
+        "ultimo": "Deportivo 0-3 Real Madrid",
+        "proximo": "vs Getafe · Dom 3/01",
+        "jugador": "Mbappé y Güler han sido premiados por LaLiga (28/12).",
+        "noticias": "El partido de Copa del Rey ante el CE Europa es el miércoles 6 de enero a las 21:00; el Europa ha anunciado que no habrá entradas para la afición madridista.",
+        "fecha": "2026-12-28",
+        "fuentes": [
+          "Mundo Deportivo",
+          "Europa Press"
+        ]
+      },
+      {
+        "nombre": "FC Barcelona",
+        "racha": null,
+        "ultimo": "FC Barcelona 3-0 Real Sociedad",
+        "proximo": "Espanyol vs FC Barcelona · Sáb 2/01 · 21:00",
+        "jugador": "Lamine Yamal y Pau Cubarsí, premiados en los Globe Soccer Awards de Dubái (28/12).",
+        "noticias": "El agente Jorge Mendes asegura que Balde se queda en el Barça.",
+        "fecha": "2026-12-28",
+        "fuentes": [
+          "Mundo Deportivo",
+          "Diario AS"
+        ]
+      }
+    ],
+    "laliga_hoy": [
+      "Sin partidos de LaLiga por el parón navideño."
+    ],
+    "fuentes": [
+      "Mundo Deportivo",
+      "Diario AS",
+      "Europa Press"
+    ]
+  },
+  "sabias": [
+    {
+      "emoji": "🤖",
+      "tema": "IA",
+      "texto": "En 1950, Alan Turing propuso el «juego de imitación»: un interrogador conversa por escrito e intenta distinguir a la máquina de la persona.",
+      "por_que": "Es el origen del famoso test de Turing.",
+      "fuente": "A. M. Turing, «Computing Machinery and Intelligence», revista Mind (1950)"
+    },
+    {
+      "emoji": "🏛️",
+      "tema": "Historia",
+      "texto": "El 29 de diciembre de 1874, el general Martínez Campos se pronunció en Sagunto a favor de Alfonso XII.",
+      "por_que": "Con aquel golpe volvieron los Borbones y empezó la Restauración.",
+      "fuente": "Historia de España (pronunciamiento de Sagunto)"
+    },
+    {
+      "emoji": "💼",
+      "tema": "Vida real / trabajo en España",
+      "texto": "Tienes un año para reclamar salarios que no te hayan pagado, como horas extra o atrasos, y el retraso en el pago del salario genera un 10 % de interés por mora.",
+      "por_que": "Guarda nóminas y registros de horas: pasado el plazo, la deuda prescribe.",
+      "fuente": "BOE · Estatuto de los Trabajadores, arts. 29.3 y 59"
+    }
+  ],
+  "fuentes": [
+    "AEMET",
+    "elDiario.es",
+    "El País",
+    "20minutos",
+    "ABC",
+    "Onda Cero",
+    "Hoy",
+    "Público",
+    "Infobae",
+    "Euronews",
+    "RTVE",
+    "El Mundo",
+    "Europa Press",
+    "DW",
+    "La Vanguardia",
+    "3DJuegos",
+    "Vandal",
+    "Hobbyconsolas",
+    "Mundo Deportivo",
+    "Diario AS",
+    "BOE"
+  ]
+}
