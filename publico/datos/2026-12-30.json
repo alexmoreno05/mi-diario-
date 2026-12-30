@@ -1,0 +1,263 @@
+{
+  "fecha": "2026-12-30",
+  "hora": "05:22",
+  "edicion": "Edición pública (automática)",
+  "frase": "Miércoles con niebla a primera hora en el Guadiana: sal con calma y las luces puestas.",
+  "avisos": [
+    "AEMET: aviso amarillo por niebla en Vegas del Guadiana hoy hasta las 09:59, con visibilidad que puede bajar a 200 metros"
+  ],
+  "vistazo": [
+    {
+      "icono": "🌫️",
+      "texto": "Niebla en las Vegas del Guadiana hasta las 09:59; de 5 a 15 °C y sin lluvia (AEMET)"
+    },
+    {
+      "icono": "🏛️",
+      "texto": "El Rey propone a Feijóo: la investidura se debatirá el 12 y 13 de enero"
+    },
+    {
+      "icono": "🔒",
+      "texto": "Nuevo acceso no autorizado en Hacienda: ojo con cartas fraudulentas"
+    },
+    {
+      "icono": "🏠",
+      "texto": "La vivienda sube en Extremadura un 8,1 % interanual, según Tinsa"
+    },
+    {
+      "icono": "🎮",
+      "texto": "The Survivalists, gratis en Epic Games Store hasta hoy a las 17:00"
+    }
+  ],
+  "tiempo": {
+    "zona": "Montijo (Badajoz)",
+    "sub": "AEMET · previsión del día",
+    "icono": "🌫️",
+    "max": 15,
+    "min": 5,
+    "resumen": "AEMET: niebla a primera hora, nubes altas por la mañana y muy nuboso por la tarde; de 5 a 15 °C, 0 % de lluvia, viento flojo y UV 1. Mañana, de 4 a 14 °C y sin lluvia.",
+    "primera_hora": "Fresco, sobre 5-6 °C, sin lluvia y con el viento en calma. Aviso por niebla: puede haber muy poca visibilidad.",
+    "alertas": [
+      {
+        "nivel": "amarillo",
+        "texto": "Niebla en Vegas del Guadiana hasta las 09:59; visibilidad de hasta 200 m"
+      }
+    ],
+    "franjas": [],
+    "consejo": "Si coges el coche temprano, luces de niebla y más distancia. Fuera, ropa por capas y alguna prenda visible.",
+    "fuentes": [
+      "AEMET"
+    ]
+  },
+  "noticias": {
+    "espana": [
+      {
+        "titulo": "El Rey propone a Feijóo y la investidura se debatirá el 12 y 13 de enero",
+        "texto": "Si no logra mayoría absoluta (176 diputados) en la primera votación, habrá otra 48 horas después en la que basta con más síes que noes.",
+        "fecha": "2026-12-29",
+        "fuentes": [
+          "Euronews",
+          "Europa Press",
+          "La Vanguardia"
+        ]
+      },
+      {
+        "titulo": "Hacienda detecta un nuevo acceso no autorizado a datos de contribuyentes",
+        "texto": "Quedaron expuestos nombres, domicilios fiscales y fechas de nacimiento; no se ha dicho a cuántas personas afecta. Desconfía de cartas que reclamen deudas o pidan datos bancarios y compruébalo en la sede electrónica.",
+        "fecha": "2026-12-29",
+        "fuentes": [
+          "elDiario.es",
+          "Euronews",
+          "La Región"
+        ]
+      },
+      {
+        "titulo": "La vivienda se encarece en Extremadura un 8,1 % interanual",
+        "texto": "Es el dato de Tinsa del cuarto trimestre, muy por encima del 3,7 % del anterior. En el conjunto de España la subida es del 13 %.",
+        "fecha": "2026-12-29",
+        "fuentes": [
+          "Onda Cero",
+          "Qué.es",
+          "Demócrata"
+        ]
+      },
+      {
+        "titulo": "Badajoz: los ayuntamientos recuperan los servicios tras el ciberataque",
+        "texto": "La Diputación ha restablecido los servicios informáticos que presta a los municipios afectados.",
+        "fecha": "2026-12-29",
+        "fuentes": [
+          "Europa Press",
+          "Hoy",
+          "La Crónica de Badajoz"
+        ]
+      }
+    ],
+    "internacional": [
+      {
+        "titulo": "Críticas en la ONU al ataque de Estados Unidos contra Cuba",
+        "texto": "El bombardeo del lunes en La Habana recibe fuertes críticas en Naciones Unidas.",
+        "fecha": "2026-12-29",
+        "fuentes": [
+          "DW",
+          "El Mundo",
+          "El País",
+          "RTVE"
+        ]
+      },
+      {
+        "titulo": "Cuba aumenta las detenciones de opositores tras el ataque",
+        "texto": "El Gobierno cubano ha reforzado la vigilancia domiciliaria y los arrestos de activistas, entre ellos el opositor Manuel Cuesta Morúa.",
+        "fecha": "2026-12-29",
+        "fuentes": [
+          "El País",
+          "The New York Times",
+          "Infobae"
+        ]
+      },
+      {
+        "titulo": "Rusia lanza misiles contra Kiev horas antes de la tregua de Año Nuevo",
+        "texto": "El ataque llegó en la madrugada de hoy, poco antes de que entrara en vigor el alto el fuego acordado.",
+        "fecha": "2026-12-30",
+        "fuentes": [
+          "DW",
+          "RTVE",
+          "Europa Press"
+        ]
+      },
+      {
+        "titulo": "El cohete de Artemis III ya está en la plataforma de lanzamiento",
+        "texto": "La NASA ha trasladado el SLS a la rampa para seguir con las pruebas previas a la misión.",
+        "fecha": "2026-12-29",
+        "fuentes": [
+          "20minutos",
+          "nasanet"
+        ]
+      }
+    ]
+  },
+  "inversiones": null,
+  "gaming": {
+    "gta6": {
+      "oficial": [
+        {
+          "titulo": "Un actor demanda a Rockstar por el personaje Boobie Ike",
+          "texto": "George Anthony Richardson sostiene que se usó su imagen sin permiso. Es una demanda presentada: no hay ninguna resolución judicial.",
+          "fecha": "2026-12-29",
+          "fuentes": [
+            "Hobbyconsolas",
+            "Vandal",
+            "IGN España"
+          ]
+        }
+      ],
+      "nota": "GTA VI está a la venta en PS5 y Xbox Series X|S desde el 19/11/2026. Hoy no he encontrado comunicados nuevos de Rockstar."
+    },
+    "otras": [
+      {
+        "titulo": "The Survivalists, gratis en Epic Games Store hasta hoy a las 17:00",
+        "texto": "Supervivencia y construcción en una isla, para PC. Si lo reclamas a tiempo, se queda en tu biblioteca.",
+        "fecha": "2026-12-29",
+        "fuentes": [
+          "Vandal",
+          "GameRant",
+          "Hardwarepremium"
+        ]
+      },
+      {
+        "titulo": "Siguen las rebajas de invierno de Steam hasta el 4 de enero",
+        "texto": "Empezaron el 17 de diciembre; el cierre está previsto a las 19:00 (hora peninsular).",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "Vandal",
+          "Popticular"
+        ]
+      }
+    ]
+  },
+  "futbol": {
+    "actualizado": "2026-12-30",
+    "jornada": null,
+    "clasificacion": [],
+    "equipos": [
+      {
+        "nombre": "Real Madrid",
+        "racha": null,
+        "ultimo": "Deportivo 0-3 Real Madrid",
+        "proximo": "vs Getafe · Dom 3/01",
+        "jugador": "Thiago Pitarch se va cedido al Racing de Santander hasta el 30 de junio de 2027 (anunciado el 29/12).",
+        "noticias": "El club y el Racing hicieron oficial la cesión para que el canterano tenga más minutos.",
+        "fecha": "2026-12-29",
+        "fuentes": [
+          "ESPN",
+          "MARCA",
+          "RFI"
+        ]
+      },
+      {
+        "nombre": "FC Barcelona",
+        "racha": null,
+        "ultimo": "FC Barcelona 3-0 Real Sociedad",
+        "proximo": "Espanyol vs FC Barcelona · Sáb 2/01 · 21:00",
+        "jugador": "Lamine Yamal ya se entrena con el grupo y Joan Garcia ha probado una máscara protectora (29/12).",
+        "noticias": "Cerca de 6.000 aficionados asistieron al entrenamiento a puertas abiertas en el Johan Cruyff.",
+        "fecha": "2026-12-29",
+        "fuentes": [
+          "Mundo Deportivo",
+          "La Vanguardia"
+        ]
+      }
+    ],
+    "laliga_hoy": [
+      "Sin partidos de LaLiga por el parón navideño."
+    ],
+    "fuentes": [
+      "Mundo Deportivo",
+      "La Vanguardia",
+      "MARCA",
+      "ESPN"
+    ]
+  },
+  "sabias": [
+    {
+      "emoji": "🏛️",
+      "tema": "Historia",
+      "texto": "El 30 de diciembre de 1922 se constituyó oficialmente la Unión Soviética.",
+      "por_que": "Duró casi 69 años, hasta su disolución en diciembre de 1991.",
+      "fuente": "Tratado de Creación de la URSS (1922)"
+    },
+    {
+      "emoji": "🤖",
+      "tema": "IA",
+      "texto": "En 1966, Joseph Weizenbaum, del MIT, presentó ELIZA, un programa que conversaba por escrito imitando a un psicoterapeuta.",
+      "por_que": "Muchas personas le atribuían comprensión aunque solo reorganizaba lo que escribían.",
+      "fuente": "J. Weizenbaum, «ELIZA», Communications of the ACM (1966)"
+    },
+    {
+      "emoji": "💼",
+      "tema": "Vida real / trabajo en España",
+      "texto": "Cuando acaba un contrato temporal te corresponde, como norma general, una indemnización de 12 días de salario por año trabajado. No se aplica a los contratos formativos ni a los de sustitución.",
+      "por_que": "Si tu contrato termina ahora a fin de año, revisa que aparezca en el finiquito.",
+      "fuente": "BOE · Estatuto de los Trabajadores, art. 49.1.c"
+    }
+  ],
+  "fuentes": [
+    "AEMET",
+    "Euronews",
+    "Europa Press",
+    "La Vanguardia",
+    "elDiario.es",
+    "Onda Cero",
+    "Hoy",
+    "DW",
+    "El Mundo",
+    "El País",
+    "RTVE",
+    "20minutos",
+    "Hobbyconsolas",
+    "Vandal",
+    "IGN España",
+    "Mundo Deportivo",
+    "MARCA",
+    "ESPN",
+    "BOE"
+  ]
+}
