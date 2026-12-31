@@ -1,0 +1,267 @@
+{
+  "fecha": "2026-12-31",
+  "hora": "05:22",
+  "edicion": "Edición pública (automática)",
+  "frase": "Último día de 2026: abrígate a primera hora y ojo a la niebla antes de salir.",
+  "avisos": [
+    "Alerta alimentaria: no consumas sazonadores con pimienta de los lotes afectados por posibles semillas tóxicas (se han distribuido en Extremadura)"
+  ],
+  "vistazo": [
+    {
+      "icono": "🌫️",
+      "texto": "Montijo: de 4 a 14 °C, sin lluvia y con niebla posible de madrugada (AEMET)"
+    },
+    {
+      "icono": "⚠️",
+      "texto": "Consumo amplía la alerta por semillas tóxicas a dos marcas más de sazonadores"
+    },
+    {
+      "icono": "🕊️",
+      "texto": "Rusia y Ucrania empiezan una tregua de 48 horas por Año Nuevo"
+    },
+    {
+      "icono": "🚗",
+      "texto": "Prisión provisional para el joven detenido por el ciberataque a la DGT"
+    },
+    {
+      "icono": "🎮",
+      "texto": "Another Crab's Treasure, gratis en Epic Games Store hasta hoy a las 17:00"
+    }
+  ],
+  "tiempo": {
+    "zona": "Montijo (Badajoz)",
+    "sub": "AEMET · previsión del día",
+    "icono": "🌫️",
+    "max": 14,
+    "min": 4,
+    "resumen": "AEMET: niebla de madrugada, nubes por la mañana y despejado por la tarde y la noche; de 4 a 14 °C, 0 % de lluvia, viento flojo y UV 2. Mañana, de 1 a 14 °C y sin lluvia. Revisa los avisos en aemet.es: no he podido confirmar los de hoy.",
+    "primera_hora": "Fresco, unos 6 °C a las 06:00, sin lluvia. Puede haber niebla.",
+    "franjas": [],
+    "consejo": "Ropa por capas y alguna prenda visible; si conduces con niebla, luces y más distancia. La noche de fin de año refresca: hasta 4 °C.",
+    "fuentes": [
+      "AEMET"
+    ]
+  },
+  "noticias": {
+    "espana": [
+      {
+        "titulo": "Semillas tóxicas en sazonadores: Consumo suma dos marcas a la alerta",
+        "texto": "Se añaden The Saffron Company JJ y Salsafran a las 20 marcas avisadas el 29/12, por posible presencia de Abrus precatorius. No consumas los lotes afectados (consúltalos en la web de la AESAN); hubo distribución en Extremadura.",
+        "fecha": "2026-12-30",
+        "fuentes": [
+          "20minutos",
+          "La Vanguardia",
+          "Hoy",
+          "elDiario.es",
+          "Infobae"
+        ]
+      },
+      {
+        "titulo": "Prisión provisional para el detenido por el ciberataque a la DGT",
+        "texto": "Un juzgado de Barcelona envía a prisión sin fianza a un joven de 21 años detenido el 29/12. Es una medida cautelar, no una condena. El ataque ha causado problemas en matriculaciones y cambios de titularidad.",
+        "fecha": "2026-12-30",
+        "fuentes": [
+          "El País",
+          "La Vanguardia",
+          "20minutos",
+          "elDiario.es",
+          "Euronews"
+        ]
+      },
+      {
+        "titulo": "La Federación Española de Fútbol sufre un ciberataque",
+        "texto": "La RFEF ha comunicado que el ataque ha afectado a su sistema Fénix.",
+        "fecha": "2026-12-30",
+        "fuentes": [
+          "20minutos",
+          "Mundo Deportivo"
+        ]
+      }
+    ],
+    "internacional": [
+      {
+        "titulo": "Entra en vigor la tregua de Año Nuevo entre Rusia y Ucrania",
+        "texto": "La pausa es de 48 horas. Horas antes hubo ataques de ambos lados y un intercambio de prisioneros de guerra.",
+        "fecha": "2026-12-30",
+        "fuentes": [
+          "elDiario.es",
+          "Euronews",
+          "Europa Press",
+          "DW",
+          "La Vanguardia"
+        ]
+      },
+      {
+        "titulo": "El papa León XIV pide diálogo urgente entre Estados Unidos y Cuba",
+        "texto": "Reclama evitar una escalada tras el ataque estadounidense y respetar la soberanía cubana.",
+        "fecha": "2026-12-30",
+        "fuentes": [
+          "Euronews",
+          "La Vanguardia",
+          "El País"
+        ]
+      },
+      {
+        "titulo": "Trump defiende el ataque a Cuba ante sus aliados latinoamericanos",
+        "texto": "En la reunión del llamado Escudo de las Américas recibió el respaldo de Milei y Bukele.",
+        "fecha": "2026-12-30",
+        "fuentes": [
+          "RTVE",
+          "El País",
+          "La Vanguardia",
+          "ABC"
+        ]
+      },
+      {
+        "titulo": "Ocho muertos en el derrumbe de un edificio en Leverkusen (Alemania)",
+        "texto": "Los equipos han recuperado los cuerpos y la Fiscalía investiga a un hombre por una presunta explosión que habría contribuido al derrumbe.",
+        "fecha": "2026-12-30",
+        "fuentes": [
+          "Europa Press",
+          "Euronews",
+          "DW",
+          "El País"
+        ]
+      }
+    ]
+  },
+  "inversiones": null,
+  "gaming": {
+    "gta6": {
+      "oficial": [
+        {
+          "titulo": "Un actor demanda a Rockstar por un personaje de GTA VI",
+          "texto": "Sostiene que se usó su imagen sin permiso. Es una demanda presentada, sin resolución judicial.",
+          "fecha": "2026-12-29",
+          "fuentes": [
+            "Hobbyconsolas",
+            "Vandal",
+            "IGN España",
+            "elDiario.es"
+          ]
+        }
+      ],
+      "nota": "GTA VI está a la venta en PS5 y Xbox Series X|S desde el 19/11/2026. Hoy no he encontrado comunicados nuevos de Rockstar sobre el juego."
+    },
+    "otras": [
+      {
+        "titulo": "Another Crab's Treasure, gratis en Epic Games Store hasta hoy a las 17:00",
+        "texto": "Un soulslike submarino protagonizado por un cangrejo, para PC. Si lo reclamas a tiempo, se queda en tu biblioteca.",
+        "fecha": "2026-12-30",
+        "fuentes": [
+          "3DJuegos",
+          "Vandal"
+        ]
+      },
+      {
+        "titulo": "PS Plus Essential de enero: cuatro juegos desde el día 5",
+        "texto": "Ghost of Yōtei Legends (modo multijugador), Kena: Bridge of Spirits, Party Animals y Tails of Iron 2, hasta el 1 de febrero. Los de diciembre se pueden reclamar hasta el 4 de enero.",
+        "estado": "oficial",
+        "fecha": "2026-12-30",
+        "fuentes": [
+          "PlayStation Blog",
+          "3DJuegos",
+          "Vandal",
+          "VidaExtra"
+        ]
+      },
+      {
+        "titulo": "Siguen las rebajas de invierno de Steam hasta el 4 de enero",
+        "texto": "Empezaron el 17 de diciembre; el cierre está previsto a las 19:00 (hora peninsular).",
+        "fecha": "2026-12-17",
+        "fuentes": [
+          "Vandal",
+          "Popticular"
+        ]
+      }
+    ]
+  },
+  "futbol": {
+    "actualizado": "2026-12-31",
+    "jornada": "Jornada 18",
+    "clasificacion": [],
+    "equipos": [
+      {
+        "nombre": "Real Madrid",
+        "racha": null,
+        "ultimo": "Deportivo 0-3 Real Madrid",
+        "proximo": "vs Getafe · Dom 3/01 · 16:15",
+        "jugador": "Asencio y Huijsen siguen recuperándose; no participaron con el grupo en la vuelta al trabajo (30/12).",
+        "noticias": "Hoy, entrenamiento a puerta abierta para socios.",
+        "estado": "oficial",
+        "fecha": "2026-12-31",
+        "fuentes": [
+          "Real Madrid"
+        ]
+      },
+      {
+        "nombre": "FC Barcelona",
+        "racha": null,
+        "ultimo": "FC Barcelona 3-0 Real Sociedad",
+        "proximo": "Espanyol vs FC Barcelona · Sáb 2/01 · 21:00",
+        "jugador": "Lamine Yamal y Joan Garcia ya entrenan con el grupo de cara al derbi; Garcia se está adaptando a una máscara protectora (30/12).",
+        "noticias": "De Jong y Christensen no llegan al derbi.",
+        "fecha": "2026-12-30",
+        "fuentes": [
+          "Mundo Deportivo",
+          "Eurosport",
+          "Cadena SER"
+        ]
+      }
+    ],
+    "laliga_hoy": [
+      "Hoy no hay partidos de LaLiga.",
+      "El sábado 2/01: Real Sociedad - Osasuna (18:30) y Espanyol - Barça (21:00)."
+    ],
+    "fuentes": [
+      "Mundo Deportivo",
+      "Real Madrid",
+      "Cadena SER"
+    ]
+  },
+  "sabias": [
+    {
+      "emoji": "🏛️",
+      "tema": "Historia",
+      "texto": "El 31 de diciembre de 1879, Thomas Edison mostró al público su iluminación con bombillas incandescentes en Menlo Park (Nueva Jersey).",
+      "por_que": "Fue un escaparate de que la luz eléctrica podía salir del laboratorio.",
+      "fuente": "Thomas Edison National Historical Park"
+    },
+    {
+      "emoji": "🖥️",
+      "tema": "Informática",
+      "texto": "Muchos ordenadores y móviles cuentan el tiempo como los segundos transcurridos desde el 1 de enero de 1970 a las 00:00 UTC: es la llamada hora Unix.",
+      "por_que": "Con un solo número se pueden comparar fechas de cualquier parte del mundo.",
+      "fuente": "The Open Group, especificación POSIX"
+    },
+    {
+      "emoji": "💼",
+      "tema": "Vida real / trabajo en España",
+      "texto": "Desde mañana, las pensiones contributivas suben un 3,5 %; las mínimas y las no contributivas suben más.",
+      "por_que": "Si en casa hay alguien que cobra pensión, la notará en la nómina de enero.",
+      "fuente": "La Moncloa · Real decreto-ley aprobado el 15/12/2026 y convalidado el 22/12/2026"
+    }
+  ],
+  "fuentes": [
+    "AEMET",
+    "20minutos",
+    "La Vanguardia",
+    "Hoy",
+    "elDiario.es",
+    "El País",
+    "Euronews",
+    "Europa Press",
+    "DW",
+    "RTVE",
+    "ABC",
+    "Mundo Deportivo",
+    "Real Madrid",
+    "Cadena SER",
+    "Vandal",
+    "3DJuegos",
+    "PlayStation Blog",
+    "Hobbyconsolas",
+    "IGN España",
+    "La Moncloa"
+  ]
+}
