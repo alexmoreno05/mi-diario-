@@ -1,0 +1,272 @@
+{
+  "fecha": "2027-01-01",
+  "hora": "05:24",
+  "edicion": "Edición pública (automática)",
+  "frase": "Feliz 2027: primer día del año, con niebla de madrugada y frío a primera hora.",
+  "avisos": [],
+  "vistazo": [
+    {
+      "icono": "🌫️",
+      "texto": "Montijo: de 1 a 14 °C, niebla de madrugada y cielo cubierto, sin lluvia (AEMET)"
+    },
+    {
+      "icono": "💶",
+      "texto": "Desde hoy, SMI de 1.286 € en 14 pagas y pensiones contributivas un 3,5 % más altas"
+    },
+    {
+      "icono": "🕊️",
+      "texto": "Rusia y Ucrania se acusan de violar la tregua de Año Nuevo"
+    },
+    {
+      "icono": "⚽",
+      "texto": "Courtois, con esguince de tobillo; Endrick, con fractura en el pie izquierdo"
+    },
+    {
+      "icono": "🎮",
+      "texto": "Payday 3, gratis en Epic Games Store hasta hoy a las 17:00"
+    }
+  ],
+  "tiempo": {
+    "zona": "Montijo (Badajoz)",
+    "sub": "AEMET · previsión del día",
+    "icono": "🌫️",
+    "max": 14,
+    "min": 1,
+    "resumen": "AEMET: niebla de madrugada y cielo cubierto o muy nuboso; de 1 a 14 °C, 0 % de lluvia y viento flojo. Mañana sábado cambia: de 9 a 16 °C, con lluvia probable por la tarde (95 %). Consulta los avisos actualizados en aemet.es.",
+    "primera_hora": "Frío: unos 2 °C a las 06:00, con posible niebla y sin lluvia.",
+    "franjas": [],
+    "consejo": "Capas de abrigo, guantes a primera hora y alguna prenda visible. Con niebla, luces y más distancia. Ten a mano el impermeable para mañana.",
+    "fuentes": [
+      "AEMET"
+    ]
+  },
+  "noticias": {
+    "espana": [
+      {
+        "titulo": "2027 arranca con el SMI en 1.286 euros y las pensiones un 3,5 % más altas",
+        "texto": "El salario mínimo queda en 14 pagas (18.004 € brutos al año, un 5,3 % más). Las pensiones contributivas suben un 3,5 %; las mínimas y no contributivas, más.",
+        "estado": "oficial",
+        "fecha": "2027-01-01",
+        "fuentes": [
+          "BOE",
+          "La Región"
+        ]
+      },
+      {
+        "titulo": "Guardiola pide una «segunda transición» en su mensaje de fin de año",
+        "texto": "La presidenta de la Junta de Extremadura defiende que la estabilidad le sienta bien a la región y pide superar la crispación política.",
+        "fecha": "2026-12-31",
+        "fuentes": [
+          "20minutos",
+          "ABC",
+          "Canal Extremadura",
+          "Hoy"
+        ]
+      },
+      {
+        "titulo": "Rescatadas 155 personas de un cayuco a la deriva al sur de El Hierro",
+        "texto": "La embarcación se había quedado sin combustible.",
+        "fecha": "2026-12-31",
+        "fuentes": [
+          "La Vanguardia",
+          "20minutos",
+          "Euronews"
+        ]
+      },
+      {
+        "titulo": "El PSOE acudirá a la ronda de contactos de Feijóo",
+        "texto": "Critica la opacidad de las negociaciones del PP con Vox y pide saber qué se está negociando.",
+        "fecha": "2026-12-31",
+        "fuentes": [
+          "Europa Press",
+          "El País",
+          "20minutos"
+        ]
+      }
+    ],
+    "internacional": [
+      {
+        "titulo": "Rusia y Ucrania se acusan de violar la tregua de Año Nuevo",
+        "texto": "La pausa llegó acompañada de un gran intercambio de prisioneros de guerra. Cada bando denuncia incumplimientos del otro.",
+        "fecha": "2026-12-31",
+        "fuentes": [
+          "La Vanguardia",
+          "20minutos",
+          "Euronews"
+        ]
+      },
+      {
+        "titulo": "Estados Unidos estrena un arancel del 15 % al cobre refinado",
+        "texto": "La medida anunciada por Trump se aplica desde este 1 de enero y ha sacudido el mercado mundial del metal.",
+        "fecha": "2026-12-31",
+        "fuentes": [
+          "La Vanguardia",
+          "Euronews",
+          "El País"
+        ]
+      },
+      {
+        "titulo": "Al menos 23 muertos al despeñarse un autobús turístico en Turquía",
+        "texto": "El accidente ocurrió en una carretera de montaña del noreste del país y dejó además una veintena larga de heridos.",
+        "fecha": "2026-12-31",
+        "fuentes": [
+          "El País",
+          "Euronews"
+        ]
+      },
+      {
+        "titulo": "Una avalancha de nieve en Cachemira deja al menos 65 muertos",
+        "texto": "Hay además decenas de desaparecidos.",
+        "fecha": "2026-12-31",
+        "fuentes": [
+          "Euronews",
+          "El País",
+          "La Vanguardia"
+        ]
+      }
+    ]
+  },
+  "inversiones": null,
+  "gaming": {
+    "gta6": {
+      "oficial": [
+        {
+          "titulo": "Médicos de Estados Unidos piden a Rockstar retirar una misión de GTA 6",
+          "texto": "La petición critica el contenido violento de una de las misiones del juego.",
+          "fecha": "2026-12-29",
+          "fuentes": [
+            "VidaExtra",
+            "Infobae"
+          ]
+        },
+        {
+          "titulo": "Un actor demanda a Rockstar por un personaje de GTA 6",
+          "texto": "Sostiene que se usó su imagen sin permiso. Es una demanda presentada, sin resolución judicial.",
+          "fecha": "2026-12-29",
+          "fuentes": [
+            "Hobbyconsolas",
+            "Vandal",
+            "elDiario.es"
+          ]
+        }
+      ],
+      "nota": "GTA 6 está a la venta en PS5 y Xbox Series X|S desde el 19/11/2026. Hoy no he encontrado comunicados nuevos de Rockstar sobre el juego."
+    },
+    "otras": [
+      {
+        "titulo": "Payday 3, gratis en Epic Games Store hasta hoy a las 17:00",
+        "texto": "Para PC. Si lo reclamas a tiempo con tu cuenta de Epic, se queda en tu biblioteca.",
+        "fecha": "2026-12-31",
+        "fuentes": [
+          "3DJuegos",
+          "Vandal"
+        ]
+      },
+      {
+        "titulo": "PS Plus Essential de enero: cuatro juegos desde el día 5",
+        "texto": "Ghost of Yōtei Legends (modo multijugador), Kena: Bridge of Spirits, Party Animals y Tails of Iron 2. Los de diciembre se pueden reclamar hasta el 4 de enero.",
+        "estado": "oficial",
+        "fecha": "2026-12-30",
+        "fuentes": [
+          "PlayStation Blog",
+          "3DJuegos",
+          "Vandal",
+          "VidaExtra"
+        ]
+      }
+    ]
+  },
+  "futbol": {
+    "actualizado": "2027-01-01",
+    "jornada": "Jornada 18",
+    "clasificacion": [],
+    "equipos": [
+      {
+        "nombre": "Real Madrid",
+        "racha": null,
+        "ultimo": "Deportivo 0-3 Real Madrid",
+        "proximo": "vs Getafe · Dom 3/01 · 16:15",
+        "jugador": "Courtois sufre un esguince en el tobillo derecho, pendiente de evolución; Endrick tiene una fractura en el pie izquierdo y será operado (31/12).",
+        "noticias": "El club cerró 2026 con el fichaje del joven JJ Gabriel, procedente del Manchester United, para la cantera.",
+        "fecha": "2026-12-31",
+        "fuentes": [
+          "Real Madrid",
+          "El Mundo",
+          "RTVE",
+          "Marca"
+        ]
+      },
+      {
+        "nombre": "FC Barcelona",
+        "racha": null,
+        "ultimo": "FC Barcelona 3-0 Real Sociedad",
+        "proximo": "Espanyol vs FC Barcelona · Sáb 2/01 · 21:00",
+        "jugador": "Lamine Yamal y Joan Garcia ya entrenan con el grupo de cara al derbi (30/12).",
+        "noticias": "De Jong y Christensen no llegan al derbi.",
+        "fecha": "2026-12-30",
+        "fuentes": [
+          "Mundo Deportivo",
+          "Eurosport",
+          "Cadena SER"
+        ]
+      }
+    ],
+    "laliga_hoy": [
+      "Hoy no hay partidos de LaLiga.",
+      "Sábado 2/01: Rayo - Atlético (14:00), Levante - Valencia (16:15), Real Sociedad - Osasuna (18:30) y Espanyol - Barça (21:00)."
+    ],
+    "fuentes": [
+      "LaLiga",
+      "COPE",
+      "Real Madrid",
+      "Mundo Deportivo"
+    ]
+  },
+  "sabias": [
+    {
+      "emoji": "🏛️",
+      "tema": "Cultura e historia",
+      "texto": "Desde hoy, las obras de Manuel de Falla (fallecido en 1946), como El amor brujo o El sombrero de tres picos, están en dominio público en España.",
+      "por_que": "Se pueden copiar y difundir libremente, aunque otras ediciones o grabaciones pueden seguir protegidas.",
+      "fuente": "Biblioteca Nacional de España (autores en dominio público 2027)"
+    },
+    {
+      "emoji": "🖥️",
+      "tema": "Informática",
+      "texto": "El 1 de enero de 1983, la red ARPANET pasó a usar los protocolos TCP/IP, la base de la Internet actual.",
+      "por_que": "Permitió que redes distintas se entendieran entre sí con un mismo idioma.",
+      "fuente": "Internet Society, historia de Internet"
+    },
+    {
+      "emoji": "💶",
+      "tema": "Historia",
+      "texto": "Los billetes y monedas de euro empezaron a circular el 1 de enero de 2002 en 12 países, España entre ellos.",
+      "por_que": "Hoy se cumplen 25 años de que la peseta empezara a despedirse de los bolsillos.",
+      "fuente": "Banco Central Europeo"
+    }
+  ],
+  "fuentes": [
+    "AEMET",
+    "BOE",
+    "La Región",
+    "20minutos",
+    "ABC",
+    "Canal Extremadura",
+    "Hoy",
+    "La Vanguardia",
+    "Euronews",
+    "Europa Press",
+    "El País",
+    "Real Madrid",
+    "El Mundo",
+    "RTVE",
+    "Marca",
+    "Mundo Deportivo",
+    "Cadena SER",
+    "3DJuegos",
+    "Vandal",
+    "VidaExtra",
+    "PlayStation Blog",
+    "Hobbyconsolas"
+  ]
+}
