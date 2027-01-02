@@ -1,0 +1,286 @@
+{
+  "fecha": "2027-01-02",
+  "hora": "05:15",
+  "edicion": "Edición pública (automática)",
+  "frase": "Sábado de cielo cubierto y lluvia por la tarde: lo de fuera, mejor por la mañana.",
+  "avisos": [],
+  "vistazo": [
+    {
+      "icono": "🌧️",
+      "texto": "Montijo: de 9 a 16 °C, con lluvia escasa probable desde mediodía (AEMET)"
+    },
+    {
+      "icono": "🌍",
+      "texto": "Estados Unidos e Israel lanzan una nueva ofensiva contra Irán, que responde con misiles"
+    },
+    {
+      "icono": "⚽",
+      "texto": "Espanyol - Barça, hoy a las 21:00, con Lamine Yamal disponible"
+    },
+    {
+      "icono": "📅",
+      "texto": "Extremadura: el primer festivo que viene es el miércoles 6 de enero"
+    },
+    {
+      "icono": "🎮",
+      "texto": "PS Plus Essential renueva sus juegos el día 5"
+    }
+  ],
+  "tiempo": {
+    "zona": "Montijo (Badajoz)",
+    "sub": "AEMET · previsión del día",
+    "icono": "🌧️",
+    "max": 16,
+    "min": 9,
+    "resumen": "AEMET: cielo cubierto y lluvia escasa a partir de mediodía (80 % de 12 a 18 h, 40 % de 18 a 24 h). De 9 a 16 °C, viento del suroeste y oeste de hasta 25 km/h y rachas de 40. Sin avisos en Extremadura.",
+    "primera_hora": "Unos 11 °C a las 06:00, cubierto y sin lluvia, con viento de unos 20-25 km/h.",
+    "alertas": [],
+    "franjas": [
+      {
+        "franja": "Madrugada",
+        "temp": "11° a las 06:00",
+        "cielo": "Cubierto",
+        "lluvia": "0 %",
+        "viento": "O 20 km/h"
+      },
+      {
+        "franja": "Mañana",
+        "temp": "11-15°",
+        "cielo": "Cubierto",
+        "lluvia": "0 %",
+        "viento": "SO 25 km/h"
+      },
+      {
+        "franja": "Tarde",
+        "temp": "14-15°",
+        "cielo": "Cubierto, lluvia escasa",
+        "lluvia": "80 %",
+        "viento": "O 25 km/h"
+      },
+      {
+        "franja": "Noche",
+        "temp": "12-14°",
+        "cielo": "Muy nuboso",
+        "lluvia": "40 %",
+        "viento": "O 15 km/h"
+      }
+    ],
+    "consejo": "Aprovecha la mañana para lo que no admita agua y lleva chubasquero y calzado impermeable para la tarde. Asegura lo que pueda mover el viento.",
+    "fuentes": [
+      "AEMET"
+    ]
+  },
+  "noticias": {
+    "espana": [
+      {
+        "titulo": "Calendario laboral 2027: nueve festivos comunes en toda España",
+        "texto": "El año deja varios fines de semana largos y algunos festivos caen en sábado. Cada comunidad y municipio completa el calendario.",
+        "fecha": "2027-01-01",
+        "fuentes": [
+          "20minutos",
+          "El País"
+        ]
+      },
+      {
+        "titulo": "Nochevieja en Extremadura: el 112 atendió 663 llamadas por 187 incidentes",
+        "texto": "Según el balance del centro de emergencias, fue un incidente cada 2,6 minutos.",
+        "fecha": "2027-01-01",
+        "fuentes": [
+          "Europa Press",
+          "Onda Cero",
+          "Región Digital"
+        ]
+      },
+      {
+        "titulo": "El Centro Dramático Nacional suspende la venta de entradas por un incidente de ciberseguridad",
+        "texto": "La venta queda detenida por el momento.",
+        "fecha": "2027-01-01",
+        "fuentes": [
+          "20minutos",
+          "elDiario.es"
+        ]
+      },
+      {
+        "titulo": "Dos vigilantes heridos en un motín en un centro de acogida de Ceuta",
+        "texto": "Ocurrió en un centro que acoge a mujeres migrantes.",
+        "fecha": "2027-01-01",
+        "fuentes": [
+          "20minutos",
+          "La Vanguardia"
+        ]
+      }
+    ],
+    "internacional": [
+      {
+        "titulo": "Estados Unidos e Israel lanzan una nueva ofensiva contra Irán",
+        "texto": "Hubo explosiones en Teherán y otras ciudades, e Irán respondió disparando misiles contra territorio israelí. La situación puede cambiar en las próximas horas.",
+        "fecha": "2027-01-02",
+        "fuentes": [
+          "El País",
+          "El Mundo",
+          "20minutos"
+        ]
+      },
+      {
+        "titulo": "Cuba reconoce que fabricaba drones en la instalación atacada por EE. UU.",
+        "texto": "Las autoridades sostienen que son puramente defensivos y enseñaron los daños a periodistas extranjeros.",
+        "fecha": "2027-01-01",
+        "fuentes": [
+          "20minutos",
+          "elDiario.es"
+        ]
+      },
+      {
+        "titulo": "Colombia: un bombardeo contra un grupo paramilitar deja al menos 29 muertos",
+        "texto": "El presidente De la Espriella anunció la operación, en La Guajira, contra las Autodefensas Conquistadoras de la Sierra Nevada.",
+        "fecha": "2027-01-01",
+        "fuentes": [
+          "El País",
+          "BBC Mundo",
+          "Euronews",
+          "La Vanguardia"
+        ]
+      },
+      {
+        "titulo": "Suiza recuerda a las 41 víctimas del incendio de Crans-Montana un año después",
+        "texto": "El presidente suizo reclamó justicia para las víctimas del fuego en un bar de la estación de esquí.",
+        "fecha": "2027-01-01",
+        "fuentes": [
+          "Euronews",
+          "El País"
+        ]
+      }
+    ]
+  },
+  "inversiones": null,
+  "gaming": {
+    "gta6": {
+      "oficial": [
+        {
+          "titulo": "Médicos de Estados Unidos piden a Rockstar retirar una misión de GTA 6",
+          "texto": "La petición critica el contenido violento de una misión del juego.",
+          "fecha": "2026-12-31",
+          "fuentes": [
+            "Vandal",
+            "VidaExtra",
+            "Infobae"
+          ]
+        }
+      ],
+      "nota": "GTA 6 está a la venta en PS5 y Xbox Series X|S desde el 19/11/2026. No he encontrado comunicados nuevos de Rockstar sobre el juego."
+    },
+    "otras": [
+      {
+        "titulo": "Stranger Than Heaven, a dos semanas de su estreno",
+        "texto": "Lo nuevo de los creadores de Yakuza sale el 15 de enero. Ya ha aparecido en alguna tienda alemana, así que cuidado con los spoilers.",
+        "fecha": "2026-12-30",
+        "fuentes": [
+          "Vandal",
+          "Hobbyconsolas"
+        ]
+      },
+      {
+        "titulo": "PS Plus Essential de enero: cuatro juegos desde el día 5",
+        "texto": "Ghost of Yōtei Legends (modo multijugador), Kena: Bridge of Spirits, Party Animals y Tails of Iron 2. Los de diciembre se pueden reclamar hasta el 4 de enero.",
+        "estado": "oficial",
+        "fecha": "2026-12-30",
+        "fuentes": [
+          "PlayStation Blog",
+          "3DJuegos",
+          "Vandal",
+          "VidaExtra"
+        ]
+      }
+    ]
+  },
+  "futbol": {
+    "actualizado": "2027-01-02",
+    "jornada": "Jornada 18",
+    "clasificacion": [],
+    "equipos": [
+      {
+        "nombre": "Real Madrid",
+        "racha": null,
+        "ultimo": "Deportivo 0-3 Real Madrid",
+        "proximo": "vs Getafe · Dom 3/01 · 16:15",
+        "jugador": "Courtois sufre un esguince de tobillo tras lesionarse en el entrenamiento del 31/12.",
+        "noticias": "Endrick tiene una fractura en el pie izquierdo y estará meses de baja.",
+        "fecha": "2026-12-31",
+        "fuentes": [
+          "RTVE",
+          "El País",
+          "Real Madrid"
+        ]
+      },
+      {
+        "nombre": "FC Barcelona",
+        "racha": null,
+        "ultimo": "FC Barcelona 3-0 Real Sociedad",
+        "proximo": "Espanyol vs FC Barcelona · Sáb 2/01 · 21:00",
+        "jugador": "Lamine Yamal está disponible para el derbi tras su lesión; Joan Garcia entrena con máscara protectora.",
+        "noticias": "De Jong y Christensen son baja para el derbi.",
+        "fecha": "2027-01-01",
+        "fuentes": [
+          "ESPN",
+          "La Vanguardia",
+          "Mundo Deportivo"
+        ]
+      }
+    ],
+    "laliga_hoy": [
+      "Rayo - Atlético (14:00)",
+      "Levante - Valencia (16:15)",
+      "Real Sociedad - Osasuna (18:30)",
+      "Espanyol - Barça (21:00)"
+    ],
+    "fuentes": [
+      "LaLiga",
+      "ESPN",
+      "La Vanguardia",
+      "Mundo Deportivo"
+    ]
+  },
+  "sabias": [
+    {
+      "emoji": "💼",
+      "tema": "Vida real en Extremadura",
+      "texto": "En 2027 la Asunción (15 de agosto) cae en domingo y Extremadura pasa ese festivo al lunes 11 de octubre. Con la Fiesta Nacional del martes 12, salen cuatro días seguidos si libras el fin de semana.",
+      "por_que": "Conviene saberlo para pedir días o cuadrar trabajos con tiempo. Faltan por sumar los dos festivos locales de cada municipio.",
+      "fuente": "Junta de Extremadura (Decreto 119/2026 de días festivos)"
+    },
+    {
+      "emoji": "🚀",
+      "tema": "Historia del espacio",
+      "texto": "El 2 de enero de 1959 la Unión Soviética lanzó Luna 1, la primera nave que escapó de la gravedad de la Tierra.",
+      "por_que": "Iba hacia la Luna, no la alcanzó y acabó orbitando alrededor del Sol.",
+      "fuente": "NASA (ficha de la misión Luna 1)"
+    },
+    {
+      "emoji": "🤖",
+      "tema": "IA y robótica",
+      "texto": "Isaac Asimov, que celebraba su cumpleaños el 2 de enero, formuló sus tres leyes de la robótica en el relato «Runaround», publicado en 1942.",
+      "por_que": "Siguen saliendo en los debates sobre cómo poner límites a las máquinas, aunque son ficción y no una norma real.",
+      "fuente": "Encyclopaedia Britannica"
+    }
+  ],
+  "fuentes": [
+    "AEMET",
+    "20minutos",
+    "El País",
+    "El Mundo",
+    "elDiario.es",
+    "Europa Press",
+    "Onda Cero",
+    "La Vanguardia",
+    "BBC Mundo",
+    "Euronews",
+    "Vandal",
+    "Hobbyconsolas",
+    "VidaExtra",
+    "PlayStation Blog",
+    "ESPN",
+    "RTVE",
+    "Mundo Deportivo",
+    "Junta de Extremadura"
+  ]
+}
